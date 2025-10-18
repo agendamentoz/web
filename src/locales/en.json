@@ -32,23 +32,12 @@
     "dashboard": "Dashboard",
     "registrations": "Registrations",
     "residences": "Residences",
-    "costCenters": "Cost Centers",
-    "categories": "Categories",
-    "providers": "Providers",
+    "rooms": "Rooms",
+    "trainees": "Trainees",
+    "supervisors": "Supervisors",
+    "calendar": "Calendar",
     "financial": "Financial",
-    "financialManagement": "Financial Management",
-    "reports": "Reports",
-    "residence": "Residence",
-    "transactions": "Transactions",
     "home": "Home",
-    "lifecycle": "Lifecycle",
-    "analytics": "Analytics",
-    "projects": "Projects",
-    "team": "Team",
-    "documents": "Documents",
-    "dataLibrary": "Data Library",
-    "wordAssistant": "Word Assistant",
-    "more": "More",
     "logout": "Logout"
   },
   "pages": {
@@ -209,6 +198,118 @@
       "residentsMin": "Number of residents cannot be negative",
       "residentsMax": "Number of residents cannot exceed 50",
       "residentsInteger": "Number of residents must be a whole number"
+    }
+  },
+  "rooms": {
+    "title": "Rooms",
+    "subtitle": "Manage rooms registered in the system",
+    "recent": "Recent Rooms",
+    "addNew": "New Room",
+    "viewAll": "View All",
+    "fields": {
+      "description": "Description",
+      "descriptionPlaceholder": "Ex: Main Conference Room",
+      "capacity": "Capacity",
+      "capacityPlaceholder": "Ex: 10",
+      "active": "Active"
+    },
+    "validation": {
+      "descriptionRequired": "Description is required",
+      "descriptionMaxLength": "Description cannot exceed 200 characters",
+      "capacityRequired": "Capacity is required",
+      "capacityInvalid": "Capacity must be a valid number",
+      "capacityMin": "Capacity must be at least 1",
+      "capacityMax": "Capacity cannot exceed 100"
+    },
+    "messages": {
+      "created": "Room created successfully!",
+      "updated": "Room updated successfully!",
+      "deleted": "Room deleted successfully!",
+      "error": "Error saving room. Please try again.",
+      "confirmDelete": "Are you sure you want to delete this room?"
+    }
+  },
+  "trainees": {
+    "title": "Trainees",
+    "subtitle": "Manage trainees registered in the system",
+    "recent": "Recent Trainees",
+    "addNew": "New Trainee",
+    "viewAll": "View All"
+  },
+  "supervisors": {
+    "title": "Supervisors",
+    "subtitle": "Manage supervisors registered in the system",
+    "recent": "Recent Supervisors",
+    "addNew": "New Supervisor",
+    "viewAll": "View All"
+  },
+  "users": {
+    "fields": {
+      "name": "Name",
+      "namePlaceholder": "Ex: John Doe",
+      "email": "Email",
+      "emailPlaceholder": "Ex: user@estacio.br",
+      "password": "Password",
+      "passwordPlaceholder": "Minimum 6 characters",
+      "active": "Active"
+    },
+    "validation": {
+      "nameMinLength": "Name must be at least 2 characters",
+      "nameMaxLength": "Name cannot exceed 100 characters",
+      "emailInvalid": "Invalid email address",
+      "emailDomain": "Email must be from an allowed domain",
+      "passwordMinLength": "Password must be at least 6 characters"
+    },
+    "messages": {
+      "created": "User created successfully!",
+      "updated": "User updated successfully!",
+      "deleted": "User deleted successfully!",
+      "error": "Error saving user. Please try again.",
+      "confirmDelete": "Are you sure you want to delete this user?",
+      "alreadyExists": "User with this email already has this profile"
+    }
+  },
+  "calendar": {
+    "title": "Calendar",
+    "subtitle": "Manage appointments and schedules",
+    "newAppointment": "New Appointment",
+    "fields": {
+      "room": "Room",
+      "roomPlaceholder": "Select a room",
+      "user": "User",
+      "userPlaceholder": "Select a user",
+      "date": "Date",
+      "dayOfWeek": "Day of Week",
+      "time": "Start Time",
+      "timePlaceholder": "Select time",
+      "recurrence": "Recurrence"
+    },
+    "recurrence": {
+      "none": "None (specific date)",
+      "weekly": "Weekly",
+      "biweekly": "Biweekly"
+    },
+    "daysOfWeek": {
+      "0": "Sunday",
+      "1": "Monday",
+      "2": "Tuesday",
+      "3": "Wednesday",
+      "4": "Thursday",
+      "5": "Friday",
+      "6": "Saturday"
+    },
+    "validation": {
+      "roomRequired": "Room is required",
+      "userRequired": "User is required",
+      "timeInvalid": "Invalid time format",
+      "dateOrDayRequired": "Date or day of week is required based on recurrence"
+    },
+    "messages": {
+      "created": "Appointment created successfully!",
+      "deleted": "Appointment deleted successfully!",
+      "error": "Error saving appointment. Please try again.",
+      "collision": "This time slot is already booked for this room",
+      "confirmDelete": "Are you sure you want to delete this appointment?"
     }
   }
 }

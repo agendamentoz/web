@@ -16,6 +16,16 @@ import NotFound from "./pages/NotFound";
 import ResidenceForm from "./pages/residence/ResidenceForm";
 import ResidenceHome from "./pages/residence/ResidenceHome.tsx";
 import ResidenceTable from "./pages/residence/ResidenceTable.tsx";
+import RoomsOverview from "./pages/dashboard/rooms/index";
+import RoomsList from "./pages/dashboard/rooms/list";
+import RoomForm from "./pages/dashboard/rooms/form";
+import TraineesOverview from "./pages/dashboard/trainees/index";
+import TraineesList from "./pages/dashboard/trainees/list";
+import TraineeForm from "./pages/dashboard/trainees/form";
+import SupervisorsOverview from "./pages/dashboard/supervisors/index";
+import SupervisorsList from "./pages/dashboard/supervisors/list";
+import SupervisorForm from "./pages/dashboard/supervisors/form";
+import CalendarPage from "./pages/dashboard/calendar/index";
 import "./lib/i18n";
 
 const queryClient = new QueryClient();
@@ -41,10 +51,33 @@ const App = () => (
                   }
                 >
                   <Route index element={<DashboardHome />} />
+                  
+                  {/* Residence routes */}
                   <Route path="residence" element={<ResidenceHome />} />
                   <Route path="residence/search" element={<ResidenceTable />} />
                   <Route path="residence/new" element={<ResidenceForm />} />
                   <Route path="residence/:id" element={<ResidenceForm />} />
+                  
+                  {/* Rooms routes */}
+                  <Route path="rooms" element={<RoomsOverview />} />
+                  <Route path="rooms/list" element={<RoomsList />} />
+                  <Route path="rooms/new" element={<RoomForm />} />
+                  <Route path="rooms/:id" element={<RoomForm />} />
+                  
+                  {/* Trainees routes */}
+                  <Route path="trainees" element={<TraineesOverview />} />
+                  <Route path="trainees/list" element={<TraineesList />} />
+                  <Route path="trainees/new" element={<TraineeForm />} />
+                  <Route path="trainees/:id" element={<TraineeForm />} />
+                  
+                  {/* Supervisors routes */}
+                  <Route path="supervisors" element={<SupervisorsOverview />} />
+                  <Route path="supervisors/list" element={<SupervisorsList />} />
+                  <Route path="supervisors/new" element={<SupervisorForm />} />
+                  <Route path="supervisors/:id" element={<SupervisorForm />} />
+                  
+                  {/* Calendar routes */}
+                  <Route path="calendar" element={<CalendarPage />} />
                 </Route>
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                 <Route path="*" element={<NotFound />} />

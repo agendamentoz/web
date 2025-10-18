@@ -1,0 +1,59 @@
+import { Room } from "@/types/room";
+
+const STORAGE_KEY = "rooms";
+
+export const roomService = {
+  async list(options?: { limit?: number }): Promise<Room[]> {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    const rooms: Room[] = stored ? JSON.parse(stored) : [];
+    
+    if (options?.limit) {
+      return rooms.slice(0, options.limit);
+    }
+    
+    return rooms;
+  },
+
+  async getById(id: string): Promise<Room | null> {
+    const rooms = await this.list();
+    return rooms.find((r) => r.id === id) || null;
+  },
+
+  async create(data: Omit<Room, "id" | "createdAt" | "updatedAt">): Promise<Room> {
+    const rooms = await this.list();
+    const newRoom: Room = {
+      ...data,
+      id: crypto.randomUUID(),
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    };
+    
+    rooms.push(newRoom);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(rooms));
+    return newRoom;
+  },
+
+  async update(id: string, data: Partial<Room>): Promise<Room> {
+    const rooms = await this.list();
+    const index = rooms.findIndex((r) => r.id === id);
+    
+    if (index === -1) {
+      throw new Error("Room not found");
+    }
+    
+    rooms[index] = {
+      ...rooms[index],
+      ...data,
+      updatedAt: new Date().toISOString(),
+    };
+    
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(rooms));
+    return rooms[index];
+  },
+
+  async delete(id: string): Promise<void> {
+    const rooms = await this.list();
+    const filtered = rooms.filter((r) => r.id !== id);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(filtered));
+  },
+};

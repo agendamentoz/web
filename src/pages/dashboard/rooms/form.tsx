@@ -1,0 +1,165 @@
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { createRoomSchema, RoomFormData } from "@/schemas/roomSchema";
+import { useTranslation } from "@/hooks/useTranslation";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { Checkbox } from "@/components/ui/checkbox";
+import { useNavigate, useParams } from "react-router-dom";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { roomService } from "@/services/local/roomService";
+import { toast } from "sonner";
+import { useEffect } from "react";
+import { ArrowLeft } from "lucide-react";
+
+export default function RoomForm() {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const { id } = useParams();
+  const queryClient = useQueryClient();
+  const isEditing = !!id;
+
+  const { data: room } = useQuery({
+    queryKey: ["rooms", id],
+    queryFn: () => roomService.getById(id!),
+    enabled: isEditing,
+  });
+
+  const form = useForm<RoomFormData>({
+    resolver: zodResolver(createRoomSchema()),
+    defaultValues: {
+      description: "",
+      capacity: 1,
+      active: true,
+    },
+  });
+
+  useEffect(() => {
+    if (room) {
+      form.reset({
+        description: room.description,
+        capacity: room.capacity,
+        active: room.active,
+      });
+    }
+  }, [room, form]);
+
+  const mutation = useMutation({
+    mutationFn: async (data: RoomFormData) => {
+      if (isEditing) {
+        return roomService.update(id, data);
+      }
+      return roomService.create({
+        description: data.description,
+        capacity: data.capacity,
+        active: data.active,
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["rooms"] });
+      toast.success(isEditing ? t("rooms.messages.updated") : t("rooms.messages.created"));
+      navigate("/dashboard/rooms");
+    },
+    onError: () => {
+      toast.error(t("rooms.messages.error"));
+    },
+  });
+
+  const onSubmit = (data: RoomFormData) => {
+    mutation.mutate(data);
+  };
+
+  return (
+    <section className="space-y-6">
+      <div className="flex items-center gap-4">
+        <Button variant="ghost" size="icon" onClick={() => navigate(-1)}>
+          <ArrowLeft className="h-4 w-4" />
+        </Button>
+        <div>
+          <h1 className="text-3xl font-bold">
+            {isEditing ? t("common.edit") : t("rooms.addNew")}
+          </h1>
+          <p className="text-muted-foreground">{t("rooms.subtitle")}</p>
+        </div>
+      </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>
+            {isEditing ? t("common.edit") : t("common.add")} {t("rooms.title")}
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+              <FormField
+                control={form.control}
+                name="description"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t("rooms.fields.description")}</FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder={t("rooms.fields.descriptionPlaceholder")}
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="capacity"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t("rooms.fields.capacity")}</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="number"
+                        placeholder={t("rooms.fields.capacityPlaceholder")}
+                        {...field}
+                        onChange={(e) => field.onChange(parseInt(e.target.value) || 0)}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="active"
+                render={({ field }) => (
+                  <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                    <FormControl>
+                      <Checkbox
+                        checked={field.value}
+                        onCheckedChange={field.onChange}
+                      />
+                    </FormControl>
+                    <div className="space-y-1 leading-none">
+                      <FormLabel>{t("rooms.fields.active")}</FormLabel>
+                    </div>
+                  </FormItem>
+                )}
+              />
+
+              <div className="flex gap-2">
+                <Button type="submit" disabled={mutation.isPending}>
+                  {mutation.isPending ? t("common.saving") : t("common.save")}
+                </Button>
+                <Button type="button" variant="outline" onClick={() => navigate(-1)}>
+                  {t("common.cancel")}
+                </Button>
+              </div>
+            </form>
+          </Form>
+        </CardContent>
+      </Card>
+    </section>
+  );
+}

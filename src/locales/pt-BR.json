@@ -32,23 +32,12 @@
     "dashboard": "Dashboard",
     "registrations": "Cadastros",
     "residences": "Residências",
-    "costCenters": "Centros de Custo",
-    "categories": "Categorias",
-    "providers": "Prestadores",
+    "rooms": "Salas",
+    "trainees": "Estagiários",
+    "supervisors": "Supervisores",
+    "calendar": "Agenda",
     "financial": "Financeiro",
-    "financialManagement": "Gestão Financeira",
-    "reports": "Relatórios",
-    "residence": "Residência",
-    "transactions": "Transações",
     "home": "Início",
-    "lifecycle": "Ciclo de Vida",
-    "analytics": "Analytics",
-    "projects": "Projetos",
-    "team": "Equipe",
-    "documents": "Documentos",
-    "dataLibrary": "Biblioteca de Dados",
-    "wordAssistant": "Assistente de Texto",
-    "more": "Mais",
     "logout": "Sair"
   },
   "pages": {
@@ -209,6 +198,118 @@
       "residentsMin": "Número de moradores não pode ser negativo",
       "residentsMax": "Número de moradores não pode exceder 50",
       "residentsInteger": "Número de moradores deve ser um número inteiro"
+    }
+  },
+  "rooms": {
+    "title": "Salas",
+    "subtitle": "Gerencie as salas cadastradas no sistema",
+    "recent": "Salas Recentes",
+    "addNew": "Nova Sala",
+    "viewAll": "Ver Todos",
+    "fields": {
+      "description": "Descrição",
+      "descriptionPlaceholder": "Ex: Sala de Reuniões Principal",
+      "capacity": "Capacidade",
+      "capacityPlaceholder": "Ex: 10",
+      "active": "Ativa"
+    },
+    "validation": {
+      "descriptionRequired": "Descrição é obrigatória",
+      "descriptionMaxLength": "Descrição não pode exceder 200 caracteres",
+      "capacityRequired": "Capacidade é obrigatória",
+      "capacityInvalid": "Capacidade deve ser um número válido",
+      "capacityMin": "Capacidade deve ser maior que zero",
+      "capacityMax": "Capacidade não pode exceder 100"
+    },
+    "messages": {
+      "created": "Sala cadastrada com sucesso!",
+      "updated": "Sala atualizada com sucesso!",
+      "deleted": "Sala excluída com sucesso!",
+      "error": "Erro ao salvar sala. Tente novamente.",
+      "confirmDelete": "Tem certeza que deseja excluir esta sala?"
+    }
+  },
+  "trainees": {
+    "title": "Estagiários",
+    "subtitle": "Gerencie os estagiários cadastrados no sistema",
+    "recent": "Estagiários Recentes",
+    "addNew": "Novo Estagiário",
+    "viewAll": "Ver Todos"
+  },
+  "supervisors": {
+    "title": "Supervisores",
+    "subtitle": "Gerencie os supervisores cadastrados no sistema",
+    "recent": "Supervisores Recentes",
+    "addNew": "Novo Supervisor",
+    "viewAll": "Ver Todos"
+  },
+  "users": {
+    "fields": {
+      "name": "Nome",
+      "namePlaceholder": "Ex: João Silva",
+      "email": "E-mail",
+      "emailPlaceholder": "Ex: usuario@estacio.br",
+      "password": "Senha",
+      "passwordPlaceholder": "Mínimo 6 caracteres",
+      "active": "Ativo"
+    },
+    "validation": {
+      "nameMinLength": "Nome deve ter pelo menos 2 caracteres",
+      "nameMaxLength": "Nome não pode exceder 100 caracteres",
+      "emailInvalid": "E-mail inválido",
+      "emailDomain": "E-mail deve ser de um domínio permitido",
+      "passwordMinLength": "Senha deve ter pelo menos 6 caracteres"
+    },
+    "messages": {
+      "created": "Usuário cadastrado com sucesso!",
+      "updated": "Usuário atualizado com sucesso!",
+      "deleted": "Usuário excluído com sucesso!",
+      "error": "Erro ao salvar usuário. Tente novamente.",
+      "confirmDelete": "Tem certeza que deseja excluir este usuário?",
+      "alreadyExists": "Usuário com este e-mail já possui este perfil"
+    }
+  },
+  "calendar": {
+    "title": "Agenda",
+    "subtitle": "Gerencie agendamentos e horários",
+    "newAppointment": "Registrar Agendamento",
+    "fields": {
+      "room": "Sala",
+      "roomPlaceholder": "Selecione uma sala",
+      "user": "Usuário",
+      "userPlaceholder": "Selecione um usuário",
+      "date": "Data",
+      "dayOfWeek": "Dia da Semana",
+      "time": "Horário",
+      "timePlaceholder": "Selecione o horário",
+      "recurrence": "Recorrência"
+    },
+    "recurrence": {
+      "none": "Nenhuma (data específica)",
+      "weekly": "Semanal",
+      "biweekly": "Quinzenal"
+    },
+    "daysOfWeek": {
+      "0": "Domingo",
+      "1": "Segunda-feira",
+      "2": "Terça-feira",
+      "3": "Quarta-feira",
+      "4": "Quinta-feira",
+      "5": "Sexta-feira",
+      "6": "Sábado"
+    },
+    "validation": {
+      "roomRequired": "Sala é obrigatória",
+      "userRequired": "Usuário é obrigatório",
+      "timeInvalid": "Formato de horário inválido",
+      "dateOrDayRequired": "Data ou dia da semana é obrigatório conforme a recorrência"
+    },
+    "messages": {
+      "created": "Agendamento criado com sucesso!",
+      "deleted": "Agendamento excluído com sucesso!",
+      "error": "Erro ao salvar agendamento. Tente novamente.",
+      "collision": "Este horário já está reservado para esta sala",
+      "confirmDelete": "Tem certeza que deseja excluir este agendamento?"
     }
   }
 }

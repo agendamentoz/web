@@ -21,12 +21,15 @@ const navigationItems = [
     group: 'registrations',
     items: [
       { icon: Database, label: 'residences', href: '/dashboard/residence' },
+      { icon: Database, label: 'rooms', href: '/dashboard/rooms' },
+      { icon: Database, label: 'trainees', href: '/dashboard/trainees' },
+      { icon: Database, label: 'supervisors', href: '/dashboard/supervisors' },
     ]
   },
   {
     group: 'financial',
     items: [
-      { icon: Zap, label: 'transactions', href: '/dashboard/transactions' },
+      { icon: Zap, label: 'calendar', href: '/dashboard/calendar' },
     ]
   }
 ];

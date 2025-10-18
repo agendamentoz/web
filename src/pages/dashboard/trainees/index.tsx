@@ -1,0 +1,101 @@
+import { useQuery } from "@tanstack/react-query";
+import { userService } from "@/services/local/userService";
+import { useTranslation } from "@/hooks/useTranslation";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Link } from "react-router-dom";
+import { Plus, Search } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Badge } from "@/components/ui/badge";
+import { useState } from "react";
+
+export default function TraineesOverview() {
+  const { t } = useTranslation();
+  const [searchTerm, setSearchTerm] = useState("");
+  
+  const { data: trainees = [], isLoading } = useQuery({
+    queryKey: ["trainees", "recent"],
+    queryFn: () => userService.list({ limit: 5, profile: "trainee" }),
+  });
+
+  const filteredTrainees = trainees.filter((trainee) =>
+    trainee.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    trainee.email.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
+  return (
+    <section className="space-y-6">
+      <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="text-3xl font-bold">{t("trainees.title")}</h1>
+          <p className="text-muted-foreground">{t("trainees.subtitle")}</p>
+        </div>
+
+        <div className="flex gap-2">
+          <div className="relative">
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Input
+              placeholder={t("common.search")}
+              className="pl-9 w-48"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
+          </div>
+          <Link to="new">
+            <Button>
+              <Plus className="mr-2 h-4 w-4" />
+              {t("trainees.addNew")}
+            </Button>
+          </Link>
+        </div>
+      </header>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>{t("trainees.recent")}</CardTitle>
+        </CardHeader>
+        <CardContent>
+          {isLoading ? (
+            <p className="text-center text-muted-foreground">{t("common.loading")}</p>
+          ) : filteredTrainees.length === 0 ? (
+            <p className="text-center text-muted-foreground">{t("common.noData")}</p>
+          ) : (
+            <>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>{t("users.fields.name")}</TableHead>
+                    <TableHead>{t("users.fields.email")}</TableHead>
+                    <TableHead className="text-center">{t("common.active")}</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {filteredTrainees.map((trainee) => (
+                    <TableRow key={trainee.id}>
+                      <TableCell className="font-medium">{trainee.name}</TableCell>
+                      <TableCell>{trainee.email}</TableCell>
+                      <TableCell className="text-center">
+                        {trainee.active ? (
+                          <Badge variant="default">{t("common.active")}</Badge>
+                        ) : (
+                          <Badge variant="secondary">{t("common.inactive")}</Badge>
+                        )}
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+
+              <div className="mt-4 text-right">
+                <Link to="list">
+                  <Button variant="outline">{t("trainees.viewAll")}</Button>
+                </Link>
+              </div>
+            </>
+          )}
+        </CardContent>
+      </Card>
+    </section>
+  );
+}
