@@ -1,7 +1,9 @@
 import {
-  Database,
+  Building2,
+  Calendar,
+  GraduationCap,
   Home,
-  Zap,
+  UserCheck,
 } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -20,16 +22,15 @@ const navigationItems = [
   {
     group: 'registrations',
     items: [
-      { icon: Database, label: 'residences', href: '/dashboard/residence' },
-      { icon: Database, label: 'rooms', href: '/dashboard/rooms' },
-      { icon: Database, label: 'trainees', href: '/dashboard/trainees' },
-      { icon: Database, label: 'supervisors', href: '/dashboard/supervisors' },
+      { icon: Building2, label: 'rooms', href: '/dashboard/rooms' },
+      { icon: GraduationCap, label: 'trainees', href: '/dashboard/trainees' },
+      { icon: UserCheck, label: 'supervisors', href: '/dashboard/supervisors' },
     ]
   },
   {
     group: 'financial',
     items: [
-      { icon: Zap, label: 'calendar', href: '/dashboard/calendar' },
+      { icon: Calendar, label: 'calendar', href: '/dashboard/calendar' },
     ]
   }
 ];
