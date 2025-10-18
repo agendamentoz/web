@@ -1,0 +1,58 @@
+import { LogOut } from 'lucide-react';
+import { Outlet } from 'react-router-dom';
+import { useTranslation } from "@/hooks/useTranslation";
+import { useAuth } from "@/contexts/AuthContext";
+import { Button } from "@/components/ui/button";
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { LanguageSwitch } from "@/components/shared/LanguageSwitch";
+import { ThemeToggle } from "@/components/shared/ThemeToggle";
+import { DashboardSidebar } from "@/components/DashboardSidebar";
+
+const DashboardLayout = () => {
+  const { t } = useTranslation();
+  const { logout, user } = useAuth();
+
+  const handleLogout = () => {
+    logout();
+  };
+
+  return (
+    <SidebarProvider>
+      <div className="min-h-screen flex w-full">
+        <DashboardSidebar />
+        
+        <div className="flex-1 flex flex-col">
+          {/* Header */}
+          <header className="border-b">
+            <div className="flex h-16 items-center px-4 gap-4">
+              <SidebarTrigger />
+              <div className="flex items-center justify-between w-full">
+                <div className="flex items-center space-x-2">
+                  &nbsp;
+                </div>
+                <div className="flex items-center space-x-4">
+                  <LanguageSwitch />
+                  <ThemeToggle />
+                  <span className="text-sm text-muted-foreground">
+                    {user?.username}
+                  </span>
+                  <Button variant="outline" size="sm" onClick={handleLogout} className="flex items-center gap-2">
+                    <LogOut className="h-4 w-4" />
+                    {t("navigation.logout")}
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          {/* Main Content */}
+          <main className="flex-1 space-y-4 p-8 pt-6">
+            <Outlet />
+          </main>
+        </div>
+      </div>
+    </SidebarProvider>
+  );
+};
+
+export default DashboardLayout;

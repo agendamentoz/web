@@ -1,0 +1,214 @@
+{
+  "common": {
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "delete": "Excluir",
+    "edit": "Editar",
+    "add": "Adicionar",
+    "search": "Pesquisar",
+    "loading": "Carregando...",
+    "actions": "Ações",
+    "name": "Nome",
+    "description": "Descrição",
+    "active": "Ativo",
+    "inactive": "Inativo",
+    "createdAt": "Criado em",
+    "updatedAt": "Atualizado em",
+    "changeLanguage": "Alterar idioma",
+    "toggleTheme": "Alterar tema",
+    "welcome": "Bem-vindo",
+    "login": "Entrar",
+    "logout": "Sair",
+    "email": "E-mail",
+    "password": "Senha",
+    "error": "Erro",
+    "success": "Sucesso",
+    "back": "Voltar",
+    "all": "Todos",
+    "saving": "Salvando...",
+    "itemsSelected": "itens selecionados"
+  },
+  "navigation": {
+    "dashboard": "Dashboard",
+    "registrations": "Cadastros",
+    "residences": "Residências",
+    "costCenters": "Centros de Custo",
+    "categories": "Categorias",
+    "providers": "Prestadores",
+    "financial": "Financeiro",
+    "financialManagement": "Gestão Financeira",
+    "reports": "Relatórios",
+    "residence": "Residência",
+    "transactions": "Transações",
+    "home": "Início",
+    "lifecycle": "Ciclo de Vida",
+    "analytics": "Analytics",
+    "projects": "Projetos",
+    "team": "Equipe",
+    "documents": "Documentos",
+    "dataLibrary": "Biblioteca de Dados",
+    "wordAssistant": "Assistente de Texto",
+    "more": "Mais",
+    "logout": "Sair"
+  },
+  "pages": {
+    "index": {
+      "title": "Bem-vindo ao Seu App",
+      "subtitle": "Comece a construir seu projeto incrível aqui!"
+    },
+    "notFound": {
+      "title": "404",
+      "message": "Ops! Página não encontrada",
+      "returnHome": "Voltar ao Início"
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "quickCreate": "Criação Rápida",
+      "welcome": "Bem-vindo ao Sistema de Gestão Financeira",
+      "totalRevenue": "Receita Total",
+      "newCustomers": "Novos Clientes",
+      "activeAccounts": "Contas Ativas",
+      "growthRate": "Taxa de Crescimento",
+      "totalVisitors": "Total de Visitantes",
+      "lastMonths": "últimos meses",
+      "trendingUp": "Em alta este mês",
+      "down20Percent": "Queda de 20% neste período",
+      "strongRetention": "Forte retenção de usuários",
+      "steadyPerformance": "Desempenho estável",
+      "visitorsLast6Months": "Visitantes dos últimos 6 meses",
+      "acquisitionNeedsAttention": "Aquisição precisa de atenção",
+      "engagementExceedTargets": "Engajamento supera metas",
+      "meetsGrowthProjections": "Atinge projeções de crescimento",
+      "last3Months": "Últimos 3 meses",
+      "last30Days": "Últimos 30 dias",
+      "last7Days": "Últimos 7 dias",
+      "chartPlaceholder": "Gráfico de visitantes será implementado aqui",
+      "mockArea": "(Área de gráfico mockada)",
+      "totalForThe": "Total dos últimos"
+    },
+    "residences": {
+      "title": "Residências",
+      "subtitle": "Gerencie suas propriedades residenciais",
+      "addNew": "Nova Residência",
+      "address": "Endereço"
+    },
+    "costCenters": {
+      "title": "Centros de Custo",
+      "subtitle": "Gerencie os centros de custo",
+      "addNew": "Novo Centro de Custo"
+    },
+    "categories": {
+      "title": "Categorias",
+      "subtitle": "Gerencie as categorias financeiras",
+      "addNew": "Nova Categoria",
+      "type": "Tipo",
+      "income": "Receita",
+      "expense": "Despesa"
+    },
+    "providers": {
+      "title": "Prestadores",
+      "subtitle": "Gerencie prestadores de serviços",
+      "addNew": "Novo Prestador",
+      "document": "Documento",
+      "email": "E-mail",
+      "phone": "Telefone"
+    },
+    "auth": {
+      "login": "Login",
+      "email": "E-mail",
+      "password": "Senha",
+      "signIn": "Entrar",
+      "invalidCredentials": "Credenciais inválidas",
+      "signInToContinue": "Entre para continuar",
+      "enterEmailPassword": "Digite seu e-mail e senha abaixo para acessar sua conta",
+      "rememberMe": "Lembrar de mim",
+      "forgotPassword": "Esqueceu sua senha?",
+      "dontHaveAccount": "Não tem uma conta?",
+      "signUp": "Cadastre-se",
+      "termsOfService": "Termos de Serviço",
+      "privacyPolicy": "Política de Privacidade",
+      "agreeToTerms": "Ao clicar em continuar, você concorda com nossos",
+      "and": "e"
+    }
+  },
+  "messages": {
+    "confirmDelete": "Tem certeza que deseja excluir este item?",
+    "itemDeleted": "Item excluído com sucesso",
+    "itemSaved": "Item salvo com sucesso",
+    "error": "Ocorreu um erro",
+    "required": "Campo obrigatório"
+  },
+  "residence": {
+    "title": "Residências",
+    "subtitle": "Gerencie as residências cadastradas no sistema",
+    "recent": "Residências Recentes",
+    "search": {
+      "title": "Pesquisa de Residências",
+      "subtitle": "Encontre e gerencie todas as residências",
+      "placeholder": "Pesquisar por nome, endereço ou cidade..."
+    },
+    "form": {
+      "new": "Nova Residência",
+      "edit": "Editar Residência",
+      "newTitle": "Cadastrar Nova Residência",
+      "editTitle": "Editar Residência",
+      "newSubtitle": "Preencha os dados para cadastrar uma nova residência",
+      "editSubtitle": "Atualize os dados da residência"
+    },
+    "fields": {
+      "name": "Nome",
+      "namePlaceholder": "Ex: Casa da Praia",
+      "address": "Endereço",
+      "addressPlaceholder": "Ex: Rua das Flores, 123",
+      "city": "Cidade", 
+      "cityPlaceholder": "Ex: São Paulo",
+      "state": "Estado",
+      "zipCode": "CEP",
+      "type": "Tipo",
+      "status": "Status",
+      "residents": "Moradores"
+    },
+    "type": {
+      "house": "Casa",
+      "apartment": "Apartamento",
+      "condo": "Condomínio",
+      "other": "Outro"
+    },
+    "status": {
+      "active": "Ativa",
+      "inactive": "Inativa",
+      "maintenance": "Manutenção"
+    },
+    "messages": {
+      "created": "Residência cadastrada com sucesso!",
+      "updated": "Residência atualizada com sucesso!",
+      "deleted": "Residência excluída com sucesso!",
+      "error": "Erro ao salvar residência. Tente novamente.",
+      "loadError": "Erro ao carregar residências",
+      "confirmDelete": "Tem certeza que deseja excluir esta residência?",
+      "noResults": "Nenhuma residência encontrada",
+      "searchPlaceholder": "Buscar por nome, endereço ou cidade..."
+    },
+    "validation": {
+      "nameRequired": "Nome é obrigatório",
+      "nameMinLength": "Nome deve ter pelo menos 2 caracteres",
+      "nameMaxLength": "Nome não pode exceder 100 caracteres",
+      "addressRequired": "Endereço é obrigatório",
+      "addressMinLength": "Endereço deve ter pelo menos 5 caracteres",
+      "addressMaxLength": "Endereço não pode exceder 200 caracteres",
+      "cityRequired": "Cidade é obrigatória",
+      "cityMinLength": "Cidade deve ter pelo menos 2 caracteres",
+      "cityMaxLength": "Cidade não pode exceder 100 caracteres",
+      "stateRequired": "Estado é obrigatório",
+      "stateLength": "Estado deve ter exatamente 2 caracteres",
+      "stateFormat": "Estado deve estar em formato maiúsculo (ex: SP)",
+      "zipCodeRequired": "CEP é obrigatório",
+      "zipCodeFormat": "CEP deve estar no formato 00000-000",
+      "typeRequired": "Tipo de imóvel é obrigatório",
+      "statusRequired": "Status é obrigatório",
+      "residentsMin": "Número de moradores não pode ser negativo",
+      "residentsMax": "Número de moradores não pode exceder 50",
+      "residentsInteger": "Número de moradores deve ser um número inteiro"
+    }
+  }
+}

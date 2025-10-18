@@ -1,0 +1,214 @@
+{
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "search": "Search",
+    "loading": "Loading...",
+    "actions": "Actions",
+    "name": "Name",
+    "description": "Description",
+    "active": "Active",
+    "inactive": "Inactive",
+    "createdAt": "Created at",
+    "updatedAt": "Updated at",
+    "changeLanguage": "Change language",
+    "toggleTheme": "Toggle theme",
+    "welcome": "Welcome",
+    "login": "Login",
+    "logout": "Logout",
+    "email": "Email",
+    "password": "Password",
+    "error": "Error",
+    "success": "Success",
+    "back": "Back",
+    "all": "All",
+    "saving": "Saving...",
+    "itemsSelected": "items selected"
+  },
+  "navigation": {
+    "dashboard": "Dashboard",
+    "registrations": "Registrations",
+    "residences": "Residences",
+    "costCenters": "Cost Centers",
+    "categories": "Categories",
+    "providers": "Providers",
+    "financial": "Financial",
+    "financialManagement": "Financial Management",
+    "reports": "Reports",
+    "residence": "Residence",
+    "transactions": "Transactions",
+    "home": "Home",
+    "lifecycle": "Lifecycle",
+    "analytics": "Analytics",
+    "projects": "Projects",
+    "team": "Team",
+    "documents": "Documents",
+    "dataLibrary": "Data Library",
+    "wordAssistant": "Word Assistant",
+    "more": "More",
+    "logout": "Logout"
+  },
+  "pages": {
+    "index": {
+      "title": "Welcome to Your App",
+      "subtitle": "Start building your amazing project here!"
+    },
+    "notFound": {
+      "title": "404",
+      "message": "Oops! Page not found",
+      "returnHome": "Return to Home"
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "quickCreate": "Quick Create",
+      "welcome": "Welcome to Financial Management System",
+      "totalRevenue": "Total Revenue",
+      "newCustomers": "New Customers",
+      "activeAccounts": "Active Accounts",
+      "growthRate": "Growth Rate",
+      "totalVisitors": "Total Visitors",
+      "lastMonths": "last months",
+      "trendingUp": "Trending up this month",
+      "down20Percent": "Down 20% this period",
+      "strongRetention": "Strong user retention",
+      "steadyPerformance": "Steady performance increase",
+      "visitorsLast6Months": "Visitors for the last 6 months",
+      "acquisitionNeedsAttention": "Acquisition needs attention",
+      "engagementExceedTargets": "Engagement exceed targets",
+      "meetsGrowthProjections": "Meets growth projections",
+      "last3Months": "Last 3 months",
+      "last30Days": "Last 30 days",
+      "last7Days": "Last 7 days",
+      "chartPlaceholder": "Visitor chart will be implemented here",
+      "mockArea": "(Mocked chart area)",
+      "totalForThe": "Total for the"
+    },
+    "residences": {
+      "title": "Residences",
+      "subtitle": "Manage your residential properties",
+      "addNew": "New Residence",
+      "address": "Address"
+    },
+    "costCenters": {
+      "title": "Cost Centers",
+      "subtitle": "Manage cost centers",
+      "addNew": "New Cost Center"
+    },
+    "categories": {
+      "title": "Categories",
+      "subtitle": "Manage financial categories",
+      "addNew": "New Category",
+      "type": "Type",
+      "income": "Income",
+      "expense": "Expense"
+    },
+    "providers": {
+      "title": "Providers",
+      "subtitle": "Manage service providers",
+      "addNew": "New Provider",
+      "document": "Document",
+      "email": "Email",
+      "phone": "Phone"
+    },
+    "auth": {
+      "login": "Login",
+      "email": "Email",
+      "password": "Password",
+      "signIn": "Sign in",
+      "invalidCredentials": "Invalid credentials",
+      "signInToContinue": "Sign in to continue",
+      "enterEmailPassword": "Enter your email and password below to access your account",
+      "rememberMe": "Remember me",
+      "forgotPassword": "Forgot your password?",
+      "dontHaveAccount": "Don't have an account?",
+      "signUp": "Sign up",
+      "termsOfService": "Terms of Service",
+      "privacyPolicy": "Privacy Policy",
+      "agreeToTerms": "By clicking continue, you agree to our",
+      "and": "and"
+    }
+  },
+  "messages": {
+    "confirmDelete": "Are you sure you want to delete this item?",
+    "itemDeleted": "Item deleted successfully",
+    "itemSaved": "Item saved successfully",
+    "error": "An error occurred",
+    "required": "Required field"
+  },
+  "residence": {
+    "title": "Residences",
+    "subtitle": "Manage residences registered in the system",
+    "recent": "Recent Residences",
+    "search": {
+      "title": "Residence Search",
+      "subtitle": "Find and manage all residences",
+      "placeholder": "Search by name, address or city..."
+    },
+    "form": {
+      "new": "New Residence",
+      "edit": "Edit Residence",
+      "newTitle": "Register New Residence",
+      "editTitle": "Edit Residence",
+      "newSubtitle": "Fill in the data to register a new residence",
+      "editSubtitle": "Update residence data"
+    },
+    "fields": {
+      "name": "Name",
+      "namePlaceholder": "Ex: Beach House",
+      "address": "Address",
+      "addressPlaceholder": "Ex: Flower Street, 123",
+      "city": "City",
+      "cityPlaceholder": "Ex: São Paulo",
+      "state": "State",
+      "zipCode": "ZIP Code",
+      "type": "Type",
+      "status": "Status",
+      "residents": "Residents"
+    },
+    "type": {
+      "house": "House",
+      "apartment": "Apartment",
+      "condo": "Condo",
+      "other": "Other"
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive",
+      "maintenance": "Maintenance"
+    },
+    "messages": {
+      "created": "Residence created successfully!",
+      "updated": "Residence updated successfully!",
+      "deleted": "Residence deleted successfully!",
+      "error": "Error saving residence. Please try again.",
+      "loadError": "Error loading residences",
+      "confirmDelete": "Are you sure you want to delete this residence?",
+      "noResults": "No residences found",
+      "searchPlaceholder": "Search by name, address or city..."
+    },
+    "validation": {
+      "nameRequired": "Name is required",
+      "nameMinLength": "Name must be at least 2 characters",
+      "nameMaxLength": "Name cannot exceed 100 characters",
+      "addressRequired": "Address is required",
+      "addressMinLength": "Address must be at least 5 characters",
+      "addressMaxLength": "Address cannot exceed 200 characters",
+      "cityRequired": "City is required",
+      "cityMinLength": "City must be at least 2 characters",
+      "cityMaxLength": "City cannot exceed 100 characters",
+      "stateRequired": "State is required",
+      "stateLength": "State must be exactly 2 characters",
+      "stateFormat": "State must be in uppercase format (e.g., SP)",
+      "zipCodeRequired": "ZIP code is required",
+      "zipCodeFormat": "ZIP code must be in format 00000-000",
+      "typeRequired": "Property type is required",
+      "statusRequired": "Status is required",
+      "residentsMin": "Number of residents cannot be negative",
+      "residentsMax": "Number of residents cannot exceed 50",
+      "residentsInteger": "Number of residents must be a whole number"
+    }
+  }
+}

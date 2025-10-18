@@ -1,0 +1,106 @@
+import { useState } from "react";
+import { Navigate } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Checkbox } from "@/components/ui/checkbox";
+import { useTranslation } from "@/hooks/useTranslation";
+import { useAuth } from "@/contexts/AuthContext";
+import { LanguageSwitch } from "@/components/shared/LanguageSwitch";
+import { ThemeToggle } from "@/components/shared/ThemeToggle";
+import { Eye, EyeOff } from "lucide-react";
+const Login = () => {
+  const {
+    t
+  } = useTranslation();
+  const {
+    login,
+    isAuthenticated,
+    isLoading
+  } = useAuth();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(false);
+  const [error, setError] = useState("");
+  if (isAuthenticated) {
+    return <Navigate to="/dashboard" replace />;
+  }
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+    try {
+      await login(email, password);
+    } catch (err) {
+      setError(t("pages.auth.invalidCredentials"));
+    }
+  };
+  return <div className="container relative min-h-screen flex-col items-center justify-center grid lg:max-w-none lg:grid-cols-2 lg:px-0">
+      <div className="absolute top-4 right-4 z-10 flex items-center gap-2">
+        <ThemeToggle />
+        <LanguageSwitch />
+      </div>
+      <div className="relative hidden h-full flex-col bg-muted p-10 text-white lg:flex dark:border-r">
+        <div className="absolute inset-0 bg-zinc-900" />
+        
+        <div className="relative z-20 mt-auto">
+          <blockquote className="space-y-2">
+            
+            
+          </blockquote>
+        </div>
+      </div>
+      <div className="lg:p-8">
+        <div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[350px]">
+          <div className="flex flex-col space-y-2 text-center">
+            <h1 className="text-2xl font-semibold tracking-tight">
+              {t("pages.auth.signInToContinue")}
+            </h1>
+            <p className="text-sm text-muted-foreground">
+              {t("pages.auth.enterEmailPassword")}
+            </p>
+          </div>
+          <div className="grid gap-6">
+            <form onSubmit={handleSubmit}>
+              <div className="grid gap-2">
+                <div className="grid gap-1">
+                  <Label className="sr-only" htmlFor="email">
+                    {t("pages.auth.email")}
+                  </Label>
+                  <Input id="email" placeholder={t("pages.auth.email")} type="email" autoCapitalize="none" autoComplete="email" autoCorrect="off" disabled={isLoading} value={email} onChange={e => setEmail(e.target.value)} required />
+                </div>
+                <div className="grid gap-1">
+                  <Label className="sr-only" htmlFor="password">
+                    {t("pages.auth.password")}
+                  </Label>
+                  <div className="relative">
+                    <Input id="password" placeholder={t("pages.auth.password")} type={showPassword ? "text" : "password"} autoCapitalize="none" autoComplete="current-password" disabled={isLoading} value={password} onChange={e => setPassword(e.target.value)} required className="pr-10" />
+                    <Button type="button" variant="ghost" size="sm" className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent" onClick={() => setShowPassword(!showPassword)} disabled={isLoading}>
+                      {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                      <span className="sr-only">
+                        {showPassword ? "Hide password" : "Show password"}
+                      </span>
+                    </Button>
+                  </div>
+                </div>
+                <div className="flex items-center space-x-2 px-0 py-[4px]">
+                  <Checkbox id="remember" checked={rememberMe} onCheckedChange={checked => setRememberMe(checked as boolean)} />
+                  <Label htmlFor="remember" className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 py-[2px]">
+                    {t("pages.auth.rememberMe")}
+                  </Label>
+                </div>
+                {error && <div className="text-sm text-destructive text-center">
+                    {error}
+                  </div>}
+                <Button disabled={isLoading} type="submit" className="w-full">
+                  {isLoading ? t("common.loading") : t("pages.auth.signIn")}
+                </Button>
+              </div>
+            </form>
+          </div>
+          
+        </div>
+      </div>
+    </div>;
+};
+export default Login;
