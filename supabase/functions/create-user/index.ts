@@ -32,13 +32,13 @@ serve(async (req) => {
       auth: { autoRefreshToken: false, persistSession: false },
     });
 
-    // Snapshot inicial para rollback
+    // Initial snapshot for rollback
     let authUserId: string | null = null;
     let authUserExisted = false;
     let publicUserExisted = false;
     let existingRoles: string[] = [];
 
-    // 1) Verificar se usuário já existe em auth.users
+    // 1) Check if user already exists in auth.users
     const { data: existingAuthUser } = await supabaseAdmin.auth.admin.listUsers();
     const authUser = existingAuthUser?.users?.find((u) => u.email === email);
 
@@ -47,7 +47,7 @@ serve(async (req) => {
       authUserExisted = true;
       console.log(`User already exists in auth.users with id: ${authUserId}`);
     } else {
-      // Criar novo usuário em auth.users
+      // Create new user in auth.users
       const { data: authData, error: authError } = await supabaseAdmin.auth.admin.createUser({
         email,
         password: password || crypto.randomUUID(),
@@ -63,7 +63,7 @@ serve(async (req) => {
       console.log(`Created new auth user with id: ${authUserId}`);
     }
 
-    // 2) Verificar estado atual do public.users
+    // 2) Check current state of public.users
     const { data: existingPublicUser } = await supabaseAdmin
       .from("users")
       .select("*")
@@ -75,7 +75,7 @@ serve(async (req) => {
       console.log(`User already exists in public.users with id: ${existingPublicUser.id}`);
     }
 
-    // 3) Verificar roles existentes
+    // 3) Check existing roles
     if (existingPublicUser) {
       const { data: currentRoles } = await supabaseAdmin
         .from("user_roles")
@@ -84,11 +84,11 @@ serve(async (req) => {
       existingRoles = (currentRoles || []).map((r: any) => r.role);
     }
 
-    // 4) Upsert em public.users (usando mesmo ID do auth.users)
+    // 4) Upsert in public.users (using same ID as auth.users)
     const { data: publicUser, error: publicUserError } = await supabaseAdmin
       .from("users")
       .upsert({
-        id: authUserId, // Usar mesmo ID do auth.users
+        id: authUserId, // Use same ID as auth.users
         email,
         name,
         active,
@@ -100,14 +100,14 @@ serve(async (req) => {
       .single();
 
     if (publicUserError || !publicUser) {
-      // Rollback: deletar auth user apenas se foi criado agora
+      // Rollback: delete auth user only if it was just created
       if (!authUserExisted && authUserId) {
         await supabaseAdmin.auth.admin.deleteUser(authUserId);
       }
       return jsonResponse({ error: publicUserError?.message || "Failed to upsert public user" }, { status: 500 });
     }
 
-    // 5) Upsert roles (se fornecidos)
+    // 5) Upsert roles (if provided)
     if (Array.isArray(profiles) && profiles.length > 0) {
       const rolesToUpsert = profiles.map((role: string) => ({ 
         user_id: publicUser.id, 
@@ -122,9 +122,9 @@ serve(async (req) => {
 
       if (rolesError) {
         console.error("Failed to upsert roles:", rolesError);
-        // Rollback completo
+        // Complete rollback
         
-        // Restaurar roles ao estado original
+        // Restore roles to original state
         if (existingRoles.length > 0) {
           await supabaseAdmin
             .from("user_roles")
@@ -143,7 +143,7 @@ serve(async (req) => {
             .eq("user_id", publicUser.id);
         }
 
-        // Restaurar ou deletar public.users
+        // Restore or delete public.users
         if (publicUserExisted && existingPublicUser) {
           await supabaseAdmin
             .from("users")
@@ -156,7 +156,7 @@ serve(async (req) => {
             .eq("id", publicUser.id);
         }
 
-        // Deletar auth user apenas se foi criado agora
+        // Delete auth user only if it was just created
         if (!authUserExisted && authUserId) {
           await supabaseAdmin.auth.admin.deleteUser(authUserId);
         }
@@ -165,7 +165,7 @@ serve(async (req) => {
       }
     }
 
-    // 6) Buscar roles finais
+    // 6) Fetch final roles
     const { data: roles } = await supabaseAdmin
       .from("user_roles")
       .select("role")
