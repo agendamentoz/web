@@ -282,7 +282,7 @@
     "fields": {
       "room": "Sala",
       "roomPlaceholder": "Selecione uma sala",
-      "user": "Usuário",
+      "user": "Estagiário",
       "userPlaceholder": "Selecione um usuário",
       "date": "Data",
       "startDate": "Data de Início",
