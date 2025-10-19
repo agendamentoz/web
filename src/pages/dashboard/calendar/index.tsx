@@ -389,7 +389,7 @@ export default function CalendarPage() {
             } : {
               left: 'prev,next today',
               center: 'title',
-              right: 'dayGridMonth,timeGridWeek,timeGridDay'
+              right: 'dayGridMonth,timeGridWeek,timeGrid3Days,timeGridDay'
             }}
             views={{
               timeGrid3Days: {
