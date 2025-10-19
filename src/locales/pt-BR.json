@@ -35,8 +35,8 @@
     "rooms": "Salas",
     "trainees": "Estagiários",
     "supervisors": "Supervisores",
-    "calendar": "Agenda",
-    "financial": "Financeiro",
+    "calendar": "Agendamentos",
+    "schedule": "Agenda",
     "home": "Início",
     "logout": "Sair"
   },

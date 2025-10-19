@@ -1,12 +1,6 @@
-import {
-  Building2,
-  Calendar,
-  GraduationCap,
-  Home,
-  UserCheck,
-} from 'lucide-react';
-import { NavLink } from 'react-router-dom';
-import { useTranslation } from '@/hooks/useTranslation';
+import { Building2, Calendar, GraduationCap, Home, UserCheck } from "lucide-react";
+import { NavLink } from "react-router-dom";
+import { useTranslation } from "@/hooks/useTranslation";
 import {
   Sidebar,
   SidebarContent,
@@ -16,23 +10,21 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-} from '@/components/ui/sidebar';
+} from "@/components/ui/sidebar";
 
 const navigationItems = [
   {
-    group: 'registrations',
+    group: "registrations",
     items: [
-      { icon: Building2, label: 'rooms', href: '/dashboard/rooms' },
-      { icon: GraduationCap, label: 'trainees', href: '/dashboard/trainees' },
-      { icon: UserCheck, label: 'supervisors', href: '/dashboard/supervisors' },
-    ]
+      { icon: Building2, label: "rooms", href: "/dashboard/rooms" },
+      { icon: GraduationCap, label: "trainees", href: "/dashboard/trainees" },
+      { icon: UserCheck, label: "supervisors", href: "/dashboard/supervisors" },
+    ],
   },
   {
-    group: 'financial',
-    items: [
-      { icon: Calendar, label: 'calendar', href: '/dashboard/calendar' },
-    ]
-  }
+    group: "schedule",
+    items: [{ icon: Calendar, label: "calendar", href: "/dashboard/calendar" }],
+  },
 ];
 
 export function DashboardSidebar() {
@@ -47,16 +39,12 @@ export function DashboardSidebar() {
             <SidebarMenu>
               <SidebarMenuItem>
                 <SidebarMenuButton asChild>
-                  <NavLink 
-                    to="/dashboard" 
-                    className={({ isActive }) =>
-                      isActive 
-                        ? 'bg-muted text-primary font-medium' 
-                        : 'hover:bg-muted/50'
-                    }
+                  <NavLink
+                    to="/dashboard"
+                    className={({ isActive }) => (isActive ? "bg-muted text-primary font-medium" : "hover:bg-muted/50")}
                   >
                     <Home className="h-4 w-4" />
-                    <span>{t('navigation.home')}</span>
+                    <span>{t("navigation.home")}</span>
                   </NavLink>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -67,20 +55,16 @@ export function DashboardSidebar() {
         {/* Dynamic Navigation Groups */}
         {navigationItems.map((group) => (
           <SidebarGroup key={group.group}>
-            <SidebarGroupLabel>
-              {t(`navigation.${group.group}`)}
-            </SidebarGroupLabel>
+            <SidebarGroupLabel>{t(`navigation.${group.group}`)}</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
                 {group.items.map((item) => (
                   <SidebarMenuItem key={item.label}>
                     <SidebarMenuButton asChild>
-                      <NavLink 
+                      <NavLink
                         to={item.href}
                         className={({ isActive }) =>
-                          isActive 
-                            ? 'bg-muted text-primary font-medium' 
-                            : 'hover:bg-muted/50'
+                          isActive ? "bg-muted text-primary font-medium" : "hover:bg-muted/50"
                         }
                       >
                         <item.icon className="h-4 w-4" />
