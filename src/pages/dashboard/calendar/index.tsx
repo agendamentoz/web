@@ -10,7 +10,6 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import FormInfo from "./form-info";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useTranslation } from "@/hooks/useTranslation";
 import { getService } from "@/services";
@@ -20,12 +19,13 @@ import dayGridPlugin from "@fullcalendar/daygrid";
 import interactionPlugin from "@fullcalendar/interaction";
 import FullCalendar from "@fullcalendar/react";
 import timeGridPlugin from "@fullcalendar/timegrid";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { addDays, addWeeks, endOfWeek, parse, startOfWeek, differenceInCalendarWeeks } from "date-fns";
-import { RefreshCw, Plus } from "lucide-react";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { addDays, addWeeks, differenceInCalendarWeeks, endOfWeek, parse, startOfWeek } from "date-fns";
+import { Plus, RefreshCw } from "lucide-react";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import FormAppointment from "./form-appointment";
+import FormInfo from "./form-info";
 
 export default function CalendarPage () {
   const appointmentService = getService("appointment") as AppointmentService;
@@ -74,11 +74,10 @@ export default function CalendarPage () {
     const result: EventInput[] = [];
     const today = new Date();
     const weekStart = startOfWeek(today, { weekStartsOn: 1 });
-    const weekEnd = endOfWeek(today, { weekStartsOn: 1 });
 
     appointments.forEach((apt) => {
       if (apt.recurrence === "none" && apt.date) {
-        // Single event - parse date as local timezone to avoid timezone issues
+        // Single event - parse date as a local timezone to avoid timezone issues
         const [year, month, day] = apt.date.split("-").map(Number);
         const [hours, minutes] = apt.startTime.split(":").map(Number);
 
@@ -94,7 +93,10 @@ export default function CalendarPage () {
             appointment: apt,
           },
         });
-      } else if (apt.recurrence !== "none" && apt.dayOfWeek !== undefined && apt.startDate) {
+        return;
+      }
+
+      if (apt.recurrence !== "none" && apt.dayOfWeek !== undefined && apt.startDate) {
         const [hours, minutes] = apt.startTime.split(":").map(Number);
         const recurringStartDate = parse(apt.startDate, "yyyy-MM-dd", new Date());
 

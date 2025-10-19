@@ -184,6 +184,12 @@ All colors MUST be HSL.
     }
 }
 
+/* Make native date/time picker icons use a pointer cursor */
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+}
+
 @layer utilities {
     .event-pulse {
         position: relative;

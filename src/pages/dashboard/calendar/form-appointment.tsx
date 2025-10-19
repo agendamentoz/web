@@ -23,7 +23,7 @@ import { AppointmentService } from "@/types/services";
 import { Room } from "@/types/room";
 import { User } from "@/types/user";
 import { AppointmentWithDetails } from "@/types/appointment";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { useAuth } from "@/contexts/AuthContext";
 import { useUserRole } from "@/hooks/useUserRole";
@@ -40,8 +40,11 @@ interface FormAppointmentProps {
 export default function FormAppointment ({ rooms, users, appointments, open, onOpenChange, showTriggerButton = true }: FormAppointmentProps) {
   const { t } = useTranslation();
   const appointmentService = getService("appointment") as AppointmentService;
-  const queryClient = useQueryClient();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const { refetch } = useQuery({
+    queryKey: ["appointments"],
+    queryFn: () => appointmentService.listWithDetails(),
+  });
   const { user } = useAuth();
   const { isTrainee } = useUserRole();
 
@@ -101,7 +104,7 @@ export default function FormAppointment ({ rooms, users, appointments, open, onO
   }, [selectedDayOfWeek, recurrenceValue]);
 
   // Auto-set startDate when dayOfWeek changes in recurring mode
-  useMemo(() => {
+  useEffect(() => {
     if (nextDateForDayOfWeek && recurrenceValue !== "none") {
       form.setValue("startDate", nextDateForDayOfWeek);
     }
@@ -208,7 +211,6 @@ export default function FormAppointment ({ rooms, users, appointments, open, onO
         startDate: data.startDate,
       }),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["appointments"] });
       toast.success(t("calendar.messages.created"));
       handleOpenChange(false);
       form.reset({
@@ -220,6 +222,7 @@ export default function FormAppointment ({ rooms, users, appointments, open, onO
         recurrence: "none",
         startDate: "",
       });
+      refetch();
     },
     onError: (error: Error) => {
       console.error("Create mutation error:", error);
@@ -467,7 +470,7 @@ export default function FormAppointment ({ rooms, users, appointments, open, onO
               )}
             />
 
-            <div className="flex gap-2 pt-4">
+            <div className="flex gap-2 pt-4 justify-end">
               <Button
                 type="submit"
                 disabled={createMutation.isPending}

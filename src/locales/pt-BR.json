@@ -334,12 +334,12 @@
       "dayNotAllowed": "Este dia da semana não está disponível para agendamentos"
     },
     "messages": {
-    "created": "Agendamento criado com sucesso!",
-    "deleted": "Agendamento excluído com sucesso!",
-    "refreshed": "Agenda atualizada com sucesso!",
-    "error": "Erro ao salvar agendamento. Tente novamente.",
-    "collision": "Este horário já está reservado para esta sala",
-    "userCollision": "Este estagiário não está disponível neste horário",
+      "created": "Agendamento criado com sucesso!",
+      "deleted": "Agendamento excluído com sucesso!",
+      "refreshed": "Agenda atualizada com sucesso!",
+      "error": "Erro ao salvar agendamento. Tente novamente.",
+      "collision": "Este horário já está reservado para esta sala",
+      "userCollision": "Você já agendou outra sala para este horário",
       "confirmDelete": "Tem certeza que deseja excluir este agendamento?"
     }
   }
