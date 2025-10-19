@@ -375,7 +375,14 @@ export default function CalendarPage() {
             headerToolbar={{
               left: 'prev,next today',
               center: 'title',
-              right: 'timeGridWeek,timeGridDay'
+              right: 'timeGrid3Days,timeGridWeek,timeGridDay'
+            }}
+            views={{
+              timeGrid3Days: {
+                type: 'timeGrid',
+                duration: { days: 3 },
+                buttonText: '3 Dias'
+              }
             }}
             locale="pt-br"
             slotMinTime="08:00:00"
@@ -395,6 +402,11 @@ export default function CalendarPage() {
                   <div className="text-[10px] opacity-90 truncate">{apt.userName}</div>
                 </div>
               );
+            }}
+            buttonText={{
+              today: 'Hoje',
+              week: 'Semana',
+              day: 'Dia'
             }}
           />
         </CardContent>
