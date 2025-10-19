@@ -285,6 +285,7 @@
       "user": "User",
       "userPlaceholder": "Select a user",
       "date": "Date",
+      "startDate": "Start Date",
       "dayOfWeek": "Day of Week",
       "time": "Start Time",
       "timePlaceholder": "Select time",

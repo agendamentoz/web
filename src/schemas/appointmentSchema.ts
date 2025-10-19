@@ -18,12 +18,13 @@ export const createAppointmentSchema = () => {
     dayOfWeek: z.number().min(0).max(6).optional(),
     startTime: z.string().regex(/^\d{2}:\d{2}$/, t("calendar.validation.timeInvalid")),
     recurrence: z.enum(["none", "weekly", "biweekly"]).default("none"),
+    startDate: z.string().optional(),
   }).refine(
     (data) => {
       if (data.recurrence === "none") {
         return !!data.date;
       } else {
-        return data.dayOfWeek !== undefined;
+        return data.dayOfWeek !== undefined && !!data.startDate;
       }
     },
     {

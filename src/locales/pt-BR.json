@@ -285,6 +285,7 @@
       "user": "Usuário",
       "userPlaceholder": "Selecione um usuário",
       "date": "Data",
+      "startDate": "Data de Início",
       "dayOfWeek": "Dia da Semana",
       "time": "Horário",
       "timePlaceholder": "Selecione o horário",

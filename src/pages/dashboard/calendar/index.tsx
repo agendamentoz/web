@@ -69,6 +69,7 @@ export default function CalendarPage() {
       dayOfWeek: undefined,
       startTime: "",
       recurrence: "none",
+      startDate: "",
     },
   });
 
@@ -82,6 +83,7 @@ export default function CalendarPage() {
       dayOfWeek: data.dayOfWeek,
       startTime: data.startTime,
       recurrence: data.recurrence,
+      startDate: data.startDate,
     }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["appointments"] });
@@ -144,14 +146,18 @@ export default function CalendarPage() {
             appointment: apt,
           },
         });
-      } else if (apt.recurrence !== "none" && apt.dayOfWeek !== undefined) {
+      } else if (apt.recurrence !== "none" && apt.dayOfWeek !== undefined && apt.startDate) {
         // Recurring events - generate instances for next 12 weeks
         const [hours, minutes] = apt.startTime.split(':').map(Number);
+        const recurringStartDate = parse(apt.startDate, 'yyyy-MM-dd', new Date());
         
         for (let week = 0; week < 12; week++) {
           const instanceDate = addWeeks(weekStart, week);
           const dayOffset = (apt.dayOfWeek - instanceDate.getDay() + 7) % 7;
           const eventDate = addDays(instanceDate, dayOffset);
+          
+          // Skip if before recurring start date
+          if (eventDate < recurringStartDate) continue;
           
           // Skip if biweekly and odd week
           if (apt.recurrence === "biweekly" && week % 2 !== 0) continue;
@@ -298,37 +304,52 @@ export default function CalendarPage() {
                     )}
                   />
                 ) : (
-                  <FormField
-                    control={form.control}
-                    name="dayOfWeek"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>{t("calendar.fields.dayOfWeek")}</FormLabel>
-                        <Select 
-                          onValueChange={(val) => field.onChange(parseInt(val))} 
-                          value={field.value?.toString()}
-                        >
+                  <>
+                    <FormField
+                      control={form.control}
+                      name="startDate"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>{t("calendar.fields.startDate")}</FormLabel>
                           <FormControl>
-                            <SelectTrigger>
-                              <SelectValue />
-                            </SelectTrigger>
+                            <Input type="date" {...field} />
                           </FormControl>
-                           <SelectContent>
-                            {(() => {
-                              const allowedDaysEnv = import.meta.env.VITE_ALLOWED_DAYS || "1,2,3,4,5";
-                              const allowedDays = allowedDaysEnv.split(',').map((d: string) => parseInt(d.trim()));
-                              return allowedDays.map((day: number) => (
-                                <SelectItem key={day} value={day.toString()}>
-                                  {t(`calendar.daysOfWeek.${day}`)}
-                                </SelectItem>
-                              ));
-                            })()}
-                          </SelectContent>
-                        </Select>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="dayOfWeek"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>{t("calendar.fields.dayOfWeek")}</FormLabel>
+                          <Select 
+                            onValueChange={(val) => field.onChange(parseInt(val))} 
+                            value={field.value?.toString()}
+                          >
+                            <FormControl>
+                              <SelectTrigger>
+                                <SelectValue />
+                              </SelectTrigger>
+                            </FormControl>
+                             <SelectContent>
+                              {(() => {
+                                const allowedDaysEnv = import.meta.env.VITE_ALLOWED_DAYS || "1,2,3,4,5";
+                                const allowedDays = allowedDaysEnv.split(',').map((d: string) => parseInt(d.trim()));
+                                return allowedDays.map((day: number) => (
+                                  <SelectItem key={day} value={day.toString()}>
+                                    {t(`calendar.daysOfWeek.${day}`)}
+                                  </SelectItem>
+                                ));
+                              })()}
+                            </SelectContent>
+                          </Select>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </>
                 )}
 
                 <FormField
@@ -467,10 +488,18 @@ export default function CalendarPage() {
                 <p className="text-lg">{selectedAppointment.startTime} - {getEndTime(selectedAppointment.startTime)}</p>
               </div>
               {selectedAppointment.recurrence !== "none" && (
-                <div>
-                  <p className="text-sm font-medium text-muted-foreground">{t("calendar.fields.recurrence")}</p>
-                  <p className="text-lg">{t(`calendar.recurrence.${selectedAppointment.recurrence}`)}</p>
-                </div>
+                <>
+                  <div>
+                    <p className="text-sm font-medium text-muted-foreground">{t("calendar.fields.recurrence")}</p>
+                    <p className="text-lg">{t(`calendar.recurrence.${selectedAppointment.recurrence}`)}</p>
+                  </div>
+                  {selectedAppointment.startDate && (
+                    <div>
+                      <p className="text-sm font-medium text-muted-foreground">{t("calendar.fields.startDate")}</p>
+                      <p className="text-lg">{format(new Date(selectedAppointment.startDate), "dd/MM/yyyy", { locale: ptBR })}</p>
+                    </div>
+                  )}
+                </>
               )}
               {selectedAppointment.date && (
                 <div>

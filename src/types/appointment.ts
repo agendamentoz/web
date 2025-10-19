@@ -8,6 +8,7 @@ export interface Appointment {
   dayOfWeek?: number; // 0-6 for recurring
   startTime: string; // HH:mm format
   recurrence: RecurrenceType;
+  startDate?: string; // ISO date - start date for recurring appointments
   createdAt: string;
   updatedAt: string;
 }
