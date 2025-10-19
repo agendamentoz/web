@@ -55,6 +55,16 @@ export default function TraineeForm() {
     },
   });
 
+  const handleEmailUserChange = (value: string) => {
+    setEmailUser(value);
+    form.setValue("email", value + emailDomain, { shouldValidate: true });
+  };
+
+  const handleEmailDomainChange = (value: string) => {
+    setEmailDomain(value);
+    form.setValue("email", emailUser + value, { shouldValidate: true });
+  };
+
   useEffect(() => {
     if (user) {
       const [userPart, domainPart] = user.email.split("@");
@@ -69,8 +79,11 @@ export default function TraineeForm() {
         confirmPassword: "",
         supervisorId: user.user_id,
       });
+    } else {
+      // Initialize email field on mount for validation
+      form.setValue("email", emailUser + emailDomain);
     }
-  }, [user, form]);
+  }, [user, form, emailUser, emailDomain]);
 
   const mutation = useMutation({
     mutationFn: async (data: UserFormData) => {
@@ -143,6 +156,31 @@ export default function TraineeForm() {
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
               <FormField
                 control={form.control}
+                name="supervisorId"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t("trainees.fields.supervisor")}</FormLabel>
+                    <Select onValueChange={field.onChange} value={field.value}>
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder={t("trainees.fields.selectSupervisor")} />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent className="bg-background z-50">
+                        {supervisors.map((supervisor) => (
+                          <SelectItem key={supervisor.id} value={supervisor.id}>
+                            {supervisor.name}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
                 name="name"
                 render={({ field }) => (
                   <FormItem>
@@ -155,42 +193,44 @@ export default function TraineeForm() {
                 )}
               />
 
-              <div>
-                <FormLabel>{t("users.fields.email")}</FormLabel>
-                <div className="flex gap-2">
-                  <Input
-                    placeholder="usuario"
-                    value={emailUser}
-                    onChange={(e) => setEmailUser(e.target.value)}
-                    disabled={isEditing}
-                    className="flex-1"
-                  />
-                  <Select
-                    value={emailDomain}
-                    onValueChange={setEmailDomain}
-                    disabled={isEditing}
-                  >
-                    <SelectTrigger className="w-[220px]">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent className="bg-background">
-                      {ALLOWED_DOMAINS.map((domain) => (
-                        <SelectItem key={domain} value={domain}>
-                          {domain}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-                {form.formState.errors.email && (
-                  <p className="text-sm font-medium text-destructive mt-2">
-                    {form.formState.errors.email.message}
-                  </p>
+              <FormField
+                control={form.control}
+                name="email"
+                render={() => (
+                  <FormItem>
+                    <FormLabel>{t("users.fields.email")}</FormLabel>
+                    <div className="flex gap-2">
+                      <Input
+                        placeholder="usuario"
+                        value={emailUser}
+                        onChange={(e) => handleEmailUserChange(e.target.value)}
+                        disabled={isEditing}
+                        className="flex-1"
+                      />
+                      <Select
+                        value={emailDomain}
+                        onValueChange={handleEmailDomainChange}
+                        disabled={isEditing}
+                      >
+                        <SelectTrigger className="w-[220px]">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent className="bg-background z-50">
+                          {ALLOWED_DOMAINS.map((domain) => (
+                            <SelectItem key={domain} value={domain}>
+                              {domain}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <FormMessage />
+                  </FormItem>
                 )}
-              </div>
+              />
 
               {!isEditing && (
-                <>
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   <FormField
                     control={form.control}
                     name="password"
@@ -256,33 +296,8 @@ export default function TraineeForm() {
                       </FormItem>
                     )}
                   />
-                </>
+                </div>
               )}
-
-              <FormField
-                control={form.control}
-                name="supervisorId"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t("trainees.fields.supervisor")}</FormLabel>
-                    <Select onValueChange={field.onChange} value={field.value}>
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder={t("trainees.fields.selectSupervisor")} />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent className="bg-background z-50">
-                        {supervisors.map((supervisor) => (
-                          <SelectItem key={supervisor.id} value={supervisor.id}>
-                            {supervisor.name}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
 
               <FormField
                 control={form.control}
