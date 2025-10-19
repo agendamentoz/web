@@ -31,6 +31,7 @@ export default function RoomForm() {
     resolver: zodResolver(createRoomSchema()),
     defaultValues: {
       description: "",
+      color: "#3b82f6",
       active: true,
     },
   });
@@ -39,6 +40,7 @@ export default function RoomForm() {
     if (room) {
       form.reset({
         description: room.description,
+        color: room.color,
         active: room.active,
       });
     }
@@ -51,6 +53,7 @@ export default function RoomForm() {
       }
       return roomService.create({
         description: data.description,
+        color: data.color,
         active: data.active,
       });
     },
@@ -102,6 +105,33 @@ export default function RoomForm() {
                         placeholder={t("rooms.fields.descriptionPlaceholder")}
                         {...field}
                       />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="color"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t("rooms.fields.color")}</FormLabel>
+                    <FormControl>
+                      <div className="flex items-center gap-2">
+                        <Input
+                          type="color"
+                          {...field}
+                          className="w-20 h-10 cursor-pointer"
+                        />
+                        <Input
+                          type="text"
+                          value={field.value}
+                          onChange={field.onChange}
+                          placeholder="#3b82f6"
+                          className="flex-1"
+                        />
+                      </div>
                     </FormControl>
                     <FormMessage />
                   </FormItem>

@@ -9,6 +9,10 @@ export const createRoomSchema = () => {
       .string()
       .min(1, t("rooms.validation.descriptionRequired"))
       .max(200, t("rooms.validation.descriptionMaxLength")),
+    color: z
+      .string()
+      .regex(/^#[0-9A-F]{6}$/i, "Cor inválida")
+      .default("#3b82f6"),
     active: z.boolean().default(true),
   });
 };

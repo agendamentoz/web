@@ -416,8 +416,19 @@ export default function CalendarPage() {
             } : undefined}
             eventContent={(arg) => {
               const apt = arg.event.extendedProps.appointment;
+              const room = rooms.find(r => r.id === apt.roomId);
+              const roomColor = room?.color || '#3b82f6';
+              
               return (
-                <div className={`p-1 ${isMobile ? 'text-sm' : 'text-xs'}`}>
+                <div 
+                  className={`p-1 ${isMobile ? 'text-sm' : 'text-xs'} h-full`}
+                  style={{ 
+                    backgroundColor: roomColor,
+                    color: '#fff',
+                    borderLeft: `4px solid ${roomColor}`,
+                    filter: 'brightness(0.9)'
+                  }}
+                >
                   <div className="font-medium truncate">{arg.event.title}</div>
                   <div className={`${isMobile ? 'text-xs' : 'text-[10px]'} opacity-90 truncate`}>{apt.userName}</div>
                 </div>

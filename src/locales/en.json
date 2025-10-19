@@ -211,6 +211,7 @@
       "descriptionPlaceholder": "Ex: Main Conference Room",
       "capacity": "Capacity",
       "capacityPlaceholder": "Ex: 10",
+      "color": "Color",
       "active": "Active"
     },
     "validation": {
