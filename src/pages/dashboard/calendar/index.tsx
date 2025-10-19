@@ -186,9 +186,13 @@ export default function CalendarPage() {
       form.reset();
     },
     onError: (error: Error) => {
-      toast.error(error.message === "Time slot already booked for this room" 
-        ? t("calendar.messages.collision") 
-        : t("calendar.messages.error"));
+      if (error.message === "Time slot already booked for this room") {
+        toast.error(t("calendar.messages.collision"));
+      } else if (error.message === "User already has an appointment at this time") {
+        toast.error(t("calendar.messages.userCollision"));
+      } else {
+        toast.error(t("calendar.messages.error"));
+      }
     },
   });
 

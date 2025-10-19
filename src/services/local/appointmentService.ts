@@ -32,8 +32,8 @@ export const appointmentService = {
   },
 
   async create(data: Omit<Appointment, "id" | "createdAt" | "updatedAt">): Promise<Appointment> {
-    // Validate collision
-    const hasCollision = await this.checkCollision(
+    // Validate room collision
+    const hasRoomCollision = await this.checkCollision(
       data.roomId,
       data.date,
       data.dayOfWeek,
@@ -42,8 +42,22 @@ export const appointmentService = {
       data.startDate
     );
     
-    if (hasCollision) {
+    if (hasRoomCollision) {
       throw new Error("Time slot already booked for this room");
+    }
+    
+    // Validate user collision (user can't have two appointments at the same time)
+    const hasUserCollision = await this.checkUserCollision(
+      data.userId,
+      data.date,
+      data.dayOfWeek,
+      data.startTime,
+      data.recurrence,
+      data.startDate
+    );
+    
+    if (hasUserCollision) {
+      throw new Error("User already has an appointment at this time");
     }
     
     const appointments = await this.list();
@@ -132,6 +146,71 @@ export const appointmentService = {
         
         // Check if the existing non-recurring date is on or after the new recurring start date
         // and if it falls on the same day of week as the new recurring appointment
+        if (existingDate >= newRecurringStartDate && existingDate.getDay() === dayOfWeek) {
+          if (this.timesOverlap(startHour, startMin, endHour, endMin, aptStartHour, aptStartMin, aptEndHour, aptEndMin)) {
+            return true;
+          }
+        }
+      }
+    }
+    
+    return false;
+  },
+
+  async checkUserCollision(
+    userId: string,
+    date: string | undefined,
+    dayOfWeek: number | undefined,
+    startTime: string,
+    recurrence: string,
+    startDate: string | undefined,
+    excludeId?: string
+  ): Promise<boolean> {
+    const appointments = await this.list();
+    const [startHour, startMin] = startTime.split(":").map(Number);
+    const endHour = startHour + 1;
+    const endMin = startMin;
+    
+    for (const apt of appointments) {
+      if (excludeId && apt.id === excludeId) continue;
+      if (apt.userId !== userId) continue; // Check same user instead of same room
+      
+      // Check if appointments overlap
+      const [aptStartHour, aptStartMin] = apt.startTime.split(":").map(Number);
+      const aptEndHour = aptStartHour + 1;
+      const aptEndMin = aptStartMin;
+      
+      // Same date (non-recurring vs non-recurring)
+      if (recurrence === "none" && apt.recurrence === "none" && apt.date === date) {
+        if (this.timesOverlap(startHour, startMin, endHour, endMin, aptStartHour, aptStartMin, aptEndHour, aptEndMin)) {
+          return true;
+        }
+      }
+      
+      // Same day of week (recurring vs recurring)
+      if (recurrence !== "none" && apt.recurrence !== "none" && apt.dayOfWeek === dayOfWeek) {
+        if (this.timesOverlap(startHour, startMin, endHour, endMin, aptStartHour, aptStartMin, aptEndHour, aptEndMin)) {
+          return true;
+        }
+      }
+      
+      // Non-recurring appointment conflicts with recurring
+      if (recurrence === "none" && apt.recurrence !== "none" && date && apt.startDate && apt.dayOfWeek !== undefined) {
+        const appointmentDate = parse(date, 'yyyy-MM-dd', new Date());
+        const recurringStartDate = parse(apt.startDate, 'yyyy-MM-dd', new Date());
+        
+        if (appointmentDate >= recurringStartDate && appointmentDate.getDay() === apt.dayOfWeek) {
+          if (this.timesOverlap(startHour, startMin, endHour, endMin, aptStartHour, aptStartMin, aptEndHour, aptEndMin)) {
+            return true;
+          }
+        }
+      }
+      
+      // Recurring appointment conflicts with non-recurring
+      if (recurrence !== "none" && apt.recurrence === "none" && apt.date && startDate && dayOfWeek !== undefined) {
+        const existingDate = parse(apt.date, 'yyyy-MM-dd', new Date());
+        const newRecurringStartDate = parse(startDate, 'yyyy-MM-dd', new Date());
+        
         if (existingDate >= newRecurringStartDate && existingDate.getDay() === dayOfWeek) {
           if (this.timesOverlap(startHour, startMin, endHour, endMin, aptStartHour, aptStartMin, aptEndHour, aptEndMin)) {
             return true;
