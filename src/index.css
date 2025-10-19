@@ -133,3 +133,9 @@ All colors MUST be HSL.
   --fc-neutral-bg-color: hsl(var(--muted));
 }
 
+@media (max-width: 1279px) {
+  .fc .fc-toolbar-chunk {
+    display: none;
+  }
+}
+
