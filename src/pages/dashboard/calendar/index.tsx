@@ -15,7 +15,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { createAppointmentSchema, AppointmentFormData } from "@/schemas/appointmentSchema";
 import { toast } from "sonner";
-import { format, parse, addWeeks, startOfWeek, endOfWeek, addDays } from "date-fns";
+import { format, parse, addWeeks, startOfWeek, endOfWeek, addDays, nextDay } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import {
   AlertDialog,
@@ -78,6 +78,31 @@ export default function CalendarPage() {
   const selectedDate = form.watch("date");
   const selectedStartDate = form.watch("startDate");
   const selectedDayOfWeek = form.watch("dayOfWeek");
+
+  // Calculate next date for selected day of week
+  const nextDateForDayOfWeek = useMemo(() => {
+    if (selectedDayOfWeek === undefined || recurrenceValue === "none") return null;
+    
+    const today = new Date();
+    let nextDate: Date;
+    
+    // If today is the selected day, use today
+    if (today.getDay() === selectedDayOfWeek) {
+      nextDate = today;
+    } else {
+      // Find the next occurrence of the selected day
+      nextDate = nextDay(today, selectedDayOfWeek as 0 | 1 | 2 | 3 | 4 | 5 | 6);
+    }
+    
+    return format(nextDate, 'yyyy-MM-dd');
+  }, [selectedDayOfWeek, recurrenceValue]);
+
+  // Auto-set startDate when dayOfWeek changes in recurring mode
+  useMemo(() => {
+    if (nextDateForDayOfWeek && recurrenceValue !== "none") {
+      form.setValue("startDate", nextDateForDayOfWeek);
+    }
+  }, [nextDateForDayOfWeek, recurrenceValue, form]);
 
   // Get unavailable time slots based on selected room and date/day
   const unavailableTimeSlots = useMemo(() => {
@@ -373,20 +398,7 @@ export default function CalendarPage() {
                     )}
                   />
                 ) : (
-                  <>
-                    <FormField
-                      control={form.control}
-                      name="startDate"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>{t("calendar.fields.startDate")}</FormLabel>
-                          <FormControl>
-                            <Input type="date" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
+                  <div className="grid grid-cols-[1fr_auto] gap-4 items-start">
                     <FormField
                       control={form.control}
                       name="dayOfWeek"
@@ -418,7 +430,23 @@ export default function CalendarPage() {
                         </FormItem>
                       )}
                     />
-                  </>
+                    <FormField
+                      control={form.control}
+                      name="startDate"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-sm">{t("calendar.fields.nextDate")}</FormLabel>
+                          <div className="pt-2 text-sm font-medium text-muted-foreground">
+                            {nextDateForDayOfWeek ? format(parse(nextDateForDayOfWeek, 'yyyy-MM-dd', new Date()), 'dd/MM/yyyy', { locale: ptBR }) : '-'}
+                          </div>
+                          <FormControl>
+                            <Input type="hidden" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
                 )}
 
                 <FormField
