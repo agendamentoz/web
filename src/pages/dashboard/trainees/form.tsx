@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useNavigate, useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { getService } from "@/services";
@@ -14,8 +15,10 @@ import { UserService } from "@/types/services";
 import { toast } from "sonner";
 
 const userService = getService('user') as UserService;
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { ArrowLeft } from "lucide-react";
+
+const ALLOWED_DOMAINS = ["@alunos.estacio.br", "@professor.estacio.br", "@estacio.br"];
 
 export default function TraineeForm() {
   const { t } = useTranslation();
@@ -23,6 +26,9 @@ export default function TraineeForm() {
   const { id } = useParams();
   const queryClient = useQueryClient();
   const isEditing = !!id;
+  
+  const [emailUser, setEmailUser] = useState("");
+  const [emailDomain, setEmailDomain] = useState(ALLOWED_DOMAINS[0]);
 
   const { data: user } = useQuery({
     queryKey: ["users", id],
@@ -42,6 +48,10 @@ export default function TraineeForm() {
 
   useEffect(() => {
     if (user) {
+      const [userPart, domainPart] = user.email.split("@");
+      setEmailUser(userPart);
+      setEmailDomain("@" + domainPart);
+      
       form.reset({
         name: user.name,
         email: user.email,
@@ -88,7 +98,9 @@ export default function TraineeForm() {
   });
 
   const onSubmit = (data: UserFormData) => {
-    mutation.mutate(data);
+    // Combine email user and domain
+    const fullEmail = emailUser + emailDomain;
+    mutation.mutate({ ...data, email: fullEmail });
   };
 
   return (
@@ -128,24 +140,39 @@ export default function TraineeForm() {
                 )}
               />
 
-              <FormField
-                control={form.control}
-                name="email"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t("users.fields.email")}</FormLabel>
-                    <FormControl>
-                      <Input
-                        type="email"
-                        placeholder={t("users.fields.emailPlaceholder")}
-                        {...field}
-                        disabled={isEditing}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
+              <div>
+                <FormLabel>{t("users.fields.email")}</FormLabel>
+                <div className="flex gap-2">
+                  <Input
+                    placeholder="usuario"
+                    value={emailUser}
+                    onChange={(e) => setEmailUser(e.target.value)}
+                    disabled={isEditing}
+                    className="flex-1"
+                  />
+                  <Select
+                    value={emailDomain}
+                    onValueChange={setEmailDomain}
+                    disabled={isEditing}
+                  >
+                    <SelectTrigger className="w-[220px]">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent className="bg-background">
+                      {ALLOWED_DOMAINS.map((domain) => (
+                        <SelectItem key={domain} value={domain}>
+                          {domain}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+                {form.formState.errors.email && (
+                  <p className="text-sm font-medium text-destructive mt-2">
+                    {form.formState.errors.email.message}
+                  </p>
                 )}
-              />
+              </div>
 
               {!isEditing && (
                 <FormField
