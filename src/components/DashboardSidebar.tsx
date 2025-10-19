@@ -14,16 +14,16 @@ import {
 
 const navigationItems = [
   {
+    group: "schedule",
+    items: [{ icon: Calendar, label: "calendar", href: "/dashboard/calendar" }],
+  },
+  {
     group: "registrations",
     items: [
       { icon: Building2, label: "rooms", href: "/dashboard/rooms" },
       { icon: GraduationCap, label: "trainees", href: "/dashboard/trainees" },
       { icon: UserCheck, label: "supervisors", href: "/dashboard/supervisors" },
     ],
-  },
-  {
-    group: "schedule",
-    items: [{ icon: Calendar, label: "calendar", href: "/dashboard/calendar" }],
   },
 ];
 
