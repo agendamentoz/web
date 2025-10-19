@@ -127,6 +127,16 @@ All colors MUST be HSL.
   background-color: hsl(var(--primary) / 0.2);
 }
 
+/* Month view - eventos ocupam linha toda */
+.fc-daygrid-event {
+  width: 100% !important;
+  margin-right: 0 !important;
+}
+
+.fc-daygrid-event-harness {
+  margin-right: 2px !important;
+}
+
 .dark .fc {
   --fc-border-color: hsl(var(--border));
   --fc-page-bg-color: hsl(var(--background));
