@@ -16,9 +16,9 @@ const ALLOWED_DOMAINS = ["@alunos.estacio.br", "@professor.estacio.br", "@estaci
 const Login = () => {
   const { t } = useTranslation();
   const { login, isAuthenticated, isLoading } = useAuth();
-  const [emailUser, setEmailUser] = useState("");
+  const [emailUser, setEmailUser] = useState("estagiario3");
   const [emailDomain, setEmailDomain] = useState("@alunos.estacio.br");
-  const [password, setPassword] = useState("");
+  const [password, setPassword] = useState("aq1sw2de3");
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
   const [error, setError] = useState("");

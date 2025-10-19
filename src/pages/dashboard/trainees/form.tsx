@@ -14,7 +14,6 @@ import { getService } from "@/services";
 import { UserService } from "@/types/services";
 import { toast } from "sonner";
 
-const userService = getService("user") as UserService;
 import { useEffect, useState } from "react";
 import { ArrowLeft, Eye, EyeOff } from "lucide-react";
 
@@ -22,6 +21,8 @@ const ALLOWED_DOMAINS = ["@alunos.estacio.br", "@professor.estacio.br", "@estaci
 const DEFAULT_TRAINEE_DOMAIN = import.meta.env.VITE_DEFAULT_TRAINEE_EMAIL_DOMAIN || "@alunos.estacio.br";
 
 export default function TraineeForm() {
+  const userService = getService("user") as UserService;
+
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { id } = useParams();

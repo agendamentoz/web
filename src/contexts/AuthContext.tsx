@@ -22,7 +22,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
   const [isLoading, setIsLoading] = useState(true);
   const navigate = useNavigate();
 
-  // Check for existing authentication on mount
+  // Check for existing authentication on the mount
   useEffect(() => {
     const checkAuth = async () => {
       try {
@@ -55,6 +55,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
       setUser(user);
       navigate("/dashboard");
     } catch (error) {
+      console.error("Login error:", error);
       throw error;
     } finally {
       setIsLoading(false);

@@ -3,7 +3,6 @@ import { getService } from "@/services";
 import { UserService } from "@/types/services";
 import { useTranslation } from "@/hooks/useTranslation";
 
-const userService = getService("user") as UserService;
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Link, useNavigate } from "react-router-dom";
@@ -25,6 +24,8 @@ import {
 } from "@/components/ui/alert-dialog";
 
 export default function SupervisorsList() {
+  const userService = getService("user") as UserService;
+
   const { t } = useTranslation();
   const navigate = useNavigate();
   const queryClient = useQueryClient();

@@ -7,219 +7,207 @@ All colors MUST be HSL.
 */
 
 @layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    :root {
+        --background: 0 0% 100%;
+        --foreground: 222.2 84% 4.9%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+        --card: 0 0% 100%;
+        --card-foreground: 222.2 84% 4.9%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 222.2 84% 4.9%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+        --primary: 222.2 47.4% 11.2%;
+        --primary-foreground: 210 40% 98%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+        --secondary: 210 40% 96.1%;
+        --secondary-foreground: 222.2 47.4% 11.2%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+        --muted: 0 0% 94.1%;
+        --muted-foreground: 215.4 16.3% 46.9%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+        --accent: 210 40% 96.1%;
+        --accent-foreground: 222.2 47.4% 11.2%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+        --destructive: 0 84.2% 60.2%;
+        --destructive-foreground: 210 40% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+        --border: 214.3 31.8% 91.4%;
+        --input: 214.3 31.8% 91.4%;
+        --ring: 222.2 84% 4.9%;
 
-    --radius: 0.5rem;
+        --radius: 0.5rem;
 
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
+        --sidebar-background: 0 0% 98%;
+        --sidebar-foreground: 240 5.3% 26.1%;
+        --sidebar-primary: 240 5.9% 10%;
+        --sidebar-primary-foreground: 0 0% 98%;
+        --sidebar-accent: 240 4.8% 95.9%;
+        --sidebar-accent-foreground: 240 5.9% 10%;
+        --sidebar-border: 220 13% 91%;
+        --sidebar-ring: 217.2 91.2% 59.8%;
 
-  .dark {
-    --background: 0 0% 4%;
-    --foreground: 210 40% 98%;
+        --pulse-color: 0 84.2% 60.2%;
+    }
 
-    --card: 0 0% 4%;
-    --card-foreground: 210 40% 98%;
+    .dark {
+        --background: 0 0% 4%;
+        --foreground: 210 40% 98%;
 
-    --popover: 0 0% 4%;
-    --popover-foreground: 210 40% 98%;
+        --card: 0 0% 4%;
+        --card-foreground: 210 40% 98%;
 
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
+        --popover: 0 0% 4%;
+        --popover-foreground: 210 40% 98%;
 
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
+        --primary: 210 40% 98%;
+        --primary-foreground: 222.2 47.4% 11.2%;
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+        --secondary: 217.2 32.6% 17.5%;
+        --secondary-foreground: 210 40% 98%;
 
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
+        --muted: 0 0% 10%;
+        --muted-foreground: 215 20.2% 65.1%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+        --accent: 217.2 32.6% 17.5%;
+        --accent-foreground: 210 40% 98%;
 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
+        --destructive: 0 62.8% 30.6%;
+        --destructive-foreground: 210 40% 98%;
 
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
+        --border: 217.2 32.6% 17.5%;
+        --input: 217.2 32.6% 17.5%;
+        --ring: 212.7 26.8% 83.9%;
+
+        --sidebar-background: 240 5.9% 10%;
+        --sidebar-foreground: 240 4.8% 95.9%;
+        --sidebar-primary: 224.3 76.3% 48%;
+        --sidebar-primary-foreground: 0 0% 100%;
+        --sidebar-accent: 240 3.7% 15.9%;
+        --sidebar-accent-foreground: 240 4.8% 95.9%;
+        --sidebar-border: 240 3.7% 15.9%;
+        --sidebar-ring: 217.2 91.2% 59.8%;
+    }
 }
 
 @layer base {
-  * {
-    @apply border-border;
-  }
+    * {
+        @apply border-border;
+    }
 
-  body {
-    @apply bg-background text-foreground;
-  }
-}
-
-/* FullCalendar customization */
-.fc {
-  --fc-border-color: hsl(var(--border));
-  --fc-button-bg-color: hsl(var(--primary));
-  --fc-button-border-color: hsl(var(--primary));
-  --fc-button-hover-bg-color: hsl(var(--primary) / 0.9);
-  --fc-button-hover-border-color: hsl(var(--primary) / 0.9);
-  --fc-button-active-bg-color: hsl(var(--primary) / 0.8);
-  --fc-button-active-border-color: hsl(var(--primary) / 0.8);
-  --fc-event-bg-color: transparent;
-  --fc-event-border-color: transparent;
-  --fc-event-text-color: hsl(var(--foreground));
-  --fc-today-bg-color: hsl(var(--accent));
+    body {
+        @apply bg-background text-foreground;
+    }
 }
 
 .fc .fc-button {
-  text-transform: capitalize;
-  font-weight: 500;
+    text-transform: capitalize;
+    font-weight: 500;
 }
 
 .fc .fc-event {
-  cursor: pointer;
-  border-radius: 4px !important;
-  border: none !important;
-  overflow: hidden;
+    cursor: pointer;
+    border-radius: 4px !important;
+    border: none !important;
+    overflow: hidden;
+    background-color: transparent !important;
 }
 
 .fc .fc-event-main {
-  border: none !important;
-  box-shadow: none;
+    border: none !important;
+    box-shadow: none;
 }
 
 .fc .fc-event:hover {
-  filter: brightness(1.1);
+    filter: brightness(1.1);
 }
 
 /* Month view - eventos ocupam linha toda */
 .fc-daygrid-event {
-  width: 100% !important;
-  margin-right: 0 !important;
+    width: 100% !important;
+    margin-right: 0 !important;
 }
 
 .fc-daygrid-event-harness {
-  margin-right: 2px !important;
+    margin-right: 2px !important;
 }
 
 .dark .fc {
-  --fc-border-color: hsl(var(--border));
-  --fc-page-bg-color: hsl(var(--background));
-  --fc-neutral-bg-color: hsl(var(--muted));
+    --fc-border-color: hsl(var(--border));
+    --fc-page-bg-color: hsl(var(--background));
+    --fc-neutral-bg-color: hsl(var(--muted));
 }
 
 @media (max-width: 1279px) {
-  .fc .fc-toolbar-chunk > .fc-toolbar-title {
-    font-size: 1.1rem;
-  }
+    .fc .fc-toolbar-chunk > .fc-toolbar-title {
+        font-size: 1.1rem;
+    }
 }
 
 /* Mobile optimizations */
 @media (max-width: 768px) {
-  /* Larger buttons for mobile */
-  .fc .fc-button {
-    padding: 0.5rem 0.75rem;
-    font-size: 0.875rem;
-    min-width: 40px;
-    min-height: 40px;
-  }
+    /* Larger buttons for mobile */
+    .fc .fc-button {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.875rem;
+        min-width: 40px;
+        min-height: 40px;
+    }
 
-  /* Better spacing for mobile toolbar */
-  .fc .fc-toolbar {
-    gap: 0.5rem;
-    padding: 0.5rem 0;
-  }
+    /* Better spacing for mobile toolbar */
+    .fc .fc-toolbar {
+        gap: 0.5rem;
+        padding: 0.5rem 0;
+    }
 
-  /* Larger event touch targets */
-  .fc .fc-event {
-    min-height: 50px !important;
-    padding: 0.25rem;
-  }
+    /* Larger event touch targets */
+    .fc .fc-event {
+        min-height: 50px !important;
+        padding: 0.25rem;
+    }
 
-  /* Better time labels on mobile */
-  .fc .fc-timegrid-slot-label {
-    font-size: 0.75rem;
-    padding: 0.25rem;
-  }
+    /* Better time labels on mobile */
+    .fc .fc-timegrid-slot-label {
+        font-size: 0.75rem;
+        padding: 0.25rem;
+    }
 
-  /* Better day headers on mobile */
-  .fc .fc-col-header-cell {
-    font-size: 0.875rem;
-    padding: 0.5rem 0.25rem;
-  }
+    /* Better day headers on mobile */
+    .fc .fc-col-header-cell {
+        font-size: 0.875rem;
+        padding: 0.5rem 0.25rem;
+    }
 
-  /* Hide toolbar title on very small screens */
-  .fc .fc-toolbar-title {
-    font-size: 1rem;
-  }
+    /* Hide toolbar title on very small screens */
+    .fc .fc-toolbar-title {
+        font-size: 1rem;
+    }
 }
 
 @layer utilities {
-  .event-pulse {
-    position: relative;
-  }
-
-  .event-pulse::before {
-    content: "";
-    position: absolute;
-    top: -3px;
-    left: -3px;
-    right: -3px;
-    bottom: -3px;
-    border-radius: 6px;
-    animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-    pointer-events: none;
-  }
-
-  @keyframes pulse-ring {
-    0%,
-    100% {
-      box-shadow: 0 0 0 0px var(--pulse-color);
+    .event-pulse {
+        position: relative;
     }
-    50% {
-      box-shadow: 0 0 0 4px var(--pulse-color);
+
+    .event-pulse::before {
+        content: "";
+        position: absolute;
+        top: -4px;
+        left: -4px;
+        right: -4px;
+        bottom: -4px;
+        border-radius: 8px;
+        animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        pointer-events: none;
     }
-  }
+
+    @keyframes pulse-ring {
+        0%,
+        100% {
+            box-shadow: 0 0 0 0px var(--pulse-color);
+        }
+        50% {
+            box-shadow: 0 0 0 4px var(--pulse-color);
+        }
+    }
 }

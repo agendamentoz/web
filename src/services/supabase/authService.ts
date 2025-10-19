@@ -1,15 +1,16 @@
 import { supabase } from "@/integrations/supabase/client";
-import { User as SupabaseUser } from "@supabase/supabase-js";
+import { UserProfile } from "@/types/user";
 
 export interface User {
   id: string;
   email: string;
   name: string;
+  profiles: UserProfile[];
 }
 
 export interface LoginResponse {
   user: User;
-  session: any;
+  session: unknown;
 }
 
 export const authService = {
@@ -28,7 +29,6 @@ export const authService = {
       throw new Error("Invalid credentials");
     }
 
-    // Get user data from users table (by auth user id to avoid email mismatches/RLS issues)
     const { data: userData, error: userError } = await supabase
       .from('users')
       .select('id,email,name')
@@ -39,11 +39,18 @@ export const authService = {
       throw new Error("User not found in database");
     }
 
+    // Get user profiles
+    const { data: roles } = await supabase
+      .from('user_roles')
+      .select('role')
+      .eq('user_id', userData.id);
+
     return {
       user: {
         id: userData.id,
         email: userData.email,
         name: userData.name,
+        profiles: (roles || []).map(r => r.role as UserProfile),
       },
       session: authData.session,
     };
@@ -65,7 +72,6 @@ export const authService = {
       return null;
     }
 
-    // Get user data from users table by auth user id
     const { data: userData } = await supabase
       .from('users')
       .select('id,email,name')
@@ -76,10 +82,17 @@ export const authService = {
       return null;
     }
 
+    // Get user profiles
+    const { data: roles } = await supabase
+      .from('user_roles')
+      .select('role')
+      .eq('user_id', userData.id);
+
     return {
       id: userData.id,
       email: userData.email,
       name: userData.name,
+      profiles: (roles || []).map(r => r.role as UserProfile),
     };
   },
 

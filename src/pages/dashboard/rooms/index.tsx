@@ -2,8 +2,8 @@ import { useQuery } from "@tanstack/react-query";
 import { getService } from "@/services";
 import { RoomService } from "@/types/services";
 import { useTranslation } from "@/hooks/useTranslation";
+import { useUserRole } from "@/hooks/useUserRole";
 
-const roomService = getService('room') as RoomService;
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Link, useNavigate } from "react-router-dom";
@@ -15,10 +15,13 @@ import { EmptyState } from "@/components/shared/EmptyState";
 import { useState } from "react";
 
 export default function RoomsOverview() {
+  const roomService = getService('room') as RoomService;
+
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState("");
-  
+  const { isAdmin } = useUserRole();
+
   const { data: rooms = [], isLoading } = useQuery({
     queryKey: ["rooms", "recent"],
     queryFn: () => roomService.list({ limit: 5 }),
@@ -46,12 +49,14 @@ export default function RoomsOverview() {
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
-          <Link to="new">
-            <Button>
-              <Plus className="mr-2 h-4 w-4" />
-              {t("rooms.addNew")}
-            </Button>
-          </Link>
+          {isAdmin && (
+            <Link to="/dashboard/rooms/new">
+              <Button>
+                <Plus className="mr-2 h-4 w-4" />
+                {t("rooms.addNew")}
+              </Button>
+            </Link>
+          )}
         </div>
       </header>
 

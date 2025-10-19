@@ -46,7 +46,7 @@ const DashboardLayout = () => {
           </header>
 
           {/* Main Content */}
-          <main className="flex-1 space-y-4 p-8 pt-6">
+          <main className="flex-1 space-y-4 p-8 pt-6 bg-muted">
             <Outlet />
           </main>
         </div>

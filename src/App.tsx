@@ -26,9 +26,19 @@ import SupervisorsOverview from "./pages/dashboard/supervisors/index";
 import SupervisorsList from "./pages/dashboard/supervisors/list";
 import SupervisorForm from "./pages/dashboard/supervisors/form";
 import CalendarPage from "./pages/dashboard/calendar/index";
+
+import { appointmentService } from "@/services/supabase/appointmentService.ts";
+import { roomService } from "@/services/supabase/roomService.ts";
+import { userService } from "@/services/supabase/userService.ts";
+import { registerService } from "@/services";
+
 import "./lib/i18n";
 
 const queryClient = new QueryClient();
+
+registerService("appointment", appointmentService);
+registerService("room", roomService);
+registerService("user", userService);
 
 const App = () => (
   <QueryClientProvider client={queryClient}>

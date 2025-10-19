@@ -13,11 +13,12 @@ import { getService } from "@/services";
 import { RoomService } from "@/types/services";
 import { toast } from "sonner";
 
-const roomService = getService('room') as RoomService;
 import { useEffect } from "react";
 import { ArrowLeft } from "lucide-react";
 
 export default function RoomForm() {
+  const roomService = getService('room') as RoomService;
+
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { id } = useParams();
