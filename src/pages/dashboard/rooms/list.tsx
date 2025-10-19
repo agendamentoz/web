@@ -110,7 +110,7 @@ export default function RoomsList() {
                         <Button
                           variant="ghost"
                           size="sm"
-                          onClick={() => navigate(`../${room.id}`)}
+                          onClick={() => navigate(`/dashboard/rooms/${room.id}`)}
                         >
                           <Pencil className="h-4 w-4" />
                         </Button>
