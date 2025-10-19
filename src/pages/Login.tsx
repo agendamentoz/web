@@ -16,9 +16,9 @@ const ALLOWED_DOMAINS = ["@alunos.estacio.br", "@professor.estacio.br", "@estaci
 const Login = () => {
   const { t } = useTranslation();
   const { login, isAuthenticated, isLoading } = useAuth();
-  const [emailUser, setEmailUser] = useState("admin");
-  const [emailDomain, setEmailDomain] = useState("@estacio.br");
-  const [password, setPassword] = useState("aq1sw2de3fr4");
+  const [emailUser, setEmailUser] = useState("");
+  const [emailDomain, setEmailDomain] = useState("@alunos.estacio.br");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
   const [error, setError] = useState("");
@@ -65,9 +65,7 @@ const Login = () => {
             <form onSubmit={handleSubmit}>
               <div className="grid gap-2">
                 <div className="grid gap-1">
-                  <Label htmlFor="email">
-                    {t("pages.auth.email")}
-                  </Label>
+                  <Label htmlFor="email">{t("pages.auth.email")}</Label>
                   <div className="flex gap-2">
                     <Input
                       id="emailUser"
