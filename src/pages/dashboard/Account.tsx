@@ -1,29 +1,42 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { createPasswordSchema, PasswordFormData } from "@/schemas/passwordSchema";
+import { createPasswordSchema, createAccountSchema, PasswordFormData, AccountFormData } from "@/schemas/passwordSchema";
 import { useTranslation } from "@/hooks/useTranslation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { useNavigate } from "react-router-dom";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { getService } from "@/services";
+import { UserService } from "@/types/services";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { ArrowLeft, Eye, EyeOff, User } from "lucide-react";
 
-export default function Account() {
+export default function Account () {
+  const userService = getService("user") as UserService;
+
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { user: authUser } = useAuth();
+  const { user: authUser, setUser } = useAuth();
+  const queryClient = useQueryClient();
 
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-  const form = useForm<PasswordFormData>({
+  const accountForm = useForm<AccountFormData>({
+    resolver: zodResolver(createAccountSchema()),
+    defaultValues: {
+      name: "",
+      nickname: "",
+    },
+  });
+
+  const passwordForm = useForm<PasswordFormData>({
     resolver: zodResolver(createPasswordSchema()),
     defaultValues: {
       newPassword: "",
@@ -31,7 +44,36 @@ export default function Account() {
     },
   });
 
-  const mutation = useMutation({
+  useEffect(() => {
+    if (authUser) {
+      accountForm.reset({
+        name: authUser.name,
+        nickname: authUser.nickname || "",
+      });
+    }
+  }, [authUser, accountForm]);
+
+  const accountMutation = useMutation({
+    mutationFn: async (data: AccountFormData) => {
+      if (!authUser) {
+        throw new Error(t("common.error"));
+      }
+
+      return userService.update(authUser.id, data);
+    },
+    onSuccess: (updatedUser) => {
+      setUser(updatedUser);
+      queryClient.invalidateQueries({ queryKey: ["users"] });
+      toast.success(t("users.messages.updated"));
+    },
+    onError: (error: Error) => {
+      console.error("Erro ao atualizar conta:", error);
+      const errorMessage = error?.message || t("users.messages.error");
+      toast.error(errorMessage);
+    },
+  });
+
+  const passwordMutation = useMutation({
     mutationFn: async (data: PasswordFormData) => {
       if (!authUser) {
         throw new Error(t("common.error"));
@@ -47,7 +89,7 @@ export default function Account() {
     },
     onSuccess: () => {
       toast.success(t("account.passwordChanged"));
-      form.reset();
+      passwordForm.reset();
     },
     onError: (error: Error) => {
       console.error("Erro ao alterar senha:", error);
@@ -56,14 +98,22 @@ export default function Account() {
     },
   });
 
-  const onSubmit = (data: PasswordFormData) => {
-    mutation.mutate(data);
+  const onAccountSubmit = (data: AccountFormData) => {
+    accountMutation.mutate(data);
+  };
+
+  const onPasswordSubmit = (data: PasswordFormData) => {
+    passwordMutation.mutate(data);
   };
 
   return (
     <section className="space-y-6">
       <div className="flex items-center gap-4">
-        <Button variant="ghost" size="icon" onClick={() => navigate(-1)}>
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={() => navigate(-1)}
+        >
           <ArrowLeft className="h-4 w-4" />
         </Button>
         <div>
@@ -104,15 +154,76 @@ export default function Account() {
       <Card className="border-none rounded-sm shadow-md">
         <CardHeader>
           <CardTitle>
+            {t("account.editInfo")}
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <Form {...accountForm}>
+            <form
+              onSubmit={accountForm.handleSubmit(onAccountSubmit)}
+              className="space-y-6"
+            >
+              <FormField
+                control={accountForm.control}
+                name="name"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t("users.fields.name")}</FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder={t("users.fields.namePlaceholder")}
+                        {...field}
+                        disabled
+                        className="bg-muted"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={accountForm.control}
+                name="nickname"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t("users.fields.nickname")}</FormLabel>
+                    <FormControl>
+                      <Input placeholder={t("users.fields.nicknamePlaceholder")} {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <div className="flex gap-2">
+                <Button
+                  type="submit"
+                  disabled={accountMutation.isPending}
+                >
+                  {accountMutation.isPending ? t("common.saving") : t("common.save")}
+                </Button>
+              </div>
+            </form>
+          </Form>
+        </CardContent>
+      </Card>
+
+      <Card className="border-none rounded-sm shadow-md">
+        <CardHeader>
+          <CardTitle>
             {t("account.changePassword")}
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+          <Form {...passwordForm}>
+            <form
+              onSubmit={passwordForm.handleSubmit(onPasswordSubmit)}
+              className="space-y-6"
+            >
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <FormField
-                  control={form.control}
+                  control={passwordForm.control}
                   name="newPassword"
                   render={({ field }) => (
                     <FormItem>
@@ -145,7 +256,7 @@ export default function Account() {
                 />
 
                 <FormField
-                  control={form.control}
+                  control={passwordForm.control}
                   name="confirmPassword"
                   render={({ field }) => (
                     <FormItem>
@@ -179,10 +290,17 @@ export default function Account() {
               </div>
 
               <div className="flex gap-2">
-                <Button type="submit" disabled={mutation.isPending}>
-                  {mutation.isPending ? t("common.saving") : t("account.changePassword")}
+                <Button
+                  type="submit"
+                  disabled={passwordMutation.isPending}
+                >
+                  {passwordMutation.isPending ? t("common.saving") : t("account.changePassword")}
                 </Button>
-                <Button type="button" variant="outline" onClick={() => navigate(-1)}>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => navigate(-1)}
+                >
                   {t("common.cancel")}
                 </Button>
               </div>

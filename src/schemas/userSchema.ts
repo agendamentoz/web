@@ -22,6 +22,7 @@ export const createUserSchema = (isEditing: boolean = false) => {
       ),
     active: z.boolean().default(true),
     supervisorId: z.string().uuid().optional(),
+    nickname: z.string().max(50, t("users.validation.nicknameMaxLength")).optional(),
   });
 
   if (isEditing) {

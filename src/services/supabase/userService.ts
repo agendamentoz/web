@@ -41,13 +41,14 @@ export const userService = {
           .eq('user_id', user.id);
         
         return {
-          id: user.id,
-          name: user.name,
-          email: user.email,
-          active: user.active,
-          user_id: user.user_id,
-          profiles: (roles || []).map(r => r.role as UserProfile),
-          createdAt: user.created_at,
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        active: user.active,
+        user_id: user.user_id,
+        nickname: user.nickname,
+        profiles: (roles || []).map(r => r.role as UserProfile),
+        createdAt: user.created_at,
           updatedAt: user.updated_at,
         };
       })
@@ -77,13 +78,14 @@ export const userService = {
       .eq('user_id', data.id);
     
     return {
-      id: data.id,
-      name: data.name,
-      email: data.email,
-      active: data.active,
-      user_id: data.user_id,
-      profiles: (roles || []).map(r => r.role as UserProfile),
-      createdAt: data.created_at,
+    id: data.id,
+    name: data.name,
+    email: data.email,
+    active: data.active,
+    user_id: data.user_id,
+    nickname: data.nickname,
+    profiles: (roles || []).map(r => r.role as UserProfile),
+    createdAt: data.created_at,
       updatedAt: data.updated_at,
     };
   },
@@ -109,13 +111,14 @@ export const userService = {
       .eq('user_id', data.id);
     
     return {
-      id: data.id,
-      name: data.name,
-      email: data.email,
-      active: data.active,
-      user_id: data.user_id,
-      profiles: (roles || []).map(r => r.role as UserProfile),
-      createdAt: data.created_at,
+    id: data.id,
+    name: data.name,
+    email: data.email,
+    active: data.active,
+    user_id: data.user_id,
+    nickname: data.nickname,
+    profiles: (roles || []).map(r => r.role as UserProfile),
+    createdAt: data.created_at,
       updatedAt: data.updated_at,
     };
   },
@@ -123,13 +126,14 @@ export const userService = {
   async create(data: Omit<User, "id" | "createdAt" | "updatedAt">): Promise<User> {
     // Delegate secure creation to Edge Function using service role
     const { data: fnData, error: fnError } = await supabase.functions.invoke('create-user', {
-      body: {
-        email: data.email,
-        password: data.password,
-        name: data.name,
-        active: data.active,
-        profiles: data.profiles,
-        supervisorId: data.user_id,
+    body: {
+    email: data.email,
+    password: data.password,
+    name: data.name,
+    active: data.active,
+    profiles: data.profiles,
+    supervisorId: data.user_id,
+      nickname: data.nickname,
       },
     });
 
@@ -153,6 +157,7 @@ export const userService = {
     if (data.email !== undefined) updateData.email = data.email;
     if (data.active !== undefined) updateData.active = data.active;
     if (data.user_id !== undefined) updateData.user_id = data.user_id;
+    if (data.nickname !== undefined) updateData.nickname = data.nickname;
     
     const { data: updatedUser, error: userError } = await supabase
       .from('users')
@@ -196,13 +201,14 @@ export const userService = {
       .eq('user_id', id);
     
     return {
-      id: updatedUser.id,
-      name: updatedUser.name,
-      email: updatedUser.email,
-      active: updatedUser.active,
-      user_id: updatedUser.user_id,
-      profiles: (roles || []).map(r => r.role as UserProfile),
-      createdAt: updatedUser.created_at,
+    id: updatedUser.id,
+    name: updatedUser.name,
+    email: updatedUser.email,
+    active: updatedUser.active,
+    user_id: updatedUser.user_id,
+    nickname: updatedUser.nickname,
+    profiles: (roles || []).map(r => r.role as UserProfile),
+    createdAt: updatedUser.created_at,
       updatedAt: updatedUser.updated_at,
     };
   },

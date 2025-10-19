@@ -54,6 +54,7 @@ export default function TraineeForm() {
       confirmPassword: "",
       active: true,
       supervisorId: undefined,
+      nickname: "",
     },
   });
 
@@ -77,6 +78,7 @@ export default function TraineeForm() {
         name: user.name,
         email: user.email,
         active: user.active,
+        nickname: user.nickname || "",
         password: "",
         confirmPassword: "",
         supervisorId: user.user_id,
@@ -187,6 +189,20 @@ export default function TraineeForm() {
                     <FormLabel>{t("users.fields.name")}</FormLabel>
                     <FormControl>
                       <Input placeholder={t("users.fields.namePlaceholder")} {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="nickname"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t("users.fields.nickname")}</FormLabel>
+                    <FormControl>
+                      <Input placeholder={t("users.fields.nicknamePlaceholder")} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

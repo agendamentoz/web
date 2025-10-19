@@ -132,6 +132,10 @@ All colors MUST be HSL.
     margin-right: 2px !important;
 }
 
+.fc .fc-header-toolbar.fc-toolbar.fc-toolbar-ltr {
+    padding: 0.5rem 0.5rem 0 0.5rem;
+}
+
 .dark .fc {
     --fc-border-color: hsl(var(--border));
     --fc-page-bg-color: hsl(var(--background));
@@ -146,6 +150,10 @@ All colors MUST be HSL.
 
 /* Mobile optimizations */
 @media (max-width: 768px) {
+    .fc .fc-toolbar-chunk > .fc-toolbar-title {
+        display: none;
+    }
+
     /* Larger buttons for mobile */
     .fc .fc-button {
         padding: 0.5rem 0.75rem;

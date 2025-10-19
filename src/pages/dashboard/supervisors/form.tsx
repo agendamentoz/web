@@ -48,6 +48,7 @@ export default function SupervisorForm() {
       password: "",
       confirmPassword: "",
       active: true,
+      nickname: "",
     },
   });
 
@@ -71,6 +72,7 @@ export default function SupervisorForm() {
         name: user.name,
         email: user.email,
         active: user.active,
+        nickname: user.nickname || "",
         password: "",
         confirmPassword: "",
       });
@@ -153,6 +155,20 @@ export default function SupervisorForm() {
                     <FormLabel>{t("users.fields.name")}</FormLabel>
                     <FormControl>
                       <Input placeholder={t("users.fields.namePlaceholder")} {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="nickname"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t("users.fields.nickname")}</FormLabel>
+                    <FormControl>
+                      <Input placeholder={t("users.fields.nicknamePlaceholder")} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

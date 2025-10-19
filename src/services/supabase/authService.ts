@@ -6,6 +6,7 @@ export interface User {
   email: string;
   name: string;
   profiles: UserProfile[];
+  nickname?: string;
 }
 
 export interface LoginResponse {

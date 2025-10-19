@@ -39,10 +39,10 @@ const DashboardLayout = () => {
                   <LanguageSwitch />
                   <ThemeToggle />
                   <span
-                    className="text-sm text-muted-foreground cursor-pointer hover:text-foreground transition-colors"
-                    onClick={handleAccountClick}
+                  className="text-sm text-muted-foreground cursor-pointer hover:text-foreground transition-colors"
+                  onClick={handleAccountClick}
                   >
-                    {user?.name}
+                  {(user?.nickname || user?.name?.split(" ")[0])?.slice(0, 20)}
                   </span>
                   <Button variant="outline" size="sm" onClick={handleLogout} className="flex items-center gap-2">
                     <LogOut className="h-4 w-4" />
@@ -54,7 +54,7 @@ const DashboardLayout = () => {
           </header>
 
           {/* Main Content */}
-          <main className="flex-1 space-y-4 p-8 pt-6 bg-muted">
+          <main className="flex-1 space-y-4 p-3 pt-4 md:p-8 md:pt-6 bg-muted">
             <Outlet />
           </main>
         </div>

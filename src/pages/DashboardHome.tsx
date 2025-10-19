@@ -45,7 +45,7 @@ const DashboardHome = () => {
   return (
     <div className="space-y-8">
       {/* Welcome Section */}
-      <Card className="border-l-4 border-l-primary">
+      <Card>
         <CardHeader>
           <div className="flex items-center gap-2">
             <Heart className="h-6 w-6 text-yellow-500 fill-yellow-500" />
@@ -56,16 +56,6 @@ const DashboardHome = () => {
           <div className="text-base mt-4 leading-relaxed text-muted-foreground">
             <p className="mb-3">
               Bem-vindo(a) ao espaço de agendamentos da Clínica Escola de Psicologia.
-            </p>
-            <p className="mb-3">
-              Este é um ambiente de cuidado e organização, criado para facilitar o planejamento
-              dos atendimentos e garantir que todos tenham um lugar de escuta e prática.
-            </p>
-            <p className="mb-3">
-              Escolha seu horário, confirme sua disponibilidade e siga o fluxo com atenção.
-            </p>
-            <p className="font-medium text-foreground">
-              Agradecemos a colaboração de todos.
             </p>
           </div>
         </CardHeader>
@@ -90,9 +80,6 @@ const DashboardHome = () => {
                       </div>
                       <div>
                         <h4 className="font-semibold mb-1">{action.title}</h4>
-                        <p className="text-sm text-muted-foreground">
-                          {action.description}
-                        </p>
                       </div>
                       <ArrowRight className="h-3 w-3 text-muted-foreground group-hover:text-primary transition-colors group-hover:translate-x-1 transition-transform" />
                     </div>
@@ -110,6 +97,17 @@ const DashboardHome = () => {
           <CardTitle className="text-lg">Dicas para um bom uso</CardTitle>
         </CardHeader>
         <CardContent>
+          <p className="mb-3">
+            Este é um ambiente de cuidado e organização, criado para facilitar o planejamento
+            dos atendimentos e garantir que todos tenham um lugar de escuta e prática.
+          </p>
+          <p className="mb-3">
+            Escolha seu horário, confirme sua disponibilidade e siga o fluxo com atenção.
+          </p>
+          <p className="font-medium text-foreground">
+            Agradecemos a colaboração de todos.
+          </p>
+          <br/>
           <ul className="space-y-2 text-sm text-muted-foreground">
             <li className="flex items-start gap-2">
               <span className="text-primary mt-0.5">•</span>

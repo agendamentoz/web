@@ -48,12 +48,19 @@ export default function FormAppointment ({ rooms, users, appointments, open, onO
   const { user } = useAuth();
   const { isTrainee } = useUserRole();
 
-  // Generate time slots from 08:00 to 18:00 with 30-minute intervals
+  // Generate time slots based on working hours with 30-minute intervals
   const timeSlots = useMemo(() => {
     const slots: string[] = [];
-    for (let hour = 8; hour <= 18; hour++) {
+    const startTime = import.meta.env.VITE_WORKING_HOURS_START || "08:00";
+    const endTime = import.meta.env.VITE_WORKING_HOURS_END || "18:00";
+
+    // Parse hours from HH:MM format
+    const startHour = parseInt(startTime.split(":")[0]);
+    const endHour = parseInt(endTime.split(":")[0]);
+
+    for (let hour = startHour; hour <= endHour; hour++) {
       slots.push(`${String(hour).padStart(2, "0")}:00`);
-      if (hour < 18) {
+      if (hour < endHour) {
         slots.push(`${String(hour).padStart(2, "0")}:30`);
       }
     }
