@@ -107,7 +107,7 @@ export default function CalendarPage() {
       const occupiedSlots = getOccupiedSlots(apt.startTime);
       
       // Check non-recurring appointment against specific date
-      if (recurrenceValue === "none" && selectedDate && apt.recurrence === "none" && apt.date === selectedDate) {
+      if (recurrenceValue === "none" && selectedDate && selectedDate.trim() !== "" && apt.recurrence === "none" && apt.date === selectedDate) {
         occupiedSlots.forEach(slot => unavailable.add(slot));
       }
       
@@ -117,7 +117,7 @@ export default function CalendarPage() {
       }
       
       // Check if a recurring appointment conflicts with a specific date
-      if (recurrenceValue === "none" && selectedDate && apt.recurrence !== "none" && apt.dayOfWeek !== undefined && apt.startDate) {
+      if (recurrenceValue === "none" && selectedDate && selectedDate.trim() !== "" && apt.recurrence !== "none" && apt.dayOfWeek !== undefined && apt.startDate) {
         const appointmentDate = parse(selectedDate, 'yyyy-MM-dd', new Date());
         const recurringStartDate = parse(apt.startDate, 'yyyy-MM-dd', new Date());
         
@@ -127,7 +127,7 @@ export default function CalendarPage() {
       }
       
       // Check if a recurring appointment being created conflicts with existing specific dates
-      if (recurrenceValue !== "none" && selectedStartDate && selectedDayOfWeek !== undefined && apt.recurrence === "none" && apt.date) {
+      if (recurrenceValue !== "none" && selectedStartDate && selectedStartDate.trim() !== "" && selectedDayOfWeek !== undefined && apt.recurrence === "none" && apt.date) {
         const existingDate = parse(apt.date, 'yyyy-MM-dd', new Date());
         const newRecurringStartDate = parse(selectedStartDate, 'yyyy-MM-dd', new Date());
         
