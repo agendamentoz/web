@@ -172,14 +172,25 @@ export default function RoomForm() {
                 <FormLabel>{t("rooms.fields.preview")}</FormLabel>
                 <Card className="mt-2">
                   <CardContent className="p-4">
-                    <div 
-                      className="rounded-md p-4 text-center font-medium"
-                      style={{ 
-                        backgroundColor: form.watch("color"), 
-                        color: form.watch("textColor") 
-                      }}
-                    >
-                      {form.watch("description") || t("rooms.fields.descriptionPlaceholder")}
+                    <div className="fc-timegrid-event-harness fc-timegrid-event-harness-inset" style={{ position: 'relative', height: '60px' }}>
+                      <div className="fc-event fc-event-start fc-event-end fc-timegrid-event fc-v-event">
+                        <div className="fc-event-main">
+                          <div 
+                            className="py-1 px-2 rounded-sm text-xs h-full w-full relative"
+                            style={{ 
+                              backgroundColor: form.watch("color"), 
+                              color: form.watch("textColor"),
+                              filter: "brightness(0.9)"
+                            }}
+                          >
+                            <div className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
+                            <div className="font-medium truncate">
+                              {form.watch("description") || t("rooms.fields.descriptionPlaceholder")}
+                            </div>
+                            <div className="text-[10px] opacity-90 truncate">Estagiário Exemplo</div>
+                          </div>
+                        </div>
+                      </div>
                     </div>
                   </CardContent>
                 </Card>
