@@ -31,11 +31,14 @@ import { Badge } from "@/components/ui/badge";
 import FullCalendar from '@fullcalendar/react';
 import timeGridPlugin from '@fullcalendar/timegrid';
 import interactionPlugin from '@fullcalendar/interaction';
+import listPlugin from '@fullcalendar/daygrid';
 import { EventClickArg, EventInput } from '@fullcalendar/core';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 export default function CalendarPage() {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
+  const isMobile = useIsMobile();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [selectedAppointment, setSelectedAppointment] = useState<typeof appointments[0] | null>(null);
@@ -378,8 +381,12 @@ export default function CalendarPage() {
         <CardContent className="pt-6">
           <FullCalendar
             plugins={[timeGridPlugin, interactionPlugin]}
-            initialView="timeGridWeek"
-            headerToolbar={{
+            initialView={isMobile ? "timeGridDay" : "timeGridWeek"}
+            headerToolbar={isMobile ? {
+              left: 'prev,next',
+              center: 'title',
+              right: 'today'
+            } : {
               left: 'prev,next today',
               center: 'title',
               right: 'timeGrid3Days,timeGridWeek,timeGridDay'
@@ -401,12 +408,18 @@ export default function CalendarPage() {
             eventClick={handleEventClick}
             firstDay={1}
             nowIndicator={true}
+            dayHeaderFormat={isMobile ? { weekday: 'short', day: 'numeric', month: 'numeric' } : undefined}
+            slotLabelFormat={isMobile ? {
+              hour: '2-digit',
+              minute: '2-digit',
+              hour12: false
+            } : undefined}
             eventContent={(arg) => {
               const apt = arg.event.extendedProps.appointment;
               return (
-                <div className="p-1 text-xs">
+                <div className={`p-1 ${isMobile ? 'text-sm' : 'text-xs'}`}>
                   <div className="font-medium truncate">{arg.event.title}</div>
-                  <div className="text-[10px] opacity-90 truncate">{apt.userName}</div>
+                  <div className={`${isMobile ? 'text-xs' : 'text-[10px]'} opacity-90 truncate`}>{apt.userName}</div>
                 </div>
               );
             }}
@@ -415,6 +428,7 @@ export default function CalendarPage() {
               week: 'Semana',
               day: 'Dia'
             }}
+            eventMinHeight={isMobile ? 50 : 30}
           />
         </CardContent>
       </Card>

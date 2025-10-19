@@ -139,3 +139,43 @@ All colors MUST be HSL.
   }
 }
 
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  /* Larger buttons for mobile */
+  .fc .fc-button {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    min-width: 40px;
+    min-height: 40px;
+  }
+  
+  /* Better spacing for mobile toolbar */
+  .fc .fc-toolbar {
+    gap: 0.5rem;
+    padding: 0.5rem 0;
+  }
+  
+  /* Larger event touch targets */
+  .fc .fc-event {
+    min-height: 50px !important;
+    padding: 0.25rem;
+  }
+  
+  /* Better time labels on mobile */
+  .fc .fc-timegrid-slot-label {
+    font-size: 0.75rem;
+    padding: 0.25rem;
+  }
+  
+  /* Better day headers on mobile */
+  .fc .fc-col-header-cell {
+    font-size: 0.875rem;
+    padding: 0.5rem 0.25rem;
+  }
+  
+  /* Hide toolbar title on very small screens */
+  .fc .fc-toolbar-title {
+    font-size: 1rem;
+  }
+}
+
