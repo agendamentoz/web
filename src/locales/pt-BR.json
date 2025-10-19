@@ -277,6 +277,7 @@
     "title": "Agenda",
     "subtitle": "Gerencie agendamentos e horários",
     "newAppointment": "Registrar Agendamento",
+    "appointmentDetails": "Detalhes do Agendamento",
     "fields": {
       "room": "Sala",
       "roomPlaceholder": "Selecione uma sala",

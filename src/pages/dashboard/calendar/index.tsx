@@ -34,6 +34,7 @@ export default function CalendarPage() {
   const queryClient = useQueryClient();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [deleteId, setDeleteId] = useState<string | null>(null);
+  const [selectedAppointment, setSelectedAppointment] = useState<typeof appointments[0] | null>(null);
 
   const { data: appointments = [] } = useQuery({
     queryKey: ["appointments"],
@@ -117,6 +118,12 @@ export default function CalendarPage() {
         return apt.dayOfWeek === dayOfWeek;
       }
     });
+  };
+
+  const getEndTime = (startTime: string) => {
+    const [hours, minutes] = startTime.split(':').map(Number);
+    const endHours = hours + 1;
+    return `${String(endHours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
   };
 
   return (
@@ -334,26 +341,20 @@ export default function CalendarPage() {
                         {slotAppointments.map((apt) => (
                           <div
                             key={apt.id}
-                            className="text-xs p-2 mb-1 rounded bg-primary/10 hover:bg-primary/20 transition-colors group relative"
+                            className="text-xs p-2 mb-1 rounded bg-primary/10 hover:bg-primary/20 transition-colors cursor-pointer"
+                            onClick={() => setSelectedAppointment(apt)}
                           >
-                            <div className="flex items-start justify-between gap-1">
-                              <div className="flex-1 min-w-0">
-                                <div className="font-medium truncate">{apt.roomDescription}</div>
-                                <div className="text-muted-foreground truncate">{apt.userName}</div>
-                                {apt.recurrence !== "none" && (
-                                  <Badge variant="secondary" className="text-xs mt-1">
-                                    {t(`calendar.recurrence.${apt.recurrence}`)}
-                                  </Badge>
-                                )}
+                            <div className="flex-1 min-w-0">
+                              <div className="font-medium truncate">{apt.roomDescription}</div>
+                              <div className="text-muted-foreground truncate">{apt.userName}</div>
+                              <div className="text-muted-foreground text-[10px] mt-1">
+                                {time} - {getEndTime(time)}
                               </div>
-                              <Button
-                                variant="ghost"
-                                size="sm"
-                                className="h-5 w-5 p-0 opacity-0 group-hover:opacity-100"
-                                onClick={() => setDeleteId(apt.id)}
-                              >
-                                <Trash2 className="h-3 w-3 text-destructive" />
-                              </Button>
+                              {apt.recurrence !== "none" && (
+                                <Badge variant="secondary" className="text-xs mt-1">
+                                  {t(`calendar.recurrence.${apt.recurrence}`)}
+                                </Badge>
+                              )}
                             </div>
                           </div>
                         ))}
@@ -367,6 +368,59 @@ export default function CalendarPage() {
         </CardContent>
       </Card>
 
+      {/* Appointment Details Modal */}
+      <Dialog open={!!selectedAppointment} onOpenChange={() => setSelectedAppointment(null)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{t("calendar.appointmentDetails")}</DialogTitle>
+          </DialogHeader>
+          {selectedAppointment && (
+            <div className="space-y-4">
+              <div>
+                <p className="text-sm font-medium text-muted-foreground">{t("calendar.fields.room")}</p>
+                <p className="text-lg">{selectedAppointment.roomDescription}</p>
+              </div>
+              <div>
+                <p className="text-sm font-medium text-muted-foreground">{t("calendar.fields.user")}</p>
+                <p className="text-lg">{selectedAppointment.userName}</p>
+              </div>
+              <div>
+                <p className="text-sm font-medium text-muted-foreground">{t("calendar.fields.time")}</p>
+                <p className="text-lg">{selectedAppointment.startTime} - {getEndTime(selectedAppointment.startTime)}</p>
+              </div>
+              {selectedAppointment.recurrence !== "none" && (
+                <div>
+                  <p className="text-sm font-medium text-muted-foreground">{t("calendar.fields.recurrence")}</p>
+                  <p className="text-lg">{t(`calendar.recurrence.${selectedAppointment.recurrence}`)}</p>
+                </div>
+              )}
+              {selectedAppointment.date && (
+                <div>
+                  <p className="text-sm font-medium text-muted-foreground">{t("calendar.fields.date")}</p>
+                  <p className="text-lg">{format(new Date(selectedAppointment.date), "dd/MM/yyyy", { locale: ptBR })}</p>
+                </div>
+              )}
+              <div className="flex gap-2 pt-4">
+                <Button
+                  variant="destructive"
+                  onClick={() => {
+                    setDeleteId(selectedAppointment.id);
+                    setSelectedAppointment(null);
+                  }}
+                >
+                  <Trash2 className="mr-2 h-4 w-4" />
+                  {t("common.delete")}
+                </Button>
+                <Button variant="outline" onClick={() => setSelectedAppointment(null)}>
+                  {t("common.cancel")}
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Delete Confirmation Dialog */}
       <AlertDialog open={!!deleteId} onOpenChange={() => setDeleteId(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
