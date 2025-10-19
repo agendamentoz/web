@@ -125,14 +125,12 @@ export default function CalendarPage() {
 
     appointments.forEach((apt) => {
       if (apt.recurrence === "none" && apt.date) {
-        // Single event
-        const eventDate = new Date(apt.date);
+        // Single event - parse date as local timezone to avoid timezone issues
+        const [year, month, day] = apt.date.split('-').map(Number);
         const [hours, minutes] = apt.startTime.split(':').map(Number);
-        const startDateTime = new Date(eventDate);
-        startDateTime.setHours(hours, minutes, 0, 0);
         
-        const endDateTime = new Date(startDateTime);
-        endDateTime.setHours(hours + 1, minutes, 0, 0);
+        const startDateTime = new Date(year, month - 1, day, hours, minutes, 0, 0);
+        const endDateTime = new Date(year, month - 1, day, hours + 1, minutes, 0, 0);
 
         result.push({
           id: apt.id,
@@ -312,12 +310,16 @@ export default function CalendarPage() {
                               <SelectValue />
                             </SelectTrigger>
                           </FormControl>
-                          <SelectContent>
-                            {[0, 1, 2, 3, 4, 5, 6].map((day) => (
-                              <SelectItem key={day} value={day.toString()}>
-                                {t(`calendar.daysOfWeek.${day}`)}
-                              </SelectItem>
-                            ))}
+                           <SelectContent>
+                            {(() => {
+                              const allowedDaysEnv = import.meta.env.VITE_ALLOWED_DAYS || "1,2,3,4,5";
+                              const allowedDays = allowedDaysEnv.split(',').map((d: string) => parseInt(d.trim()));
+                              return allowedDays.map((day: number) => (
+                                <SelectItem key={day} value={day.toString()}>
+                                  {t(`calendar.daysOfWeek.${day}`)}
+                                </SelectItem>
+                              ));
+                            })()}
                           </SelectContent>
                         </Select>
                         <FormMessage />

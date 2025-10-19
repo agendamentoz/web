@@ -307,7 +307,8 @@
       "roomRequired": "Room is required",
       "userRequired": "User is required",
       "timeInvalid": "Invalid time format",
-      "dateOrDayRequired": "Date or day of week is required based on recurrence"
+      "dateOrDayRequired": "Date or day of week is required based on recurrence",
+      "dayNotAllowed": "This day of the week is not available for appointments"
     },
     "messages": {
       "created": "Appointment created successfully!",

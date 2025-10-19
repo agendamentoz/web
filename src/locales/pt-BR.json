@@ -307,7 +307,8 @@
       "roomRequired": "Sala é obrigatória",
       "userRequired": "Usuário é obrigatório",
       "timeInvalid": "Formato de horário inválido",
-      "dateOrDayRequired": "Data ou dia da semana é obrigatório conforme a recorrência"
+      "dateOrDayRequired": "Data ou dia da semana é obrigatório conforme a recorrência",
+      "dayNotAllowed": "Este dia da semana não está disponível para agendamentos"
     },
     "messages": {
       "created": "Agendamento criado com sucesso!",
