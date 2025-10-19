@@ -15,6 +15,7 @@ export function useUserRole() {
   const isTrainee = hasRole('trainee');
 
   return {
+    id: user.id,
     roles,
     hasRole,
     isAdmin,

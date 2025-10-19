@@ -105,7 +105,7 @@ const DashboardHome = () => {
       </div>
 
       {/* Tips Section */}
-      <Card className="bg-muted/50">
+      <Card className="bg-background">
         <CardHeader>
           <CardTitle className="text-lg">Dicas para um bom uso</CardTitle>
         </CardHeader>

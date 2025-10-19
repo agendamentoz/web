@@ -107,7 +107,7 @@ export default function FormAppointment ({ rooms, users, appointments, open, onO
     }
   }, [nextDateForDayOfWeek, recurrenceValue, form]);
 
-  // Get unavailable time slots based on selected room and date/day
+  // Get unavailable time slots based on the selected room and date/day
   const unavailableTimeSlots = useMemo(() => {
     if (!selectedRoomId) return new Map<string, string>();
 
@@ -134,7 +134,7 @@ export default function FormAppointment ({ rooms, users, appointments, open, onO
 
       const occupiedSlots = getOccupiedSlots(apt.startTime);
 
-      // Check non-recurring appointment against specific date
+      // Check non-recurring appointment against a specific date
       if (
         recurrenceValue === "none" &&
         selectedDate &&
@@ -175,7 +175,6 @@ export default function FormAppointment ({ rooms, users, appointments, open, onO
         }
       }
 
-      // Check if a recurring appointment being created conflicts with existing specific dates
       if (
         recurrenceValue !== "none" &&
         selectedStartDate &&

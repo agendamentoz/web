@@ -192,36 +192,47 @@ All colors MUST be HSL.
     .event-pulse::before {
         content: "";
         position: absolute;
-        top: -4px;
-        left: -4px;
-        right: -4px;
-        bottom: -4px;
-        border-radius: 8px;
+        top: -5px;
+        left: -5px;
+        right: -5px;
+        bottom: -5px;
+        border-radius: 10px;
         pointer-events: none;
-        /* Start with a red ring and rotate through hues */
-        filter: hue-rotate(0deg);
+        filter: hue-rotate(0deg) saturate(1) brightness(1) contrast(1);
         animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite, rainbow-hue 6s linear infinite;
     }
 
     @keyframes pulse-ring {
         0%,
         100% {
-            box-shadow: 0 0 0 0px hsl(var(--pulse-color));
+            box-shadow: 0 0 0 0 hsl(var(--pulse-color));
         }
         50% {
             box-shadow: 0 0 0 4px hsl(var(--pulse-color));
         }
     }
 
-    /* Smoothly rotate the hue so the color cycles across the rainbow */
     @keyframes rainbow-hue {
-        0% { filter: hue-rotate(0deg); }
-        100% { filter: hue-rotate(360deg); }
+        0% {
+            filter: hue-rotate(0deg) saturate(1) brightness(1) contrast(1);
+        }
+        40% {
+            filter: hue-rotate(144deg) saturate(1) brightness(1) contrast(1);
+        }
+        50% {
+            /* Force white by removing contrast and boosting brightness */
+            filter: hue-rotate(180deg) saturate(1) brightness(2) contrast(0);
+        }
+        60% {
+            filter: hue-rotate(216deg) saturate(1) brightness(1) contrast(1);
+        }
+        100% {
+            filter: hue-rotate(360deg) saturate(1) brightness(1) contrast(1);
+        }
     }
 
-    /* Utility to apply rainbow hue rotation to any element (e.g., pulsing dot) */
     .rainbow {
-        filter: hue-rotate(0deg);
+        filter: hue-rotate(0deg) saturate(1) brightness(1) contrast(1);
         animation: rainbow-hue 6s linear infinite;
         will-change: filter;
     }

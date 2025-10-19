@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, } from "@/components/ui/dialog";
+import FormInfo from "./form-info";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useTranslation } from "@/hooks/useTranslation";
 import { getService } from "@/services";
@@ -21,9 +21,8 @@ import interactionPlugin from "@fullcalendar/interaction";
 import FullCalendar from "@fullcalendar/react";
 import timeGridPlugin from "@fullcalendar/timegrid";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { addDays, addWeeks, endOfWeek, format, parse, startOfWeek } from "date-fns";
-import { ptBR } from "date-fns/locale";
-import { Trash2, RefreshCw, Plus } from "lucide-react";
+import { addDays, addWeeks, endOfWeek, parse, startOfWeek, differenceInCalendarWeeks } from "date-fns";
+import { RefreshCw, Plus } from "lucide-react";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import FormAppointment from "./form-appointment";
@@ -33,14 +32,16 @@ export default function CalendarPage () {
   const roomService = getService("room") as RoomService;
   const userService = getService("user") as UserService;
 
+  const WORKING_HOURS_START = import.meta.env.VITE_WORKING_HOURS_START || "10:00";
+  const WORKING_HOURS_END = import.meta.env.VITE_WORKING_HOURS_END || "20:00";
+
   const { t } = useTranslation();
-  const queryClient = useQueryClient();
   const isMobile = useIsMobile();
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [selectedAppointment, setSelectedAppointment] = useState<(typeof appointments)[0] | null>(null);
   const [openForm, setOpenForm] = useState<boolean>(false);
 
-  const { data: appointments = [] } = useQuery({
+  const { data: appointments = [], refetch } = useQuery({
     queryKey: ["appointments"],
     queryFn: () => appointmentService.listWithDetails(),
   });
@@ -55,11 +56,10 @@ export default function CalendarPage () {
     queryFn: () => userService.list(),
   });
 
-
   const deleteMutation = useMutation({
     mutationFn: (id: string) => appointmentService.delete(id),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["appointments"] });
+      refetch();
       toast.success(t("calendar.messages.deleted"));
       setDeleteId(null);
     },
@@ -68,13 +68,6 @@ export default function CalendarPage () {
       toast.error(t("calendar.messages.error"));
     },
   });
-
-
-  const getEndTime = (startTime: string) => {
-    const [hours, minutes] = startTime.split(":").map(Number);
-    const endHours = hours + 1;
-    return `${String(endHours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}`;
-  };
 
   // Convert appointments to FullCalendar events
   const events: EventInput[] = useMemo(() => {
@@ -102,7 +95,6 @@ export default function CalendarPage () {
           },
         });
       } else if (apt.recurrence !== "none" && apt.dayOfWeek !== undefined && apt.startDate) {
-        // Recurring events - generate instances for next 12 weeks
         const [hours, minutes] = apt.startTime.split(":").map(Number);
         const recurringStartDate = parse(apt.startDate, "yyyy-MM-dd", new Date());
 
@@ -111,11 +103,10 @@ export default function CalendarPage () {
           const dayOffset = (apt.dayOfWeek - instanceDate.getDay() + 7) % 7;
           const eventDate = addDays(instanceDate, dayOffset);
 
-          // Skip if before recurring start date
           if (eventDate < recurringStartDate) continue;
 
-          // Skip if biweekly and odd week
-          if (apt.recurrence === "biweekly" && week % 2 !== 0) continue;
+          const weeksSinceStart = differenceInCalendarWeeks(eventDate, recurringStartDate, { weekStartsOn: 1 });
+          if (apt.recurrence === "biweekly" && weeksSinceStart % 2 !== 0) continue;
 
           const startDateTime = new Date(eventDate);
           startDateTime.setHours(hours, minutes, 0, 0);
@@ -142,9 +133,6 @@ export default function CalendarPage () {
 
   const handleEventClick = (clickInfo: EventClickArg) => {
     const apt = clickInfo.event.extendedProps.appointment;
-    console.log("Event clicked:", clickInfo.event.id);
-    console.log("Appointment from event:", apt);
-    console.log("Appointment ID to use:", apt.id);
     setSelectedAppointment(apt);
   };
 
@@ -160,7 +148,7 @@ export default function CalendarPage () {
           <Button
             variant="ghost"
             onClick={() => {
-              queryClient.invalidateQueries({ queryKey: ["appointments"] });
+              refetch();
               toast.success(t("calendar.messages.refreshed"));
             }}
           >
@@ -186,6 +174,7 @@ export default function CalendarPage () {
       <Card>
         <CardContent className="p-1">
           <FullCalendar
+            key={`calendar-${isMobile ? "mobile" : "desktop"}`}
             plugins={[timeGridPlugin, dayGridPlugin, interactionPlugin]}
             initialView={isMobile ? "timeGridDay" : "timeGridWeek"}
             headerToolbar={
@@ -209,9 +198,9 @@ export default function CalendarPage () {
               },
             }}
             locale="pt-br"
-            slotMinTime="08:00:00"
-            slotMaxTime="22:00:00"
-            slotDuration="00:30:00"
+            slotMinTime={WORKING_HOURS_START}
+            slotMaxTime={WORKING_HOURS_END}
+            slotDuration="00:30"
             height="auto"
             allDaySlot={false}
             events={events}
@@ -264,78 +253,15 @@ export default function CalendarPage () {
       </Card>
 
       {/* Appointment Details Modal */}
-      <Dialog
+      <FormInfo
         open={!!selectedAppointment}
-        onOpenChange={() => setSelectedAppointment(null)}
-      >
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{t("calendar.appointmentDetails")}</DialogTitle>
-            <DialogDescription className="sr-only">{t("calendar.subtitle")}</DialogDescription>
-          </DialogHeader>
-          {selectedAppointment && (
-            <div className="space-y-4">
-              <div>
-                <p className="text-sm font-medium text-muted-foreground">{t("calendar.fields.room")}</p>
-                <p className="text-lg">{selectedAppointment.roomDescription}</p>
-              </div>
-              <div>
-                <p className="text-sm font-medium text-muted-foreground">{t("calendar.fields.user")}</p>
-                <p className="text-lg">{selectedAppointment.userName}</p>
-              </div>
-              <div>
-                <p className="text-sm font-medium text-muted-foreground">{t("calendar.fields.time")}</p>
-                <p className="text-lg">
-                  {selectedAppointment.startTime} - {getEndTime(selectedAppointment.startTime)}
-                </p>
-              </div>
-              {selectedAppointment.recurrence !== "none" && (
-                <>
-                  <div>
-                    <p className="text-sm font-medium text-muted-foreground">{t("calendar.fields.recurrence")}</p>
-                    <p className="text-lg">{t(`calendar.recurrence.${selectedAppointment.recurrence}`)}</p>
-                  </div>
-                  {selectedAppointment.startDate && (
-                    <div>
-                      <p className="text-sm font-medium text-muted-foreground">{t("calendar.fields.startDate")}</p>
-                      <p className="text-lg">
-                        {format(new Date(selectedAppointment.startDate), "dd/MM/yyyy", { locale: ptBR })}
-                      </p>
-                    </div>
-                  )}
-                </>
-              )}
-              {selectedAppointment.date && (
-                <div>
-                  <p className="text-sm font-medium text-muted-foreground">{t("calendar.fields.date")}</p>
-                  <p className="text-lg">
-                    {format(new Date(selectedAppointment.date), "dd/MM/yyyy", { locale: ptBR })}
-                  </p>
-                </div>
-              )}
-              <div className="flex gap-2 pt-4">
-                <Button
-                  variant="destructive"
-                  onClick={() => {
-                    console.log("Setting deleteId:", selectedAppointment.id);
-                    setDeleteId(selectedAppointment.id);
-                    setSelectedAppointment(null);
-                  }}
-                >
-                  <Trash2 className="mr-2 h-4 w-4" />
-                  {t("common.delete")}
-                </Button>
-                <Button
-                  variant="outline"
-                  onClick={() => setSelectedAppointment(null)}
-                >
-                  {t("common.cancel")}
-                </Button>
-              </div>
-            </div>
-          )}
-        </DialogContent>
-      </Dialog>
+        appointment={selectedAppointment}
+        onClose={() => setSelectedAppointment(null)}
+        onDelete={(id) => {
+          setDeleteId(id);
+          console.log("Setting deleteId:", id);
+        }}
+      />
 
       {/* Delete Confirmation Dialog */}
       <AlertDialog
