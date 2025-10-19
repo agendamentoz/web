@@ -74,6 +74,53 @@ export default function CalendarPage() {
   });
 
   const recurrenceValue = form.watch("recurrence");
+  const selectedRoomId = form.watch("roomId");
+  const selectedDate = form.watch("date");
+  const selectedStartDate = form.watch("startDate");
+  const selectedDayOfWeek = form.watch("dayOfWeek");
+
+  // Get unavailable time slots based on selected room and date/day
+  const unavailableTimeSlots = useMemo(() => {
+    if (!selectedRoomId) return new Set<string>();
+    
+    const unavailable = new Set<string>();
+    
+    appointments.forEach((apt) => {
+      if (apt.roomId !== selectedRoomId) return;
+      
+      // Check non-recurring appointment against specific date
+      if (recurrenceValue === "none" && selectedDate && apt.recurrence === "none" && apt.date === selectedDate) {
+        unavailable.add(apt.startTime);
+      }
+      
+      // Check recurring appointment against selected day of week
+      if (recurrenceValue !== "none" && selectedDayOfWeek !== undefined && apt.recurrence !== "none" && apt.dayOfWeek === selectedDayOfWeek) {
+        unavailable.add(apt.startTime);
+      }
+      
+      // Check if a recurring appointment conflicts with a specific date
+      if (recurrenceValue === "none" && selectedDate && apt.recurrence !== "none" && apt.dayOfWeek !== undefined && apt.startDate) {
+        const appointmentDate = parse(selectedDate, 'yyyy-MM-dd', new Date());
+        const recurringStartDate = parse(apt.startDate, 'yyyy-MM-dd', new Date());
+        
+        if (appointmentDate >= recurringStartDate && appointmentDate.getDay() === apt.dayOfWeek) {
+          unavailable.add(apt.startTime);
+        }
+      }
+      
+      // Check if a recurring appointment being created conflicts with existing specific dates
+      if (recurrenceValue !== "none" && selectedStartDate && selectedDayOfWeek !== undefined && apt.recurrence === "none" && apt.date) {
+        const existingDate = parse(apt.date, 'yyyy-MM-dd', new Date());
+        const newRecurringStartDate = parse(selectedStartDate, 'yyyy-MM-dd', new Date());
+        
+        if (existingDate >= newRecurringStartDate && existingDate.getDay() === selectedDayOfWeek) {
+          unavailable.add(apt.startTime);
+        }
+      }
+    });
+    
+    return unavailable;
+  }, [appointments, selectedRoomId, selectedDate, selectedStartDate, selectedDayOfWeek, recurrenceValue]);
 
   const createMutation = useMutation({
     mutationFn: (data: AppointmentFormData) => appointmentService.create({
@@ -365,11 +412,18 @@ export default function CalendarPage() {
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          {timeSlots.map((time) => (
-                            <SelectItem key={time} value={time}>
-                              {time}
-                            </SelectItem>
-                          ))}
+                          {timeSlots.map((time) => {
+                            const isUnavailable = unavailableTimeSlots.has(time);
+                            return (
+                              <SelectItem 
+                                key={time} 
+                                value={time}
+                                disabled={isUnavailable}
+                              >
+                                {time} {isUnavailable ? "(Ocupado)" : ""}
+                              </SelectItem>
+                            );
+                          })}
                         </SelectContent>
                       </Select>
                       <FormMessage />
