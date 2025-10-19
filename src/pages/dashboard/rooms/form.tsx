@@ -117,105 +117,109 @@ export default function RoomForm() {
                 )}
               />
 
-              <FormField
-                control={form.control}
-                name="color"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t("rooms.fields.color")}</FormLabel>
-                    <FormControl>
-                      <div className="flex items-center gap-2">
-                        <Input
-                          type="color"
-                          {...field}
-                          className="w-20 h-10 cursor-pointer"
-                        />
-                        <Input
-                          type="text"
-                          value={field.value}
-                          onChange={field.onChange}
-                          placeholder="#3b82f6"
-                          className="flex-1"
-                        />
-                      </div>
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <FormField
+                  control={form.control}
+                  name="color"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{t("rooms.fields.color")}</FormLabel>
+                      <FormControl>
+                        <div className="flex items-center gap-2">
+                          <Input
+                            type="color"
+                            {...field}
+                            className="w-20 h-10 cursor-pointer"
+                          />
+                          <Input
+                            type="text"
+                            value={field.value}
+                            onChange={field.onChange}
+                            placeholder="#3b82f6"
+                            className="flex-1"
+                          />
+                        </div>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
 
-              <FormField
-                control={form.control}
-                name="textColor"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t("rooms.fields.textColor")}</FormLabel>
-                    <FormControl>
-                      <div className="flex items-center gap-2">
-                        <Input
-                          type="color"
-                          {...field}
-                          className="w-20 h-10 cursor-pointer"
-                        />
-                        <Input
-                          type="text"
-                          value={field.value}
-                          onChange={field.onChange}
-                          placeholder="#ffffff"
-                          className="flex-1"
-                        />
-                      </div>
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+                <FormField
+                  control={form.control}
+                  name="textColor"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{t("rooms.fields.textColor")}</FormLabel>
+                      <FormControl>
+                        <div className="flex items-center gap-2">
+                          <Input
+                            type="color"
+                            {...field}
+                            className="w-20 h-10 cursor-pointer"
+                          />
+                          <Input
+                            type="text"
+                            value={field.value}
+                            onChange={field.onChange}
+                            placeholder="#ffffff"
+                            className="flex-1"
+                          />
+                        </div>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
 
-              <div>
-                <FormLabel>{t("rooms.fields.preview")}</FormLabel>
-                <Card className="mt-2">
-                  <CardContent className="p-4">
-                    <div className="fc-timegrid-event-harness fc-timegrid-event-harness-inset" style={{ position: 'relative', height: '60px' }}>
-                      <div className="fc-event fc-event-start fc-event-end fc-timegrid-event fc-v-event">
-                        <div className="fc-event-main">
-                          <div 
-                            className="py-1 px-2 rounded-sm text-xs h-full w-full relative"
-                            style={{ 
-                              backgroundColor: form.watch("color"), 
-                              color: form.watch("textColor"),
-                              filter: "brightness(0.9)"
-                            }}
-                          >
-                            <div className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
-                            <div className="font-medium truncate">
-                              {form.watch("description") || t("rooms.fields.descriptionPlaceholder")}
+                <div>
+                  <FormLabel>{t("rooms.fields.preview")}</FormLabel>
+                  <Card className="mt-2">
+                    <CardContent className="p-4">
+                      <div className="fc-timegrid-event-harness fc-timegrid-event-harness-inset" style={{ position: 'relative', height: '60px' }}>
+                        <div className="fc-event fc-event-start fc-event-end fc-timegrid-event fc-v-event">
+                          <div className="fc-event-main">
+                            <div 
+                              className="py-1 px-2 rounded-sm text-xs h-full w-full relative"
+                              style={{ 
+                                backgroundColor: form.watch("color"), 
+                                color: form.watch("textColor"),
+                                filter: "brightness(0.9)"
+                              }}
+                            >
+                              <div className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
+                              <div className="font-medium truncate">
+                                {form.watch("description") || t("rooms.fields.descriptionPlaceholder")}
+                              </div>
+                              <div className="text-[10px] opacity-90 truncate">Estagiário Exemplo</div>
                             </div>
-                            <div className="text-[10px] opacity-90 truncate">Estagiário Exemplo</div>
                           </div>
                         </div>
                       </div>
-                    </div>
-                  </CardContent>
-                </Card>
+                    </CardContent>
+                  </Card>
+                </div>
               </div>
 
-              <FormField
-                control={form.control}
-                name="active"
-                render={({ field }) => (
-                  <FormItem className="flex flex-row items-start space-x-3 space-y-0">
-                    <FormControl>
-                      <Checkbox
-                        checked={field.value}
-                        onCheckedChange={field.onChange}
-                      />
-                    </FormControl>
-                    <div className="space-y-1 leading-none">
-                      <FormLabel>{t("rooms.fields.active")}</FormLabel>
-                    </div>
-                  </FormItem>
-                )}
-              />
+              {isEditing && (
+                <FormField
+                  control={form.control}
+                  name="active"
+                  render={({ field }) => (
+                    <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                      <FormControl>
+                        <Checkbox
+                          checked={field.value}
+                          onCheckedChange={field.onChange}
+                        />
+                      </FormControl>
+                      <div className="space-y-1 leading-none">
+                        <FormLabel>{t("rooms.fields.active")}</FormLabel>
+                      </div>
+                    </FormItem>
+                  )}
+                />
+              )}
 
               <div className="flex gap-2">
                 <Button type="submit" disabled={mutation.isPending}>
