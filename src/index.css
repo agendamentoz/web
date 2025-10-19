@@ -204,11 +204,11 @@ All colors MUST be HSL.
   .event-pulse::before {
     content: "";
     position: absolute;
-    top: -2px;
-    left: -2px;
-    right: -2px;
-    bottom: -2px;
-    border-radius: 4px;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    bottom: -3px;
+    border-radius: 6px;
     animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
     pointer-events: none;
   }
