@@ -85,17 +85,35 @@ export default function CalendarPage() {
     
     const unavailable = new Set<string>();
     
+    // Helper function to get all slots occupied by an appointment (1 hour = 2 slots of 30 min)
+    const getOccupiedSlots = (startTime: string): string[] => {
+      const [hours, minutes] = startTime.split(':').map(Number);
+      const slots = [startTime];
+      
+      // Add the next 30-minute slot
+      const nextMinutes = minutes + 30;
+      if (nextMinutes >= 60) {
+        slots.push(`${String(hours + 1).padStart(2, '0')}:00`);
+      } else {
+        slots.push(`${String(hours).padStart(2, '0')}:${String(nextMinutes).padStart(2, '0')}`);
+      }
+      
+      return slots;
+    };
+    
     appointments.forEach((apt) => {
       if (apt.roomId !== selectedRoomId) return;
       
+      const occupiedSlots = getOccupiedSlots(apt.startTime);
+      
       // Check non-recurring appointment against specific date
       if (recurrenceValue === "none" && selectedDate && apt.recurrence === "none" && apt.date === selectedDate) {
-        unavailable.add(apt.startTime);
+        occupiedSlots.forEach(slot => unavailable.add(slot));
       }
       
       // Check recurring appointment against selected day of week
       if (recurrenceValue !== "none" && selectedDayOfWeek !== undefined && apt.recurrence !== "none" && apt.dayOfWeek === selectedDayOfWeek) {
-        unavailable.add(apt.startTime);
+        occupiedSlots.forEach(slot => unavailable.add(slot));
       }
       
       // Check if a recurring appointment conflicts with a specific date
@@ -104,7 +122,7 @@ export default function CalendarPage() {
         const recurringStartDate = parse(apt.startDate, 'yyyy-MM-dd', new Date());
         
         if (appointmentDate >= recurringStartDate && appointmentDate.getDay() === apt.dayOfWeek) {
-          unavailable.add(apt.startTime);
+          occupiedSlots.forEach(slot => unavailable.add(slot));
         }
       }
       
@@ -114,7 +132,7 @@ export default function CalendarPage() {
         const newRecurringStartDate = parse(selectedStartDate, 'yyyy-MM-dd', new Date());
         
         if (existingDate >= newRecurringStartDate && existingDate.getDay() === selectedDayOfWeek) {
-          unavailable.add(apt.startTime);
+          occupiedSlots.forEach(slot => unavailable.add(slot));
         }
       }
     });
