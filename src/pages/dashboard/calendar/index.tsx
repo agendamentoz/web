@@ -596,7 +596,7 @@ export default function CalendarPage() {
 
               return (
                 <div
-                  className={`py-1 px-2 ${isMobile ? "text-sm" : "text-xs"} h-full w-full relative`}
+                  className={`py-1 px-2 rounded-sm ${isMobile ? "text-sm" : "text-xs"} h-full w-full relative`}
                   style={{
                     backgroundColor: roomColor,
                     color: "#fff",
