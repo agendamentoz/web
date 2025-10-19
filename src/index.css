@@ -107,8 +107,8 @@ All colors MUST be HSL.
   --fc-button-hover-border-color: hsl(var(--primary) / 0.9);
   --fc-button-active-bg-color: hsl(var(--primary) / 0.8);
   --fc-button-active-border-color: hsl(var(--primary) / 0.8);
-  --fc-event-bg-color: hsl(var(--primary) / 0.1);
-  --fc-event-border-color: hsl(var(--primary) / 0.3);
+  --fc-event-bg-color: transparent;
+  --fc-event-border-color: transparent;
   --fc-event-text-color: hsl(var(--foreground));
   --fc-today-bg-color: hsl(var(--accent));
 }
@@ -120,7 +120,12 @@ All colors MUST be HSL.
 
 .fc .fc-event {
   cursor: pointer;
-  border-radius: 0.5rem;
+  border-radius: 4px !important;
+  border: none !important;
+  overflow: hidden;
+}
+
+.fc .fc-event-main {
   border: none !important;
 }
 
