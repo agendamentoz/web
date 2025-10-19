@@ -40,8 +40,9 @@ export default function TraineesList() {
       toast.success(t("users.messages.deleted"));
       setDeleteId(null);
     },
-    onError: () => {
-      toast.error(t("users.messages.error"));
+    onError: (error) => {
+      console.error("Delete error:", error);
+      toast.error(t("users.messages.deleteError") || t("users.messages.error"));
     },
   });
 

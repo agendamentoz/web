@@ -76,8 +76,13 @@ export const userService = {
   },
 
   async delete(id: string): Promise<void> {
-    const users = await this.list();
-    const filtered = users.filter((u) => u.id !== id);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(filtered));
+    try {
+      const users = await this.list();
+      const filtered = users.filter((u) => u.id !== id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(filtered));
+    } catch (error) {
+      console.error("Error deleting user:", error);
+      throw new Error("Failed to delete user");
+    }
   },
 };
