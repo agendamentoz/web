@@ -143,6 +143,10 @@ All colors MUST be HSL.
     padding: 0.5rem 0.5rem 0 0.5rem;
 }
 
+.fc .fc-button-primary:focus, .fc .fc-button:focus {
+    box-shadow: none;
+}
+
 .dark .fc {
     --fc-border-color: hsl(var(--border));
     --fc-page-bg-color: hsl(var(--background));

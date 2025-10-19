@@ -174,6 +174,13 @@ export default function FormInfo ({ open, appointment, onClose, onDelete, occurr
                   </div>
                 </div>
 
+                {appointment.description && (
+                  <div>
+                    <p className="text-sm font-medium text-muted-foreground">{t("calendar.fields.description")}</p>
+                    <p className="text-lg">{appointment.description}</p>
+                  </div>
+                )}
+
                 <div className="flex gap-2 pt-4 pb-3 justify-end">
                   {(isAdmin || appointment.userId === userId) && (
                     <Button
