@@ -84,10 +84,13 @@ export const authService = {
   },
 
   onAuthStateChange: (callback: (user: User | null) => void) => {
-    return supabase.auth.onAuthStateChange(async (event, session) => {
+    return supabase.auth.onAuthStateChange((event, session) => {
       if (session?.user) {
-        const user = await authService.getCurrentUser();
-        callback(user);
+        // Use setTimeout to defer async operations and prevent deadlock
+        setTimeout(async () => {
+          const user = await authService.getCurrentUser();
+          callback(user);
+        }, 0);
       } else {
         callback(null);
       }
