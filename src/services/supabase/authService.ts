@@ -28,12 +28,12 @@ export const authService = {
       throw new Error("Invalid credentials");
     }
 
-    // Get user data from users table
+    // Get user data from users table (by auth user id to avoid email mismatches/RLS issues)
     const { data: userData, error: userError } = await supabase
       .from('users')
-      .select('*')
-      .eq('email', email)
-      .single();
+      .select('id,email,name')
+      .eq('id', authData.user.id)
+      .maybeSingle();
 
     if (userError || !userData) {
       throw new Error("User not found in database");
@@ -65,12 +65,12 @@ export const authService = {
       return null;
     }
 
-    // Get user data from users table
+    // Get user data from users table by auth user id
     const { data: userData } = await supabase
       .from('users')
-      .select('*')
-      .eq('email', authUser.email)
-      .single();
+      .select('id,email,name')
+      .eq('id', authUser.id)
+      .maybeSingle();
 
     if (!userData) {
       return null;

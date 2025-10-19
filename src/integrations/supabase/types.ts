@@ -162,6 +162,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      can_view_user: {
+        Args: { _target: string; _viewer: string }
+        Returns: boolean
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
