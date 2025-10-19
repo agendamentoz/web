@@ -67,7 +67,7 @@ export default function RoomsList() {
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
-          <Link to="../new">
+          <Link to="/dashboard/rooms/new">
             <Button>
               <Plus className="mr-2 h-4 w-4" />
               {t("rooms.addNew")}
