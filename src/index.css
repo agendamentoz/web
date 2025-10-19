@@ -120,11 +120,12 @@ All colors MUST be HSL.
 
 .fc .fc-event {
   cursor: pointer;
-  border-radius: 0.25rem;
+  border-radius: 0.5rem;
+  border: none !important;
 }
 
 .fc .fc-event:hover {
-  background-color: hsl(var(--primary) / 0.2);
+  filter: brightness(1.1);
 }
 
 /* Month view - eventos ocupam linha toda */
