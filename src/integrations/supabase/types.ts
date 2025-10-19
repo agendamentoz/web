@@ -23,6 +23,7 @@ export type Database = {
           recurrence: string
           room_id: string
           start_date: string | null
+          end_date: string | null
           start_time: string
           updated_at: string
           user_id: string

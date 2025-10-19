@@ -47,6 +47,8 @@ export interface AppointmentService {
   getById(id: string): Promise<Appointment | null>;
   create(data: Omit<Appointment, "id" | "createdAt" | "updatedAt">): Promise<Appointment>;
   update(id: string, data: Partial<Appointment>): Promise<Appointment>;
+  finish(id: string, endDate?: string): Promise<Appointment>;
+  reactivate(id: string): Promise<Appointment>;
   delete(id: string): Promise<void>;
   checkCollision(appointment: Partial<Appointment>, excludeId?: string): Promise<boolean>;
   checkUserCollision(userId: string, startTime: string, date?: string, dayOfWeek?: number, excludeId?: string): Promise<boolean>;

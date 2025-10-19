@@ -39,6 +39,7 @@ export default function CalendarPage () {
   const isMobile = useIsMobile();
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [selectedAppointment, setSelectedAppointment] = useState<(typeof appointments)[0] | null>(null);
+  const [selectedOccurrenceDate, setSelectedOccurrenceDate] = useState<string | null>(null);
   const [openForm, setOpenForm] = useState<boolean>(false);
 
   const { data: appointments = [], refetch } = useQuery({
@@ -91,6 +92,7 @@ export default function CalendarPage () {
           end: endDateTime,
           extendedProps: {
             appointment: apt,
+            occurrenceDate: apt.date,
           },
         });
         return;
@@ -99,6 +101,7 @@ export default function CalendarPage () {
       if (apt.recurrence !== "none" && apt.dayOfWeek !== undefined && apt.startDate) {
         const [hours, minutes] = apt.startTime.split(":").map(Number);
         const recurringStartDate = parse(apt.startDate, "yyyy-MM-dd", new Date());
+        const recurringEndDate = apt.endDate ? parse(apt.endDate, "yyyy-MM-dd", new Date()) : null;
 
         for (let week = 0; week < 12; week++) {
           const instanceDate = addWeeks(weekStart, week);
@@ -106,6 +109,7 @@ export default function CalendarPage () {
           const eventDate = addDays(instanceDate, dayOffset);
 
           if (eventDate < recurringStartDate) continue;
+          if (recurringEndDate && eventDate > recurringEndDate) continue; // stop after last date
 
           const weeksSinceStart = differenceInCalendarWeeks(eventDate, recurringStartDate, { weekStartsOn: 1 });
           if (apt.recurrence === "biweekly" && weeksSinceStart % 2 !== 0) continue;
@@ -116,6 +120,11 @@ export default function CalendarPage () {
           const endDateTime = new Date(startDateTime);
           endDateTime.setHours(hours + 1, minutes, 0, 0);
 
+          const occY = eventDate.getFullYear();
+          const occM = String(eventDate.getMonth() + 1).padStart(2, "0");
+          const occD = String(eventDate.getDate()).padStart(2, "0");
+          const occurrenceDate = `${occY}-${occM}-${occD}`;
+
           result.push({
             id: `${apt.id}-${week}`,
             title: apt.roomDescription || "",
@@ -124,6 +133,7 @@ export default function CalendarPage () {
             extendedProps: {
               appointment: apt,
               isRecurring: true,
+              occurrenceDate,
             },
           });
         }
@@ -135,7 +145,9 @@ export default function CalendarPage () {
 
   const handleEventClick = (clickInfo: EventClickArg) => {
     const apt = clickInfo.event.extendedProps.appointment;
+    const occ = clickInfo.event.extendedProps.occurrenceDate as string | undefined;
     setSelectedAppointment(apt);
+    setSelectedOccurrenceDate(occ ?? null);
   };
 
   return (
@@ -258,7 +270,11 @@ export default function CalendarPage () {
       <FormInfo
         open={!!selectedAppointment}
         appointment={selectedAppointment}
-        onClose={() => setSelectedAppointment(null)}
+        occurrenceDate={selectedOccurrenceDate ?? undefined}
+        onClose={() => {
+          setSelectedAppointment(null);
+          setSelectedOccurrenceDate(null);
+        }}
         onDelete={(id) => {
           setDeleteId(id);
           console.log("Setting deleteId:", id);

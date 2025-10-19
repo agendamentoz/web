@@ -30,6 +30,7 @@ export const appointmentService = {
       startTime: apt.start_time,
       recurrence: apt.recurrence as "none" | "weekly" | "biweekly",
       startDate: apt.start_date || undefined,
+      endDate: apt.end_date || undefined,
       createdAt: apt.created_at,
       updatedAt: apt.updated_at,
     }));
@@ -59,6 +60,7 @@ export const appointmentService = {
       startTime: apt.start_time,
       recurrence: apt.recurrence as "none" | "weekly" | "biweekly",
       startDate: apt.start_date || undefined,
+      endDate: apt.end_date || undefined,
       createdAt: apt.created_at,
       updatedAt: apt.updated_at,
       roomDescription: (apt.rooms as Room)?.description,
@@ -89,6 +91,7 @@ export const appointmentService = {
       startTime: data.start_time,
       recurrence: data.recurrence as "none" | "weekly" | "biweekly",
       startDate: data.start_date || undefined,
+      endDate: data.end_date || undefined,
       createdAt: data.created_at,
       updatedAt: data.updated_at,
     };
@@ -115,6 +118,7 @@ export const appointmentService = {
         start_time: data.startTime,
         recurrence: data.recurrence,
         start_date: data.startDate || null,
+        end_date: data.endDate || null,
       })
       .select()
       .single();
@@ -133,6 +137,7 @@ export const appointmentService = {
       startTime: newAppointment.start_time,
       recurrence: newAppointment.recurrence as "none" | "weekly" | "biweekly",
       startDate: newAppointment.start_date || undefined,
+      endDate: newAppointment.end_date || undefined,
       createdAt: newAppointment.created_at,
       updatedAt: newAppointment.updated_at,
     };
@@ -155,6 +160,75 @@ export const appointmentService = {
       console.error("Error deleting appointment:", error);
       throw new Error("Internar error deleting appointment");
     }
+  },
+
+  async finish(id: string, endDate?: string): Promise<Appointment> {
+    // Ensure we store a plain date (yyyy-MM-dd) in local timezone without UTC shifts
+    const todayLocal = new Date();
+    const yyyy = todayLocal.getFullYear();
+    const mm = String(todayLocal.getMonth() + 1).padStart(2, "0");
+    const dd = String(todayLocal.getDate()).padStart(2, "0");
+    const endDateToSave = endDate && endDate.trim() !== "" ? endDate : `${yyyy}-${mm}-${dd}`;
+
+    const { data: updatedAppointment, error } = await supabase
+      .from("appointments")
+      .update({
+        end_date: endDateToSave,
+        updated_at: new Date().toISOString(),
+      })
+      .eq("id", id)
+      .select()
+      .single();
+
+    if (error) {
+      console.error("Error finishing appointment:", error);
+      throw new Error("Failed to finish appointment");
+    }
+
+    return {
+      id: updatedAppointment.id,
+      roomId: updatedAppointment.room_id,
+      userId: updatedAppointment.user_id,
+      date: updatedAppointment.date || undefined,
+      dayOfWeek: updatedAppointment.day_of_week ?? undefined,
+      startTime: updatedAppointment.start_time,
+      recurrence: updatedAppointment.recurrence as "none" | "weekly" | "biweekly",
+      startDate: updatedAppointment.start_date || undefined,
+      endDate: updatedAppointment.end_date || undefined,
+      createdAt: updatedAppointment.created_at,
+      updatedAt: updatedAppointment.updated_at,
+    };
+  },
+
+  async reactivate(id: string): Promise<Appointment> {
+    const { data: updatedAppointment, error } = await supabase
+      .from("appointments")
+      .update({
+        end_date: null,
+        updated_at: new Date().toISOString(),
+      })
+      .eq("id", id)
+      .select()
+      .single();
+
+    if (error) {
+      console.error("Error reactivating appointment:", error);
+      throw new Error("Failed to reactivate appointment");
+    }
+
+    return {
+      id: updatedAppointment.id,
+      roomId: updatedAppointment.room_id,
+      userId: updatedAppointment.user_id,
+      date: updatedAppointment.date || undefined,
+      dayOfWeek: updatedAppointment.day_of_week ?? undefined,
+      startTime: updatedAppointment.start_time,
+      recurrence: updatedAppointment.recurrence as "none" | "weekly" | "biweekly",
+      startDate: updatedAppointment.start_date || undefined,
+      endDate: updatedAppointment.end_date || undefined,
+      createdAt: updatedAppointment.created_at,
+      updatedAt: updatedAppointment.updated_at,
+    };
   },
 
   getAvailableTimeSlots: getAvailableTimeSlots,

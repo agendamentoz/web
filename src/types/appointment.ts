@@ -9,6 +9,7 @@ export interface Appointment {
   startTime: string; // HH:mm format
   recurrence: RecurrenceType;
   startDate?: string; // ISO date - start date for recurring appointments
+  endDate?: string; // ISO date - end date for appointments
   createdAt: string;
   updatedAt: string;
 }

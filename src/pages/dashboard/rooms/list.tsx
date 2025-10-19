@@ -23,8 +23,8 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 
-export default function RoomsList() {
-  const roomService = getService('room') as RoomService;
+export default function RoomsList () {
+  const roomService = getService("room") as RoomService;
 
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -80,7 +80,7 @@ export default function RoomsList() {
         </div>
       </header>
 
-      <Card>
+      <Card className="border-none rounded-sm shadow-md">
         <CardHeader>
           <CardTitle>{t("common.all")}</CardTitle>
         </CardHeader>
@@ -90,52 +90,57 @@ export default function RoomsList() {
           ) : filteredRooms.length === 0 ? (
             <p className="text-center text-muted-foreground">{t("common.noData")}</p>
           ) : (
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>{t("rooms.fields.description")}</TableHead>
-                  <TableHead className="text-center">{t("common.active")}</TableHead>
-                  <TableHead className="text-right">{t("common.actions")}</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {filteredRooms.map((room) => (
-                  <TableRow key={room.id}>
-                    <TableCell className="font-medium">{room.description}</TableCell>
-                    <TableCell className="text-center">
-                      {room.active ? (
-                        <Badge variant="default">{t("common.active")}</Badge>
-                      ) : (
-                        <Badge variant="secondary">{t("common.inactive")}</Badge>
-                      )}
-                    </TableCell>
-                    <TableCell className="text-right">
-                      <div className="flex justify-end gap-2">
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => navigate(`/dashboard/rooms/${room.id}`)}
-                        >
-                          <Pencil className="h-4 w-4" />
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => setDeleteId(room.id)}
-                        >
-                          <Trash2 className="h-4 w-4 text-destructive" />
-                        </Button>
-                      </div>
-                    </TableCell>
+            <div className="border border-border rounded-sm">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>{t("rooms.fields.description")}</TableHead>
+                    <TableHead className="text-center">{t("common.active")}</TableHead>
+                    <TableHead className="text-right">{t("common.actions")}</TableHead>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
+                </TableHeader>
+                <TableBody>
+                  {filteredRooms.map((room) => (
+                    <TableRow key={room.id}>
+                      <TableCell className="font-medium">{room.description}</TableCell>
+                      <TableCell className="text-center">
+                        {room.active ? (
+                          <Badge variant="default">{t("common.active")}</Badge>
+                        ) : (
+                          <Badge variant="secondary">{t("common.inactive")}</Badge>
+                        )}
+                      </TableCell>
+                      <TableCell className="text-right">
+                        <div className="flex justify-end gap-2">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => navigate(`/dashboard/rooms/${room.id}`)}
+                          >
+                            <Pencil className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => setDeleteId(room.id)}
+                          >
+                            <Trash2 className="h-4 w-4 text-destructive" />
+                          </Button>
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
           )}
         </CardContent>
       </Card>
 
-      <AlertDialog open={!!deleteId} onOpenChange={() => setDeleteId(null)}>
+      <AlertDialog
+        open={!!deleteId}
+        onOpenChange={() => setDeleteId(null)}
+      >
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>{t("rooms.messages.confirmDelete")}</AlertDialogTitle>

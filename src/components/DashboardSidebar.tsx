@@ -36,7 +36,7 @@ export function DashboardSidebar() {
   const { t } = useTranslation();
 
   return (
-    <Sidebar>
+    <Sidebar className="border-r shadow-md">
       <SidebarContent>
         {/* Home Section */}
         <SidebarGroup>

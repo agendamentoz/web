@@ -28,7 +28,11 @@
     "saving": "Salvando...",
     "refresh": "Atualizar",
     "close": "Fechar",
-    "itemsSelected": "itens selecionados"
+    "finish": "Finalizar",
+    "finishing": "Finalizando...",
+    "itemsSelected": "itens selecionados",
+    "reactivate": "Reativar",
+    "reactivating": "Reativando..."
   },
   "navigation": {
     "dashboard": "Dashboard",
@@ -298,18 +302,24 @@
     "title": "Agenda",
     "subtitle": "Gerencie agendamentos e horários",
     "newAppointment": "Registrar Agendamento",
+    "appointment": "Agendamento",
     "appointmentDetails": "Detalhes do Agendamento",
+    "tabs": {
+      "details": "Detalhes",
+      "finalization": "Finalização"
+    },
     "fields": {
-      "room": "Sala",
-      "roomPlaceholder": "Selecione uma sala",
-      "user": "Estagiário",
-      "userPlaceholder": "Selecione um usuário",
-      "date": "Data",
-      "startDate": "Data de Início",
-      "dayOfWeek": "Dia da Semana",
-      "nextDate": "Início",
-      "time": "Horário",
-      "timePlaceholder": "Selecione o horário",
+    "room": "Sala",
+    "roomPlaceholder": "Selecione uma sala",
+    "user": "Estagiário",
+    "userPlaceholder": "Selecione um usuário",
+    "date": "Data",
+    "startDate": "Data de Início",
+    "endDate": "Data de Fim",
+    "dayOfWeek": "Dia da Semana",
+    "nextDate": "Início",
+    "time": "Horário",
+    "timePlaceholder": "Selecione o horário",
       "recurrence": "Recorrência"
     },
     "recurrence": {
@@ -336,11 +346,17 @@
     "messages": {
       "created": "Agendamento criado com sucesso!",
       "deleted": "Agendamento excluído com sucesso!",
+      "finished": "Agendamento finalizado com sucesso!",
+      "reactivated": "Agendamento reativado com sucesso!",
       "refreshed": "Agenda atualizada com sucesso!",
       "error": "Erro ao salvar agendamento. Tente novamente.",
       "collision": "Este horário já está reservado para esta sala",
       "userCollision": "Você já agendou outra sala para este horário",
       "confirmDelete": "Tem certeza que deseja excluir este agendamento?"
+    },
+    "prompts": {
+      "finishDate": "Qual será a última data? (AAAA-MM-DD)",
+      "invalidDate": "Data inválida. Use o formato AAAA-MM-DD."
     }
   }
 }

@@ -136,7 +136,7 @@ export default function SupervisorForm() {
         </div>
       </div>
 
-      <Card>
+      <Card className="border-none rounded-sm shadow-md">
         <CardHeader>
           <CardTitle>
             {isEditing ? t("common.edit") : t("common.add")} {t("supervisors.title")}

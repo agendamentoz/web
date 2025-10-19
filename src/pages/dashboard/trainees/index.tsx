@@ -13,13 +13,13 @@ import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/shared/EmptyState";
 import { useState } from "react";
 
-export default function TraineesOverview() {
-  const userService = getService('user') as UserService;
+export default function TraineesOverview () {
+  const userService = getService("user") as UserService;
 
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState("");
-  
+
   const { data: trainees = [], isLoading } = useQuery({
     queryKey: ["trainees", "recent"],
     queryFn: () => userService.list({ limit: 5, profile: "trainee" }),
@@ -57,7 +57,7 @@ export default function TraineesOverview() {
         </div>
       </header>
 
-      <Card>
+      <Card className="border-none rounded-sm shadow-md">
         <CardHeader>
           <CardTitle>{t("trainees.recent")}</CardTitle>
         </CardHeader>
@@ -76,30 +76,32 @@ export default function TraineesOverview() {
             />
           ) : (
             <>
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>{t("users.fields.name")}</TableHead>
-                    <TableHead>{t("users.fields.email")}</TableHead>
-                    <TableHead className="text-center">{t("common.active")}</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {filteredTrainees.map((trainee) => (
-                    <TableRow key={trainee.id}>
-                      <TableCell className="font-medium">{trainee.name}</TableCell>
-                      <TableCell>{trainee.email}</TableCell>
-                      <TableCell className="text-center">
-                        {trainee.active ? (
-                          <Badge variant="default">{t("common.active")}</Badge>
-                        ) : (
-                          <Badge variant="secondary">{t("common.inactive")}</Badge>
-                        )}
-                      </TableCell>
+              <div className="border border-border rounded-md">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>{t("users.fields.name")}</TableHead>
+                      <TableHead>{t("users.fields.email")}</TableHead>
+                      <TableHead className="text-center">{t("common.active")}</TableHead>
                     </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
+                  </TableHeader>
+                  <TableBody>
+                    {filteredTrainees.map((trainee) => (
+                      <TableRow key={trainee.id}>
+                        <TableCell className="font-medium">{trainee.name}</TableCell>
+                        <TableCell>{trainee.email}</TableCell>
+                        <TableCell className="text-center">
+                          {trainee.active ? (
+                            <Badge variant="default">{t("common.active")}</Badge>
+                          ) : (
+                            <Badge variant="secondary">{t("common.inactive")}</Badge>
+                          )}
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
 
               <div className="mt-4 text-right">
                 <Link to="list">

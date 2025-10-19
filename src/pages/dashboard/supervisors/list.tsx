@@ -82,7 +82,7 @@ export default function SupervisorsList() {
         </div>
       </header>
 
-      <Card>
+      <Card className="border-none rounded-sm shadow-md">
         <CardHeader>
           <CardTitle>{t("common.all")}</CardTitle>
         </CardHeader>

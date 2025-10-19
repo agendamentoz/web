@@ -83,7 +83,7 @@ export default function TraineesList() {
         </div>
       </header>
 
-      <Card>
+      <Card className="border-none rounded-sm shadow-md">
         <CardHeader>
           <CardTitle>{t("common.all")}</CardTitle>
         </CardHeader>

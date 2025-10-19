@@ -79,28 +79,30 @@ export default function RoomsOverview() {
             />
           ) : (
             <>
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>{t("rooms.fields.description")}</TableHead>
-                    <TableHead className="text-center">{t("common.active")}</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {filteredRooms.map((room) => (
-                    <TableRow key={room.id}>
-                      <TableCell className="font-medium">{room.description}</TableCell>
-                      <TableCell className="text-center">
-                        {room.active ? (
-                          <Badge variant="default">{t("common.active")}</Badge>
-                        ) : (
-                          <Badge variant="secondary">{t("common.inactive")}</Badge>
-                        )}
-                      </TableCell>
+              <div className="border border-border rounded-md">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>{t("rooms.fields.description")}</TableHead>
+                      <TableHead className="text-center">{t("common.active")}</TableHead>
                     </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
+                  </TableHeader>
+                  <TableBody>
+                    {filteredRooms.map((room) => (
+                      <TableRow key={room.id}>
+                        <TableCell className="font-medium">{room.description}</TableCell>
+                        <TableCell className="text-center">
+                          {room.active ? (
+                            <Badge variant="default">{t("common.active")}</Badge>
+                          ) : (
+                            <Badge variant="secondary">{t("common.inactive")}</Badge>
+                          )}
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
 
               <div className="mt-4 text-right">
                 <Link to="list">
