@@ -80,7 +80,7 @@ export default function SupervisorForm() {
       queryClient.invalidateQueries({ queryKey: ["supervisors"] });
       queryClient.invalidateQueries({ queryKey: ["users"] });
       toast.success(isEditing ? t("users.messages.updated") : t("users.messages.created"));
-      navigate("/dashboard/supervisors");
+      navigate("/dashboard/supervisors/list");
     },
     onError: (error: Error) => {
       toast.error(error.message || t("users.messages.error"));

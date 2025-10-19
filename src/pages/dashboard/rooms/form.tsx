@@ -66,7 +66,7 @@ export default function RoomForm() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["rooms"] });
       toast.success(isEditing ? t("rooms.messages.updated") : t("rooms.messages.created"));
-      navigate("/dashboard/rooms");
+      navigate("/dashboard/rooms/list");
     },
     onError: (error: any) => {
       console.error("Erro ao salvar sala:", error);
