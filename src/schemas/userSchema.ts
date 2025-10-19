@@ -25,8 +25,10 @@ export const createUserSchema = (isEditing: boolean = false) => {
   });
 
   if (isEditing) {
-    return baseSchema.extend({
-      password: z.string().min(6, t("users.validation.passwordMinLength")).optional(),
+  return baseSchema.extend({
+  password: z.string().optional().refine((val) => !val || val.length >= 6, {
+    message: t("users.validation.passwordMinLength"),
+    }),
       confirmPassword: z.string().optional(),
     });
   }

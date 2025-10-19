@@ -87,7 +87,11 @@ export default function TraineesOverview () {
                   </TableHeader>
                   <TableBody>
                     {filteredTrainees.map((trainee) => (
-                      <TableRow key={trainee.id}>
+                      <TableRow
+                        key={trainee.id}
+                        className="cursor-pointer hover:bg-muted/50"
+                        onClick={() => navigate(`/dashboard/trainees/${trainee.id}`)}
+                      >
                         <TableCell className="font-medium">{trainee.name}</TableCell>
                         <TableCell>{trainee.email}</TableCell>
                         <TableCell className="text-center">

@@ -5,11 +5,13 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useTranslation } from "@/hooks/useTranslation";
 import { useAuth } from "@/contexts/AuthContext";
 import { LanguageSwitch } from "@/components/shared/LanguageSwitch";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
-import { Eye, EyeOff } from "lucide-react";
+import { toast } from "sonner";
+import { Eye, EyeOff, AlertCircle } from "lucide-react";
 
 const ALLOWED_DOMAINS = ["@alunos.estacio.br", "@professor.estacio.br", "@estacio.br"];
 
@@ -34,8 +36,10 @@ const Login = () => {
     try {
       const fullEmail = emailUser + emailDomain;
       await login(fullEmail, password);
-    } catch (err: any) {
-      setError(err.message || t("pages.auth.invalidCredentials"));
+    } catch (err: unknown) {
+      const errorMessage = t("pages.auth.loginFailed");
+      setError(errorMessage);
+      toast.error(errorMessage);
     }
   };
 
@@ -137,7 +141,14 @@ const Login = () => {
                     {t("pages.auth.rememberMe")}
                   </Label>
                 </div>
-                {error && <div className="text-sm text-destructive text-center">{error}</div>}
+                {error && (
+                  <Alert variant="destructive">
+                    <AlertCircle className="h-4 w-4" />
+                    <AlertDescription className="text-center pl-0">
+                      {error}
+                    </AlertDescription>
+                  </Alert>
+                )}
                 <Button disabled={isLoading} type="submit" className="w-full">
                   {isLoading ? t("common.loading") : t("pages.auth.signIn")}
                 </Button>

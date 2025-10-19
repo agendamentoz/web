@@ -13,7 +13,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 
 import { useState } from "react";
-import { ArrowLeft, Eye, EyeOff } from "lucide-react";
+import { ArrowLeft, Eye, EyeOff, User } from "lucide-react";
 
 export default function Account() {
   const { t } = useTranslation();
@@ -49,7 +49,7 @@ export default function Account() {
       toast.success(t("account.passwordChanged"));
       form.reset();
     },
-    onError: (error: any) => {
+    onError: (error: Error) => {
       console.error("Erro ao alterar senha:", error);
       const errorMessage = error?.message || t("account.error");
       toast.error(errorMessage);
@@ -73,6 +73,33 @@ export default function Account() {
           <p className="text-muted-foreground">{t("account.subtitle")}</p>
         </div>
       </div>
+
+      <Card className="border-none rounded-sm shadow-md">
+        <CardHeader>
+          <CardTitle>
+            {t("account.userInfo")}
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="flex items-center gap-4">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
+              <User className="h-6 w-6 text-primary" />
+            </div>
+            <div className="flex-1">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-1">
+                <div>
+                  <p className="text-sm font-medium">{t("users.fields.name")}</p>
+                  <p className="text-sm text-muted-foreground">{authUser?.name}</p>
+                </div>
+                <div>
+                  <p className="text-sm font-medium">{t("users.fields.email")}</p>
+                  <p className="text-sm text-muted-foreground">{authUser?.email}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
 
       <Card className="border-none rounded-sm shadow-md">
         <CardHeader>

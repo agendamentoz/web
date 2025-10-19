@@ -89,7 +89,11 @@ export default function RoomsOverview() {
                   </TableHeader>
                   <TableBody>
                     {filteredRooms.map((room) => (
-                      <TableRow key={room.id}>
+                      <TableRow
+                        key={room.id}
+                        className="cursor-pointer hover:bg-muted/50"
+                        onClick={() => navigate(room.id)}
+                      >
                         <TableCell className="font-medium">{room.description}</TableCell>
                         <TableCell className="text-center">
                           {room.active ? (

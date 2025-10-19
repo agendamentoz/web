@@ -109,21 +109,22 @@
       "phone": "Phone"
     },
     "auth": {
-      "login": "Login",
-      "email": "Email",
-      "emailUsername": "Username",
-      "password": "Password",
-      "signIn": "Sign in",
-      "invalidCredentials": "Invalid credentials",
-      "signInToContinue": "Sign in to continue",
-      "enterEmailPassword": "Enter your email and password below to access your account",
-      "rememberMe": "Remember me",
-      "forgotPassword": "Forgot your password?",
-      "dontHaveAccount": "Don't have an account?",
-      "signUp": "Sign up",
-      "termsOfService": "Terms of Service",
-      "privacyPolicy": "Privacy Policy",
-      "agreeToTerms": "By clicking continue, you agree to our",
+    "login": "Login",
+    "email": "Email",
+    "emailUsername": "Username",
+    "password": "Password",
+    "signIn": "Sign in",
+    "invalidCredentials": "Invalid credentials",
+    "loginFailed": "Login failed. Please check your credentials and try again.",
+    "signInToContinue": "Sign in to continue",
+    "enterEmailPassword": "Enter your email and password below to access your account",
+    "rememberMe": "Remember me",
+    "forgotPassword": "Forgot your password?",
+    "dontHaveAccount": "Don't have an account?",
+    "signUp": "Sign up",
+    "termsOfService": "Terms of Service",
+    "privacyPolicy": "Privacy Policy",
+    "agreeToTerms": "By clicking continue, you agree to our",
       "and": "and"
     }
   },
@@ -360,12 +361,13 @@
     }
     },
   "account": {
-    "title": "Account",
-    "subtitle": "Manage your account settings",
-    "changePassword": "Change Password",
-    "newPassword": "New Password",
-    "confirmPassword": "Confirm New Password",
-    "passwordChanged": "Password changed successfully!",
+  "title": "Account",
+  "subtitle": "Manage your account settings",
+  "userInfo": "User Information",
+  "changePassword": "Change Password",
+  "newPassword": "New Password",
+  "confirmPassword": "Confirm New Password",
+  "passwordChanged": "Password changed successfully!",
     "error": "Error changing password. Please try again."
   }
 }

@@ -162,7 +162,7 @@ export default function SupervisorForm() {
               <FormField
                 control={form.control}
                 name="email"
-                render={() => (
+                render={({ field }) => (
                   <FormItem>
                     <FormLabel>{t("users.fields.email")}</FormLabel>
                     <div className="flex gap-2">
@@ -189,6 +189,8 @@ export default function SupervisorForm() {
                           ))}
                         </SelectContent>
                       </Select>
+                      {/* Hidden input to connect to form validation */}
+                      <input type="hidden" {...field} value={emailUser + emailDomain} />
                     </div>
                     <FormMessage />
                   </FormItem>

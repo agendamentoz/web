@@ -93,41 +93,43 @@ export default function TraineesList() {
           ) : filteredTrainees.length === 0 ? (
             <p className="text-center text-muted-foreground">{t("common.noData")}</p>
           ) : (
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>{t("users.fields.name")}</TableHead>
-                  <TableHead>{t("users.fields.email")}</TableHead>
-                  <TableHead className="text-center">{t("common.active")}</TableHead>
-                  <TableHead className="text-right">{t("common.actions")}</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {filteredTrainees.map((trainee) => (
-                  <TableRow key={trainee.id}>
-                    <TableCell className="font-medium">{trainee.name}</TableCell>
-                    <TableCell>{trainee.email}</TableCell>
-                    <TableCell className="text-center">
-                      {trainee.active ? (
-                        <Badge variant="default">{t("common.active")}</Badge>
-                      ) : (
-                        <Badge variant="secondary">{t("common.inactive")}</Badge>
-                      )}
-                    </TableCell>
-                    <TableCell className="text-right">
-                      <div className="flex justify-end gap-2">
-                        <Button variant="ghost" size="sm" onClick={() => navigate(`/dashboard/trainees/${trainee.id}`)}>
-                          <Pencil className="h-4 w-4" />
-                        </Button>
-                        <Button variant="ghost" size="sm" onClick={() => setDeleteId(trainee.id)}>
-                          <Trash2 className="h-4 w-4 text-destructive" />
-                        </Button>
-                      </div>
-                    </TableCell>
+            <div className="border border-border rounded-md">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>{t("users.fields.name")}</TableHead>
+                    <TableHead>{t("users.fields.email")}</TableHead>
+                    <TableHead className="text-center">{t("common.active")}</TableHead>
+                    <TableHead className="text-right">{t("common.actions")}</TableHead>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
+                </TableHeader>
+                <TableBody>
+                  {filteredTrainees.map((trainee) => (
+                    <TableRow key={trainee.id}>
+                      <TableCell className="font-medium">{trainee.name}</TableCell>
+                      <TableCell>{trainee.email}</TableCell>
+                      <TableCell className="text-center">
+                        {trainee.active ? (
+                          <Badge variant="default">{t("common.active")}</Badge>
+                        ) : (
+                          <Badge variant="secondary">{t("common.inactive")}</Badge>
+                        )}
+                      </TableCell>
+                      <TableCell className="text-right">
+                        <div className="flex justify-end gap-2">
+                          <Button variant="ghost" size="sm" onClick={() => navigate(`/dashboard/trainees/${trainee.id}`)}>
+                            <Pencil className="h-4 w-4" />
+                          </Button>
+                          <Button variant="ghost" size="sm" onClick={() => setDeleteId(trainee.id)}>
+                            <Trash2 className="h-4 w-4 text-destructive" />
+                          </Button>
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
           )}
         </CardContent>
       </Card>

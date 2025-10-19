@@ -87,7 +87,11 @@ export default function SupervisorsOverview () {
                   </TableHeader>
                   <TableBody>
                     {filteredSupervisors.map((supervisor) => (
-                      <TableRow key={supervisor.id}>
+                      <TableRow
+                        key={supervisor.id}
+                        className="cursor-pointer hover:bg-muted/50"
+                        onClick={() => navigate(supervisor.id)}
+                      >
                         <TableCell className="font-medium">{supervisor.name}</TableCell>
                         <TableCell>{supervisor.email}</TableCell>
                         <TableCell className="text-center">

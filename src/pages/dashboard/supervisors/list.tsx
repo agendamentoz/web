@@ -92,41 +92,43 @@ export default function SupervisorsList() {
           ) : filteredSupervisors.length === 0 ? (
             <p className="text-center text-muted-foreground">{t("common.noData")}</p>
           ) : (
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>{t("users.fields.name")}</TableHead>
-                  <TableHead>{t("users.fields.email")}</TableHead>
-                  <TableHead className="text-center">{t("common.active")}</TableHead>
-                  <TableHead className="text-right">{t("common.actions")}</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {filteredSupervisors.map((supervisor) => (
-                  <TableRow key={supervisor.id}>
-                    <TableCell className="font-medium">{supervisor.name}</TableCell>
-                    <TableCell>{supervisor.email}</TableCell>
-                    <TableCell className="text-center">
-                      {supervisor.active ? (
-                        <Badge variant="default">{t("common.active")}</Badge>
-                      ) : (
-                        <Badge variant="secondary">{t("common.inactive")}</Badge>
-                      )}
-                    </TableCell>
-                    <TableCell className="text-right">
-                      <div className="flex justify-end gap-2">
-                        <Button variant="ghost" size="sm" onClick={() => navigate(`../${supervisor.id}`)}>
-                          <Pencil className="h-4 w-4" />
-                        </Button>
-                        <Button variant="ghost" size="sm" onClick={() => setDeleteId(supervisor.id)}>
-                          <Trash2 className="h-4 w-4 text-destructive" />
-                        </Button>
-                      </div>
-                    </TableCell>
+            <div className="border border-border rounded-md">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>{t("users.fields.name")}</TableHead>
+                    <TableHead>{t("users.fields.email")}</TableHead>
+                    <TableHead className="text-center">{t("common.active")}</TableHead>
+                    <TableHead className="text-right">{t("common.actions")}</TableHead>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
+                </TableHeader>
+                <TableBody>
+                  {filteredSupervisors.map((supervisor) => (
+                    <TableRow key={supervisor.id}>
+                      <TableCell className="font-medium">{supervisor.name}</TableCell>
+                      <TableCell>{supervisor.email}</TableCell>
+                      <TableCell className="text-center">
+                        {supervisor.active ? (
+                          <Badge variant="default">{t("common.active")}</Badge>
+                        ) : (
+                          <Badge variant="secondary">{t("common.inactive")}</Badge>
+                        )}
+                      </TableCell>
+                      <TableCell className="text-right">
+                        <div className="flex justify-end gap-2">
+                          <Button variant="ghost" size="sm" onClick={() => navigate(`/dashboard/supervisors/${supervisor.id}`)}>
+                            <Pencil className="h-4 w-4" />
+                          </Button>
+                          <Button variant="ghost" size="sm" onClick={() => setDeleteId(supervisor.id)}>
+                            <Trash2 className="h-4 w-4 text-destructive" />
+                          </Button>
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
           )}
         </CardContent>
       </Card>

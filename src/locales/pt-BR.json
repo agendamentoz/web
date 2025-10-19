@@ -109,21 +109,22 @@
       "phone": "Telefone"
     },
     "auth": {
-      "login": "Login",
-      "email": "E-mail",
-      "emailUsername": "Usuário",
-      "password": "Senha",
-      "signIn": "Entrar",
-      "invalidCredentials": "Credenciais inválidas",
-      "signInToContinue": "Entre para continuar",
-      "enterEmailPassword": "Digite seu e-mail e senha abaixo para acessar sua conta",
-      "rememberMe": "Lembrar de mim",
-      "forgotPassword": "Esqueceu sua senha?",
-      "dontHaveAccount": "Não tem uma conta?",
-      "signUp": "Cadastre-se",
-      "termsOfService": "Termos de Serviço",
-      "privacyPolicy": "Política de Privacidade",
-      "agreeToTerms": "Ao clicar em continuar, você concorda com nossos",
+    "login": "Login",
+    "email": "E-mail",
+    "emailUsername": "Usuário",
+    "password": "Senha",
+    "signIn": "Entrar",
+    "invalidCredentials": "Credenciais inválidas",
+    "loginFailed": "Falha no login. Verifique suas credenciais e tente novamente.",
+    "signInToContinue": "Entre para continuar",
+    "enterEmailPassword": "Digite seu e-mail e senha abaixo para acessar sua conta",
+    "rememberMe": "Lembrar de mim",
+    "forgotPassword": "Esqueceu sua senha?",
+    "dontHaveAccount": "Não tem uma conta?",
+    "signUp": "Cadastre-se",
+    "termsOfService": "Termos de Serviço",
+    "privacyPolicy": "Política de Privacidade",
+    "agreeToTerms": "Ao clicar em continuar, você concorda com nossos",
       "and": "e"
     }
   },
@@ -360,12 +361,13 @@
     }
     },
   "account": {
-    "title": "Conta",
-    "subtitle": "Gerencie suas configurações de conta",
-    "changePassword": "Alterar Senha",
-    "newPassword": "Nova Senha",
-    "confirmPassword": "Confirmar Nova Senha",
-    "passwordChanged": "Senha alterada com sucesso!",
+  "title": "Conta",
+  "subtitle": "Gerencie suas configurações de conta",
+  "userInfo": "Informações do Usuário",
+  "changePassword": "Alterar Senha",
+  "newPassword": "Nova Senha",
+  "confirmPassword": "Confirmar Nova Senha",
+  "passwordChanged": "Senha alterada com sucesso!",
     "error": "Erro ao alterar senha. Tente novamente."
   }
 }
