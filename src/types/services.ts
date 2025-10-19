@@ -3,6 +3,14 @@ import { User, UserProfile } from "./user";
 import { Room } from "./room";
 import { Appointment, AppointmentWithDetails } from "./appointment";
 
+export interface AuthService {
+  login(email: string, password: string): Promise<{ user: any; session: any }>;
+  logout(): Promise<void>;
+  getSession(): Promise<any>;
+  getCurrentUser(): Promise<any>;
+  onAuthStateChange(callback: (user: any) => void): { data: { subscription: { unsubscribe: () => void } } };
+}
+
 export interface ResidenceService {
   getResidences (preview?: boolean): Promise<Residence[]>;
 

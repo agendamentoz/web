@@ -1,0 +1,96 @@
+import { supabase } from "@/integrations/supabase/client";
+import { User as SupabaseUser } from "@supabase/supabase-js";
+
+export interface User {
+  id: string;
+  email: string;
+  name: string;
+}
+
+export interface LoginResponse {
+  user: User;
+  session: any;
+}
+
+export const authService = {
+  login: async (email: string, password: string): Promise<LoginResponse> => {
+    // Sign in with Supabase Auth
+    const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
+
+    if (authError) {
+      throw new Error(authError.message);
+    }
+
+    if (!authData.user) {
+      throw new Error("Invalid credentials");
+    }
+
+    // Get user data from users table
+    const { data: userData, error: userError } = await supabase
+      .from('users')
+      .select('*')
+      .eq('email', email)
+      .single();
+
+    if (userError || !userData) {
+      throw new Error("User not found in database");
+    }
+
+    return {
+      user: {
+        id: userData.id,
+        email: userData.email,
+        name: userData.name,
+      },
+      session: authData.session,
+    };
+  },
+
+  logout: async () => {
+    await supabase.auth.signOut();
+  },
+
+  getSession: async () => {
+    const { data } = await supabase.auth.getSession();
+    return data.session;
+  },
+
+  getCurrentUser: async (): Promise<User | null> => {
+    const { data: { user: authUser } } = await supabase.auth.getUser();
+    
+    if (!authUser) {
+      return null;
+    }
+
+    // Get user data from users table
+    const { data: userData } = await supabase
+      .from('users')
+      .select('*')
+      .eq('email', authUser.email)
+      .single();
+
+    if (!userData) {
+      return null;
+    }
+
+    return {
+      id: userData.id,
+      email: userData.email,
+      name: userData.name,
+    };
+  },
+
+  onAuthStateChange: (callback: (user: User | null) => void) => {
+    return supabase.auth.onAuthStateChange(async (event, session) => {
+      if (session?.user) {
+        const user = await authService.getCurrentUser();
+        callback(user);
+      } else {
+        callback(null);
+      }
+    });
+  }
+};

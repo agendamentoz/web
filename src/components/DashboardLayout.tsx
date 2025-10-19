@@ -34,7 +34,7 @@ const DashboardLayout = () => {
                   <LanguageSwitch />
                   <ThemeToggle />
                   <span className="text-sm text-muted-foreground">
-                    {user?.username}
+                    {user?.name}
                   </span>
                   <Button variant="outline" size="sm" onClick={handleLogout} className="flex items-center gap-2">
                     <LogOut className="h-4 w-4" />

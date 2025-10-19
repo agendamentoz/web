@@ -12,8 +12,8 @@ import { Eye, EyeOff } from "lucide-react";
 const Login = () => {
   const { t } = useTranslation();
   const { login, isAuthenticated, isLoading } = useAuth();
-  const [email, setEmail] = useState("root@devi.tools");
-  const [password, setPassword] = useState("aq1sw2de3");
+  const [email, setEmail] = useState("admin@estacio.br");
+  const [password, setPassword] = useState("aq1sw2de3fr4");
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
   const [error, setError] = useState("");
