@@ -9,8 +9,11 @@ import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useNavigate, useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { roomService } from "@/services/local/roomService";
+import { getService } from "@/services";
+import { RoomService } from "@/types/services";
 import { toast } from "sonner";
+
+const roomService = getService('room') as RoomService;
 import { useEffect } from "react";
 import { ArrowLeft } from "lucide-react";
 

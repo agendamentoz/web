@@ -1,6 +1,9 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { roomService } from "@/services/local/roomService";
+import { getService } from "@/services";
+import { RoomService } from "@/types/services";
 import { useTranslation } from "@/hooks/useTranslation";
+
+const roomService = getService('room') as RoomService;
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Link, useNavigate } from "react-router-dom";

@@ -9,8 +9,11 @@ import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useNavigate, useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { userService } from "@/services/local/userService";
+import { getService } from "@/services";
+import { UserService } from "@/types/services";
 import { toast } from "sonner";
+
+const userService = getService('user') as UserService;
 import { useEffect } from "react";
 import { ArrowLeft } from "lucide-react";
 

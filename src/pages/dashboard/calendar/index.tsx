@@ -1,8 +1,11 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { appointmentService } from "@/services/local/appointmentService";
-import { roomService } from "@/services/local/roomService";
-import { userService } from "@/services/local/userService";
+import { getService } from "@/services";
+import { AppointmentService, RoomService, UserService } from "@/types/services";
 import { useTranslation } from "@/hooks/useTranslation";
+
+const appointmentService = getService('appointment') as AppointmentService;
+const roomService = getService('room') as RoomService;
+const userService = getService('user') as UserService;
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -65,7 +68,17 @@ export default function CalendarPage() {
     queryFn: () => userService.list(),
   });
 
-  const timeSlots = appointmentService.getAvailableTimeSlots();
+  // Generate time slots from 08:00 to 18:00 with 30-minute intervals
+  const timeSlots = useMemo(() => {
+    const slots: string[] = [];
+    for (let hour = 8; hour <= 18; hour++) {
+      slots.push(`${String(hour).padStart(2, "0")}:00`);
+      if (hour < 18) {
+        slots.push(`${String(hour).padStart(2, "0")}:30`);
+      }
+    }
+    return slots;
+  }, []);
 
   const form = useForm<AppointmentFormData>({
     resolver: zodResolver(createAppointmentSchema()),
