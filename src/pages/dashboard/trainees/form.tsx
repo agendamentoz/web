@@ -16,7 +16,7 @@ import { toast } from "sonner";
 
 const userService = getService('user') as UserService;
 import { useEffect, useState } from "react";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Eye, EyeOff } from "lucide-react";
 
 const ALLOWED_DOMAINS = ["@alunos.estacio.br", "@professor.estacio.br", "@estacio.br"];
 
@@ -29,11 +29,18 @@ export default function TraineeForm() {
   
   const [emailUser, setEmailUser] = useState("");
   const [emailDomain, setEmailDomain] = useState(ALLOWED_DOMAINS[0]);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const { data: user } = useQuery({
     queryKey: ["users", id],
     queryFn: () => userService.getById(id!),
     enabled: isEditing,
+  });
+
+  const { data: supervisors = [] } = useQuery({
+    queryKey: ["supervisors"],
+    queryFn: () => userService.list({ profile: "supervisor" }),
   });
 
   const form = useForm<UserFormData>({
@@ -42,7 +49,9 @@ export default function TraineeForm() {
       name: "",
       email: "",
       password: "",
+      confirmPassword: "",
       active: true,
+      supervisorId: undefined,
     },
   });
 
@@ -57,6 +66,8 @@ export default function TraineeForm() {
         email: user.email,
         active: user.active,
         password: "",
+        confirmPassword: "",
+        supervisorId: user.user_id,
       });
     }
   }, [user, form]);
@@ -64,7 +75,10 @@ export default function TraineeForm() {
   const mutation = useMutation({
     mutationFn: async (data: UserFormData) => {
       if (isEditing) {
-        return userService.update(id, data);
+        return userService.update(id, {
+          ...data,
+          user_id: data.supervisorId,
+        });
       }
       
       // Check if user exists
@@ -84,6 +98,7 @@ export default function TraineeForm() {
         password: data.password || "",
         active: data.active,
         profiles: ["trainee"],
+        user_id: data.supervisorId,
       });
     },
     onSuccess: () => {
@@ -175,24 +190,99 @@ export default function TraineeForm() {
               </div>
 
               {!isEditing && (
-                <FormField
-                  control={form.control}
-                  name="password"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>{t("users.fields.password")}</FormLabel>
-                      <FormControl>
-                        <Input
-                          type="password"
-                          placeholder={t("users.fields.passwordPlaceholder")}
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+                <>
+                  <FormField
+                    control={form.control}
+                    name="password"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>{t("users.fields.password")}</FormLabel>
+                        <FormControl>
+                          <div className="relative">
+                            <Input
+                              type={showPassword ? "text" : "password"}
+                              placeholder={t("users.fields.passwordPlaceholder")}
+                              {...field}
+                            />
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="sm"
+                              className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+                              onClick={() => setShowPassword(!showPassword)}
+                            >
+                              {showPassword ? (
+                                <EyeOff className="h-4 w-4" />
+                              ) : (
+                                <Eye className="h-4 w-4" />
+                              )}
+                            </Button>
+                          </div>
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="confirmPassword"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>{t("users.fields.confirmPassword")}</FormLabel>
+                        <FormControl>
+                          <div className="relative">
+                            <Input
+                              type={showConfirmPassword ? "text" : "password"}
+                              placeholder={t("users.fields.confirmPasswordPlaceholder")}
+                              {...field}
+                            />
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="sm"
+                              className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+                              onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                            >
+                              {showConfirmPassword ? (
+                                <EyeOff className="h-4 w-4" />
+                              ) : (
+                                <Eye className="h-4 w-4" />
+                              )}
+                            </Button>
+                          </div>
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </>
               )}
+
+              <FormField
+                control={form.control}
+                name="supervisorId"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t("trainees.fields.supervisor")}</FormLabel>
+                    <Select onValueChange={field.onChange} value={field.value}>
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder={t("trainees.fields.selectSupervisor")} />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent className="bg-background z-50">
+                        {supervisors.map((supervisor) => (
+                          <SelectItem key={supervisor.id} value={supervisor.id}>
+                            {supervisor.name}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
 
               <FormField
                 control={form.control}

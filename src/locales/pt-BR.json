@@ -242,6 +242,10 @@
     "recent": "Estagiários Recentes",
     "addNew": "Novo Estagiário",
     "viewAll": "Ver Todos",
+    "fields": {
+      "supervisor": "Supervisor",
+      "selectSupervisor": "Selecione um supervisor"
+    },
     "emptyState": {
       "title": "Nenhum estagiário cadastrado",
       "description": "Comece adicionando seu primeiro estagiário ao sistema"
@@ -266,6 +270,8 @@
       "emailPlaceholder": "Ex: usuario@estacio.br",
       "password": "Senha",
       "passwordPlaceholder": "Mínimo 6 caracteres",
+      "confirmPassword": "Confirmar Senha",
+      "confirmPasswordPlaceholder": "Digite a senha novamente",
       "active": "Ativo"
     },
     "validation": {
@@ -273,7 +279,8 @@
       "nameMaxLength": "Nome não pode exceder 100 caracteres",
       "emailInvalid": "E-mail inválido",
       "emailDomain": "E-mail deve ser de um domínio permitido",
-      "passwordMinLength": "Senha deve ter pelo menos 6 caracteres"
+      "passwordMinLength": "Senha deve ter pelo menos 6 caracteres",
+      "passwordMismatch": "As senhas não coincidem"
     },
     "messages": {
       "created": "Usuário cadastrado com sucesso!",

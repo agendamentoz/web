@@ -242,6 +242,10 @@
     "recent": "Recent Trainees",
     "addNew": "New Trainee",
     "viewAll": "View All",
+    "fields": {
+      "supervisor": "Supervisor",
+      "selectSupervisor": "Select a supervisor"
+    },
     "emptyState": {
       "title": "No trainees yet",
       "description": "Start by adding your first trainee to the system"
@@ -266,6 +270,8 @@
       "emailPlaceholder": "Ex: user@estacio.br",
       "password": "Password",
       "passwordPlaceholder": "Minimum 6 characters",
+      "confirmPassword": "Confirm Password",
+      "confirmPasswordPlaceholder": "Type password again",
       "active": "Active"
     },
     "validation": {
@@ -273,7 +279,8 @@
       "nameMaxLength": "Name cannot exceed 100 characters",
       "emailInvalid": "Invalid email address",
       "emailDomain": "Email must be from an allowed domain",
-      "passwordMinLength": "Password must be at least 6 characters"
+      "passwordMinLength": "Password must be at least 6 characters",
+      "passwordMismatch": "Passwords do not match"
     },
     "messages": {
       "created": "User created successfully!",

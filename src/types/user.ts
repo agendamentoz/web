@@ -7,6 +7,7 @@ export interface User {
   password?: string;
   active: boolean;
   profiles: UserProfile[];
+  user_id?: string;
   createdAt: string;
   updatedAt: string;
 }

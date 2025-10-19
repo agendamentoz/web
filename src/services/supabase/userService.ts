@@ -45,6 +45,7 @@ export const userService = {
           name: user.name,
           email: user.email,
           active: user.active,
+          user_id: user.user_id,
           profiles: (roles || []).map(r => r.role as UserProfile),
           createdAt: user.created_at,
           updatedAt: user.updated_at,
@@ -80,6 +81,7 @@ export const userService = {
       name: data.name,
       email: data.email,
       active: data.active,
+      user_id: data.user_id,
       profiles: (roles || []).map(r => r.role as UserProfile),
       createdAt: data.created_at,
       updatedAt: data.updated_at,
@@ -111,6 +113,7 @@ export const userService = {
       name: data.name,
       email: data.email,
       active: data.active,
+      user_id: data.user_id,
       profiles: (roles || []).map(r => r.role as UserProfile),
       createdAt: data.created_at,
       updatedAt: data.updated_at,
@@ -126,6 +129,7 @@ export const userService = {
         name: data.name,
         active: data.active,
         profiles: data.profiles,
+        supervisorId: data.user_id,
       },
     });
 
@@ -148,6 +152,7 @@ export const userService = {
     if (data.name !== undefined) updateData.name = data.name;
     if (data.email !== undefined) updateData.email = data.email;
     if (data.active !== undefined) updateData.active = data.active;
+    if (data.user_id !== undefined) updateData.user_id = data.user_id;
     
     const { data: updatedUser, error: userError } = await supabase
       .from('users')
@@ -195,6 +200,7 @@ export const userService = {
       name: updatedUser.name,
       email: updatedUser.email,
       active: updatedUser.active,
+      user_id: updatedUser.user_id,
       profiles: (roles || []).map(r => r.role as UserProfile),
       createdAt: updatedUser.created_at,
       updatedAt: updatedUser.updated_at,

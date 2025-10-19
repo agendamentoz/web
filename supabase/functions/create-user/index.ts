@@ -22,7 +22,7 @@ serve(async (req) => {
   }
 
   try {
-    const { email, password, name, active = true, profiles = [] } = await req.json();
+    const { email, password, name, active = true, profiles = [], supervisorId } = await req.json();
 
     if (!email || !name) {
       return jsonResponse({ error: "Missing required fields: email, name" }, { status: 400 });
@@ -64,10 +64,14 @@ serve(async (req) => {
       return jsonResponse({ error: "Failed to provision public user" }, { status: 500 });
     }
 
-    // 3) Update active if provided
-    if (active !== undefined) {
-      await supabaseAdmin.from("users").update({ active }).eq("id", publicUser.id);
-      publicUser.active = active;
+    // 3) Update active and supervisorId if provided
+    const updates: any = {};
+    if (active !== undefined) updates.active = active;
+    if (supervisorId) updates.user_id = supervisorId;
+    
+    if (Object.keys(updates).length > 0) {
+      await supabaseAdmin.from("users").update(updates).eq("id", publicUser.id);
+      Object.assign(publicUser, updates);
     }
 
     // 4) Assign roles if any
@@ -93,6 +97,7 @@ serve(async (req) => {
       name: publicUser.name,
       email: publicUser.email,
       active: publicUser.active,
+      user_id: publicUser.user_id,
       profiles: (roles || []).map((r: any) => r.role),
       createdAt: publicUser.created_at,
       updatedAt: publicUser.updated_at,
