@@ -211,7 +211,9 @@
       "descriptionPlaceholder": "Ex: Sala de Reuniões Principal",
       "capacity": "Capacidade",
       "capacityPlaceholder": "Ex: 10",
-      "color": "Cor",
+      "color": "Cor de Fundo",
+      "textColor": "Cor do Texto",
+      "preview": "Pré-visualização",
       "active": "Ativa"
     },
     "validation": {

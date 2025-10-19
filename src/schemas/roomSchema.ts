@@ -13,6 +13,10 @@ export const createRoomSchema = () => {
       .string()
       .regex(/^#[0-9A-F]{6}$/i, "Cor inválida")
       .default("#3b82f6"),
+    textColor: z
+      .string()
+      .regex(/^#[0-9A-F]{6}$/i, "Cor inválida")
+      .default("#ffffff"),
     active: z.boolean().default(true),
   });
 };

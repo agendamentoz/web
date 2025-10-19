@@ -592,6 +592,7 @@ export default function CalendarPage() {
               const apt = arg.event.extendedProps.appointment;
               const room = rooms.find((r) => r.id === apt.roomId);
               const roomColor = room?.color || "#3b82f6";
+              const textColor = room?.textColor || "#ffffff";
               const isNonRecurring = apt.recurrence === "none";
 
               return (
@@ -599,7 +600,7 @@ export default function CalendarPage() {
                   className={`py-1 px-2 rounded-sm ${isMobile ? "text-sm" : "text-xs"} h-full w-full relative`}
                   style={{
                     backgroundColor: roomColor,
-                    color: "#fff",
+                    color: textColor,
                     filter: "brightness(0.9)",
                   }}
                 >

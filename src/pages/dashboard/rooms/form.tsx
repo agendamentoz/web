@@ -32,6 +32,7 @@ export default function RoomForm() {
     defaultValues: {
       description: "",
       color: "#3b82f6",
+      textColor: "#ffffff",
       active: true,
     },
   });
@@ -41,6 +42,7 @@ export default function RoomForm() {
       form.reset({
         description: room.description,
         color: room.color,
+        textColor: room.textColor,
         active: room.active,
       });
     }
@@ -54,6 +56,7 @@ export default function RoomForm() {
       return roomService.create({
         description: data.description,
         color: data.color,
+        textColor: data.textColor,
         active: data.active,
       });
     },
@@ -137,6 +140,50 @@ export default function RoomForm() {
                   </FormItem>
                 )}
               />
+
+              <FormField
+                control={form.control}
+                name="textColor"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t("rooms.fields.textColor")}</FormLabel>
+                    <FormControl>
+                      <div className="flex items-center gap-2">
+                        <Input
+                          type="color"
+                          {...field}
+                          className="w-20 h-10 cursor-pointer"
+                        />
+                        <Input
+                          type="text"
+                          value={field.value}
+                          onChange={field.onChange}
+                          placeholder="#ffffff"
+                          className="flex-1"
+                        />
+                      </div>
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <div>
+                <FormLabel>{t("rooms.fields.preview")}</FormLabel>
+                <Card className="mt-2">
+                  <CardContent className="p-4">
+                    <div 
+                      className="rounded-md p-4 text-center font-medium"
+                      style={{ 
+                        backgroundColor: form.watch("color"), 
+                        color: form.watch("textColor") 
+                      }}
+                    >
+                      {form.watch("description") || t("rooms.fields.descriptionPlaceholder")}
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
 
               <FormField
                 control={form.control}
