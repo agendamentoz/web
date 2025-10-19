@@ -4,16 +4,20 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useTranslation } from "@/hooks/useTranslation";
 import { useAuth } from "@/contexts/AuthContext";
 import { LanguageSwitch } from "@/components/shared/LanguageSwitch";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import { Eye, EyeOff } from "lucide-react";
 
+const ALLOWED_DOMAINS = ["@alunos.estacio.br", "@professor.estacio.br", "@estacio.br"];
+
 const Login = () => {
   const { t } = useTranslation();
   const { login, isAuthenticated, isLoading } = useAuth();
-  const [email, setEmail] = useState("admin@estacio.br");
+  const [emailUser, setEmailUser] = useState("admin");
+  const [emailDomain, setEmailDomain] = useState("@estacio.br");
   const [password, setPassword] = useState("aq1sw2de3fr4");
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
@@ -28,7 +32,8 @@ const Login = () => {
     setError("");
 
     try {
-      await login(email, password);
+      const fullEmail = emailUser + emailDomain;
+      await login(fullEmail, password);
     } catch (err: any) {
       setError(err.message || t("pages.auth.invalidCredentials"));
     }
@@ -60,21 +65,36 @@ const Login = () => {
             <form onSubmit={handleSubmit}>
               <div className="grid gap-2">
                 <div className="grid gap-1">
-                  <Label className="sr-only" htmlFor="email">
+                  <Label htmlFor="email">
                     {t("pages.auth.email")}
                   </Label>
-                  <Input
-                    id="email"
-                    placeholder={t("pages.auth.email")}
-                    type="email"
-                    autoCapitalize="none"
-                    autoComplete="email"
-                    autoCorrect="off"
-                    disabled={isLoading}
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                  />
+                  <div className="flex gap-2">
+                    <Input
+                      id="emailUser"
+                      placeholder={t("pages.auth.emailUsername")}
+                      type="text"
+                      autoCapitalize="none"
+                      autoComplete="username"
+                      autoCorrect="off"
+                      disabled={isLoading}
+                      value={emailUser}
+                      onChange={(e) => setEmailUser(e.target.value)}
+                      required
+                      className="flex-1"
+                    />
+                    <Select value={emailDomain} onValueChange={setEmailDomain} disabled={isLoading}>
+                      <SelectTrigger className="w-[220px]">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent className="bg-background z-50">
+                        {ALLOWED_DOMAINS.map((domain) => (
+                          <SelectItem key={domain} value={domain}>
+                            {domain}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
                 </div>
                 <div className="grid gap-1">
                   <Label className="sr-only" htmlFor="password">

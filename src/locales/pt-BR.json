@@ -105,6 +105,7 @@
     "auth": {
       "login": "Login",
       "email": "E-mail",
+      "emailUsername": "Usuário",
       "password": "Senha",
       "signIn": "Entrar",
       "invalidCredentials": "Credenciais inválidas",
