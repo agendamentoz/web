@@ -5,7 +5,14 @@ import { userService } from "@/services/local/userService";
 import { useTranslation } from "@/hooks/useTranslation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  DialogDescription,
+} from "@/components/ui/dialog";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -28,12 +35,12 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
-import FullCalendar from '@fullcalendar/react';
-import timeGridPlugin from '@fullcalendar/timegrid';
-import interactionPlugin from '@fullcalendar/interaction';
-import dayGridPlugin from '@fullcalendar/daygrid';
-import { EventClickArg, EventInput } from '@fullcalendar/core';
-import { useIsMobile } from '@/hooks/use-mobile';
+import FullCalendar from "@fullcalendar/react";
+import timeGridPlugin from "@fullcalendar/timegrid";
+import interactionPlugin from "@fullcalendar/interaction";
+import dayGridPlugin from "@fullcalendar/daygrid";
+import { EventClickArg, EventInput } from "@fullcalendar/core";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 export default function CalendarPage() {
   const { t } = useTranslation();
@@ -41,7 +48,7 @@ export default function CalendarPage() {
   const isMobile = useIsMobile();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [deleteId, setDeleteId] = useState<string | null>(null);
-  const [selectedAppointment, setSelectedAppointment] = useState<typeof appointments[0] | null>(null);
+  const [selectedAppointment, setSelectedAppointment] = useState<(typeof appointments)[0] | null>(null);
 
   const { data: appointments = [] } = useQuery({
     queryKey: ["appointments"],
@@ -82,10 +89,10 @@ export default function CalendarPage() {
   // Calculate next date for selected day of week
   const nextDateForDayOfWeek = useMemo(() => {
     if (selectedDayOfWeek === undefined || recurrenceValue === "none") return null;
-    
+
     const today = new Date();
     let nextDate: Date;
-    
+
     // If today is the selected day, use today
     if (today.getDay() === selectedDayOfWeek) {
       nextDate = today;
@@ -93,8 +100,8 @@ export default function CalendarPage() {
       // Find the next occurrence of the selected day
       nextDate = nextDay(today, selectedDayOfWeek as 0 | 1 | 2 | 3 | 4 | 5 | 6);
     }
-    
-    return format(nextDate, 'yyyy-MM-dd');
+
+    return format(nextDate, "yyyy-MM-dd");
   }, [selectedDayOfWeek, recurrenceValue]);
 
   // Auto-set startDate when dayOfWeek changes in recurring mode
@@ -107,78 +114,104 @@ export default function CalendarPage() {
   // Get unavailable time slots based on selected room and date/day
   const unavailableTimeSlots = useMemo(() => {
     if (!selectedRoomId) return new Map<string, string>();
-    
+
     const unavailable = new Map<string, string>();
-    
+
     // Helper function to get all slots occupied by an appointment (1 hour = 2 slots of 30 min)
     const getOccupiedSlots = (startTime: string): string[] => {
-      const [hours, minutes] = startTime.split(':').map(Number);
+      const [hours, minutes] = startTime.split(":").map(Number);
       const slots = [startTime];
-      
+
       // Add the next 30-minute slot
       const nextMinutes = minutes + 30;
       if (nextMinutes >= 60) {
-        slots.push(`${String(hours + 1).padStart(2, '0')}:00`);
+        slots.push(`${String(hours + 1).padStart(2, "0")}:00`);
       } else {
-        slots.push(`${String(hours).padStart(2, '0')}:${String(nextMinutes).padStart(2, '0')}`);
+        slots.push(`${String(hours).padStart(2, "0")}:${String(nextMinutes).padStart(2, "0")}`);
       }
-      
+
       return slots;
     };
-    
+
     appointments.forEach((apt) => {
       if (apt.roomId !== selectedRoomId) return;
-      
+
       const occupiedSlots = getOccupiedSlots(apt.startTime);
-      
+
       // Check non-recurring appointment against specific date
-      if (recurrenceValue === "none" && selectedDate && selectedDate.trim() !== "" && apt.recurrence === "none" && apt.date === selectedDate) {
-        const formattedDate = format(parse(apt.date, 'yyyy-MM-dd', new Date()), 'dd/MM/yyyy');
-        occupiedSlots.forEach(slot => unavailable.set(slot, formattedDate));
+      if (
+        recurrenceValue === "none" &&
+        selectedDate &&
+        selectedDate.trim() !== "" &&
+        apt.recurrence === "none" &&
+        apt.date === selectedDate
+      ) {
+        const formattedDate = format(parse(apt.date, "yyyy-MM-dd", new Date()), "dd/MM/yyyy");
+        occupiedSlots.forEach((slot) => unavailable.set(slot, formattedDate));
       }
-      
+
       // Check recurring appointment against selected day of week
-      if (recurrenceValue !== "none" && selectedDayOfWeek !== undefined && apt.recurrence !== "none" && apt.dayOfWeek === selectedDayOfWeek) {
+      if (
+        recurrenceValue !== "none" &&
+        selectedDayOfWeek !== undefined &&
+        apt.recurrence !== "none" &&
+        apt.dayOfWeek === selectedDayOfWeek
+      ) {
         const recurrenceText = apt.recurrence === "weekly" ? "Semanal" : "Quinzenal";
-        occupiedSlots.forEach(slot => unavailable.set(slot, recurrenceText));
+        occupiedSlots.forEach((slot) => unavailable.set(slot, recurrenceText));
       }
-      
+
       // Check if a recurring appointment conflicts with a specific date
-      if (recurrenceValue === "none" && selectedDate && selectedDate.trim() !== "" && apt.recurrence !== "none" && apt.dayOfWeek !== undefined && apt.startDate) {
-        const appointmentDate = parse(selectedDate, 'yyyy-MM-dd', new Date());
-        const recurringStartDate = parse(apt.startDate, 'yyyy-MM-dd', new Date());
-        
+      if (
+        recurrenceValue === "none" &&
+        selectedDate &&
+        selectedDate.trim() !== "" &&
+        apt.recurrence !== "none" &&
+        apt.dayOfWeek !== undefined &&
+        apt.startDate
+      ) {
+        const appointmentDate = parse(selectedDate, "yyyy-MM-dd", new Date());
+        const recurringStartDate = parse(apt.startDate, "yyyy-MM-dd", new Date());
+
         if (appointmentDate >= recurringStartDate && appointmentDate.getDay() === apt.dayOfWeek) {
           const recurrenceText = apt.recurrence === "weekly" ? "Semanal" : "Quinzenal";
-          occupiedSlots.forEach(slot => unavailable.set(slot, recurrenceText));
+          occupiedSlots.forEach((slot) => unavailable.set(slot, recurrenceText));
         }
       }
-      
+
       // Check if a recurring appointment being created conflicts with existing specific dates
-      if (recurrenceValue !== "none" && selectedStartDate && selectedStartDate.trim() !== "" && selectedDayOfWeek !== undefined && apt.recurrence === "none" && apt.date) {
-        const existingDate = parse(apt.date, 'yyyy-MM-dd', new Date());
-        const newRecurringStartDate = parse(selectedStartDate, 'yyyy-MM-dd', new Date());
-        
+      if (
+        recurrenceValue !== "none" &&
+        selectedStartDate &&
+        selectedStartDate.trim() !== "" &&
+        selectedDayOfWeek !== undefined &&
+        apt.recurrence === "none" &&
+        apt.date
+      ) {
+        const existingDate = parse(apt.date, "yyyy-MM-dd", new Date());
+        const newRecurringStartDate = parse(selectedStartDate, "yyyy-MM-dd", new Date());
+
         if (existingDate >= newRecurringStartDate && existingDate.getDay() === selectedDayOfWeek) {
-          const formattedDate = format(existingDate, 'dd/MM/yyyy');
-          occupiedSlots.forEach(slot => unavailable.set(slot, formattedDate));
+          const formattedDate = format(existingDate, "dd/MM/yyyy");
+          occupiedSlots.forEach((slot) => unavailable.set(slot, formattedDate));
         }
       }
     });
-    
+
     return unavailable;
   }, [appointments, selectedRoomId, selectedDate, selectedStartDate, selectedDayOfWeek, recurrenceValue]);
 
   const createMutation = useMutation({
-    mutationFn: (data: AppointmentFormData) => appointmentService.create({
-      roomId: data.roomId,
-      userId: data.userId,
-      date: data.date,
-      dayOfWeek: data.dayOfWeek,
-      startTime: data.startTime,
-      recurrence: data.recurrence,
-      startDate: data.startDate,
-    }),
+    mutationFn: (data: AppointmentFormData) =>
+      appointmentService.create({
+        roomId: data.roomId,
+        userId: data.userId,
+        date: data.date,
+        dayOfWeek: data.dayOfWeek,
+        startTime: data.startTime,
+        recurrence: data.recurrence,
+        startDate: data.startDate,
+      }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["appointments"] });
       toast.success(t("calendar.messages.created"));
@@ -214,9 +247,9 @@ export default function CalendarPage() {
   };
 
   const getEndTime = (startTime: string) => {
-    const [hours, minutes] = startTime.split(':').map(Number);
+    const [hours, minutes] = startTime.split(":").map(Number);
     const endHours = hours + 1;
-    return `${String(endHours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
+    return `${String(endHours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}`;
   };
 
   // Convert appointments to FullCalendar events
@@ -229,15 +262,15 @@ export default function CalendarPage() {
     appointments.forEach((apt) => {
       if (apt.recurrence === "none" && apt.date) {
         // Single event - parse date as local timezone to avoid timezone issues
-        const [year, month, day] = apt.date.split('-').map(Number);
-        const [hours, minutes] = apt.startTime.split(':').map(Number);
-        
+        const [year, month, day] = apt.date.split("-").map(Number);
+        const [hours, minutes] = apt.startTime.split(":").map(Number);
+
         const startDateTime = new Date(year, month - 1, day, hours, minutes, 0, 0);
         const endDateTime = new Date(year, month - 1, day, hours + 1, minutes, 0, 0);
 
         result.push({
           id: apt.id,
-          title: apt.roomDescription || '',
+          title: apt.roomDescription || "",
           start: startDateTime,
           end: endDateTime,
           extendedProps: {
@@ -246,29 +279,29 @@ export default function CalendarPage() {
         });
       } else if (apt.recurrence !== "none" && apt.dayOfWeek !== undefined && apt.startDate) {
         // Recurring events - generate instances for next 12 weeks
-        const [hours, minutes] = apt.startTime.split(':').map(Number);
-        const recurringStartDate = parse(apt.startDate, 'yyyy-MM-dd', new Date());
-        
+        const [hours, minutes] = apt.startTime.split(":").map(Number);
+        const recurringStartDate = parse(apt.startDate, "yyyy-MM-dd", new Date());
+
         for (let week = 0; week < 12; week++) {
           const instanceDate = addWeeks(weekStart, week);
           const dayOffset = (apt.dayOfWeek - instanceDate.getDay() + 7) % 7;
           const eventDate = addDays(instanceDate, dayOffset);
-          
+
           // Skip if before recurring start date
           if (eventDate < recurringStartDate) continue;
-          
+
           // Skip if biweekly and odd week
           if (apt.recurrence === "biweekly" && week % 2 !== 0) continue;
-          
+
           const startDateTime = new Date(eventDate);
           startDateTime.setHours(hours, minutes, 0, 0);
-          
+
           const endDateTime = new Date(startDateTime);
           endDateTime.setHours(hours + 1, minutes, 0, 0);
 
           result.push({
             id: `${apt.id}-${week}`,
-            title: apt.roomDescription || '',
+            title: apt.roomDescription || "",
             start: startDateTime,
             end: endDateTime,
             extendedProps: {
@@ -327,11 +360,13 @@ export default function CalendarPage() {
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          {rooms.filter(r => r.active).map((room) => (
-                            <SelectItem key={room.id} value={room.id}>
-                              {room.description}
-                            </SelectItem>
-                          ))}
+                          {rooms
+                            .filter((r) => r.active)
+                            .map((room) => (
+                              <SelectItem key={room.id} value={room.id}>
+                                {room.description}
+                              </SelectItem>
+                            ))}
                         </SelectContent>
                       </Select>
                       <FormMessage />
@@ -352,11 +387,13 @@ export default function CalendarPage() {
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          {users.filter(u => u.active).map((user) => (
-                            <SelectItem key={user.id} value={user.id}>
-                              {user.name} ({user.email})
-                            </SelectItem>
-                          ))}
+                          {users
+                            .filter((u) => u.active)
+                            .map((user) => (
+                              <SelectItem key={user.id} value={user.id}>
+                                {user.name} ({user.email})
+                              </SelectItem>
+                            ))}
                         </SelectContent>
                       </Select>
                       <FormMessage />
@@ -409,8 +446,8 @@ export default function CalendarPage() {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel>{t("calendar.fields.dayOfWeek")}</FormLabel>
-                          <Select 
-                            onValueChange={(val) => field.onChange(parseInt(val))} 
+                          <Select
+                            onValueChange={(val) => field.onChange(parseInt(val))}
                             value={field.value?.toString()}
                           >
                             <FormControl>
@@ -418,10 +455,10 @@ export default function CalendarPage() {
                                 <SelectValue />
                               </SelectTrigger>
                             </FormControl>
-                             <SelectContent>
+                            <SelectContent>
                               {(() => {
                                 const allowedDaysEnv = import.meta.env.VITE_ALLOWED_DAYS || "1,2,3,4,5";
-                                const allowedDays = allowedDaysEnv.split(',').map((d: string) => parseInt(d.trim()));
+                                const allowedDays = allowedDaysEnv.split(",").map((d: string) => parseInt(d.trim()));
                                 return allowedDays.map((day: number) => (
                                   <SelectItem key={day} value={day.toString()}>
                                     {t(`calendar.daysOfWeek.${day}`)}
@@ -441,7 +478,11 @@ export default function CalendarPage() {
                         <FormItem className="min-w-[80px]">
                           <FormLabel className="text-sm">{t("calendar.fields.nextDate")}</FormLabel>
                           <div className="pt-2 text-sm font-medium text-muted-foreground">
-                            {nextDateForDayOfWeek ? format(parse(nextDateForDayOfWeek, 'yyyy-MM-dd', new Date()), 'dd/MM/yyyy', { locale: ptBR }) : '-'}
+                            {nextDateForDayOfWeek
+                              ? format(parse(nextDateForDayOfWeek, "yyyy-MM-dd", new Date()), "dd/MM/yyyy", {
+                                  locale: ptBR,
+                                })
+                              : "-"}
                           </div>
                           <FormControl>
                             <Input type="hidden" {...field} />
@@ -469,11 +510,7 @@ export default function CalendarPage() {
                           {timeSlots.map((time) => {
                             const occupiedInfo = unavailableTimeSlots.get(time);
                             return (
-                              <SelectItem 
-                                key={time} 
-                                value={time}
-                                disabled={!!occupiedInfo}
-                              >
+                              <SelectItem key={time} value={time} disabled={!!occupiedInfo}>
                                 {time} {occupiedInfo ? `(${occupiedInfo})` : ""}
                               </SelectItem>
                             );
@@ -489,9 +526,9 @@ export default function CalendarPage() {
                   <Button type="submit" disabled={createMutation.isPending}>
                     {createMutation.isPending ? t("common.saving") : t("common.save")}
                   </Button>
-                  <Button 
-                    type="button" 
-                    variant="outline" 
+                  <Button
+                    type="button"
+                    variant="outline"
                     onClick={() => {
                       setIsDialogOpen(false);
                       form.reset();
@@ -507,25 +544,29 @@ export default function CalendarPage() {
       </header>
 
       <Card>
-        <CardContent className="pt-6">
+        <CardContent className="p-1">
           <FullCalendar
             plugins={[timeGridPlugin, dayGridPlugin, interactionPlugin]}
             initialView={isMobile ? "timeGridDay" : "timeGridWeek"}
-            headerToolbar={isMobile ? {
-              left: 'prev,next',
-              center: 'title',
-              right: 'today'
-            } : {
-              left: 'prev,next today',
-              center: 'title',
-              right: 'dayGridMonth,timeGridWeek,timeGrid3Days,timeGridDay'
-            }}
+            headerToolbar={
+              isMobile
+                ? {
+                    left: "prev,next",
+                    center: "title",
+                    right: "today",
+                  }
+                : {
+                    left: "prev,next today",
+                    center: "title",
+                    right: "dayGridMonth,timeGridWeek,timeGrid3Days,timeGridDay",
+                  }
+            }
             views={{
               timeGrid3Days: {
-                type: 'timeGrid',
+                type: "timeGrid",
                 duration: { days: 3 },
-                buttonText: '3 Dias'
-              }
+                buttonText: "3 Dias",
+              },
             }}
             locale="pt-br"
             slotMinTime="08:00:00"
@@ -537,40 +578,44 @@ export default function CalendarPage() {
             eventClick={handleEventClick}
             firstDay={1}
             nowIndicator={true}
-            dayHeaderFormat={isMobile ? { weekday: 'short', day: 'numeric', month: 'numeric' } : undefined}
-            slotLabelFormat={isMobile ? {
-              hour: '2-digit',
-              minute: '2-digit',
-              hour12: false
-            } : undefined}
+            dayHeaderFormat={isMobile ? { weekday: "short", day: "numeric", month: "numeric" } : undefined}
+            slotLabelFormat={
+              isMobile
+                ? {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    hour12: false,
+                  }
+                : undefined
+            }
             eventContent={(arg) => {
               const apt = arg.event.extendedProps.appointment;
-              const room = rooms.find(r => r.id === apt.roomId);
-              const roomColor = room?.color || '#3b82f6';
+              const room = rooms.find((r) => r.id === apt.roomId);
+              const roomColor = room?.color || "#3b82f6";
               const isNonRecurring = apt.recurrence === "none";
-              
+
               return (
-                <div 
-                  className={`p-1 ${isMobile ? 'text-sm' : 'text-xs'} h-full w-full relative`}
-                  style={{ 
+                <div
+                  className={`p-1 ${isMobile ? "text-sm" : "text-xs"} h-full w-full relative`}
+                  style={{
                     backgroundColor: roomColor,
-                    color: '#fff',
-                    filter: 'brightness(0.9)'
+                    color: "#fff",
+                    filter: "brightness(0.9)",
                   }}
                 >
                   {isNonRecurring && (
                     <div className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full animate-pulse" />
                   )}
                   <div className="font-medium truncate">{arg.event.title}</div>
-                  <div className={`${isMobile ? 'text-xs' : 'text-[10px]'} opacity-90 truncate`}>{apt.userName}</div>
+                  <div className={`${isMobile ? "text-xs" : "text-[10px]"} opacity-90 truncate`}>{apt.userName}</div>
                 </div>
               );
             }}
             buttonText={{
-              today: 'Hoje',
-              month: 'Mês',
-              week: 'Semana',
-              day: 'Dia'
+              today: "Hoje",
+              month: "Mês",
+              week: "Semana",
+              day: "Dia",
             }}
             eventMinHeight={isMobile ? 50 : 30}
           />
@@ -596,7 +641,9 @@ export default function CalendarPage() {
               </div>
               <div>
                 <p className="text-sm font-medium text-muted-foreground">{t("calendar.fields.time")}</p>
-                <p className="text-lg">{selectedAppointment.startTime} - {getEndTime(selectedAppointment.startTime)}</p>
+                <p className="text-lg">
+                  {selectedAppointment.startTime} - {getEndTime(selectedAppointment.startTime)}
+                </p>
               </div>
               {selectedAppointment.recurrence !== "none" && (
                 <>
@@ -607,7 +654,9 @@ export default function CalendarPage() {
                   {selectedAppointment.startDate && (
                     <div>
                       <p className="text-sm font-medium text-muted-foreground">{t("calendar.fields.startDate")}</p>
-                      <p className="text-lg">{format(new Date(selectedAppointment.startDate), "dd/MM/yyyy", { locale: ptBR })}</p>
+                      <p className="text-lg">
+                        {format(new Date(selectedAppointment.startDate), "dd/MM/yyyy", { locale: ptBR })}
+                      </p>
                     </div>
                   )}
                 </>
@@ -615,7 +664,9 @@ export default function CalendarPage() {
               {selectedAppointment.date && (
                 <div>
                   <p className="text-sm font-medium text-muted-foreground">{t("calendar.fields.date")}</p>
-                  <p className="text-lg">{format(new Date(selectedAppointment.date), "dd/MM/yyyy", { locale: ptBR })}</p>
+                  <p className="text-lg">
+                    {format(new Date(selectedAppointment.date), "dd/MM/yyyy", { locale: ptBR })}
+                  </p>
                 </div>
               )}
               <div className="flex gap-2 pt-4">
@@ -644,16 +695,16 @@ export default function CalendarPage() {
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>{t("calendar.messages.confirmDelete")}</AlertDialogTitle>
-            <AlertDialogDescription>
-              {t("messages.confirmDelete")}
-            </AlertDialogDescription>
+            <AlertDialogDescription>{t("messages.confirmDelete")}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
-            <AlertDialogAction onClick={() => {
-              console.log("Deleting appointment with ID:", deleteId);
-              deleteId && deleteMutation.mutate(deleteId);
-            }}>
+            <AlertDialogAction
+              onClick={() => {
+                console.log("Deleting appointment with ID:", deleteId);
+                deleteId && deleteMutation.mutate(deleteId);
+              }}
+            >
               {t("common.delete")}
             </AlertDialogAction>
           </AlertDialogFooter>
