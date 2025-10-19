@@ -100,7 +100,8 @@ export default function CalendarPage() {
       toast.success(t("calendar.messages.deleted"));
       setDeleteId(null);
     },
-    onError: () => {
+    onError: (error: Error) => {
+      console.error("Delete mutation error:", error);
       toast.error(t("calendar.messages.error"));
     },
   });
@@ -179,6 +180,9 @@ export default function CalendarPage() {
 
   const handleEventClick = (clickInfo: EventClickArg) => {
     const apt = clickInfo.event.extendedProps.appointment;
+    console.log("Event clicked:", clickInfo.event.id);
+    console.log("Appointment from event:", apt);
+    console.log("Appointment ID to use:", apt.id);
     setSelectedAppointment(apt);
   };
 
@@ -448,6 +452,7 @@ export default function CalendarPage() {
                 <Button
                   variant="destructive"
                   onClick={() => {
+                    console.log("Setting deleteId:", selectedAppointment.id);
                     setDeleteId(selectedAppointment.id);
                     setSelectedAppointment(null);
                   }}
@@ -475,7 +480,10 @@ export default function CalendarPage() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
-            <AlertDialogAction onClick={() => deleteId && deleteMutation.mutate(deleteId)}>
+            <AlertDialogAction onClick={() => {
+              console.log("Deleting appointment with ID:", deleteId);
+              deleteId && deleteMutation.mutate(deleteId);
+            }}>
               {t("common.delete")}
             </AlertDialogAction>
           </AlertDialogFooter>

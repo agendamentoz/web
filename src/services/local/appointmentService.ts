@@ -59,9 +59,18 @@ export const appointmentService = {
   },
 
   async delete(id: string): Promise<void> {
-    const appointments = await this.list();
-    const filtered = appointments.filter((a) => a.id !== id);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(filtered));
+    try {
+      console.log("AppointmentService.delete called with ID:", id);
+      const appointments = await this.list();
+      console.log("Current appointments:", appointments);
+      const filtered = appointments.filter((a) => a.id !== id);
+      console.log("Filtered appointments:", filtered);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(filtered));
+      console.log("Appointment deleted successfully");
+    } catch (error) {
+      console.error("Error deleting appointment:", error);
+      throw new Error("Failed to delete appointment");
+    }
   },
 
   async checkCollision(
