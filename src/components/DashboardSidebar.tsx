@@ -21,8 +21,8 @@ const navigationItems = [
     group: "registrations",
     items: [
       { icon: Building2, label: "rooms", href: "/dashboard/rooms" },
-      { icon: GraduationCap, label: "trainees", href: "/dashboard/trainees" },
       { icon: UserCheck, label: "supervisors", href: "/dashboard/supervisors" },
+      { icon: GraduationCap, label: "trainees", href: "/dashboard/trainees" },
     ],
   },
 ];
