@@ -157,25 +157,54 @@ All colors MUST be HSL.
   
   /* Larger event touch targets */
   .fc .fc-event {
-    min-height: 50px !important;
+    min-height: 45px !important;
     padding: 0.25rem;
   }
   
   /* Better time labels on mobile */
   .fc .fc-timegrid-slot-label {
+    font-size: 0.7rem;
+    padding: 0.25rem;
+    width: 45px;
+  }
+  
+  /* Better day headers on mobile - 3 day view */
+  .fc .fc-col-header-cell {
     font-size: 0.75rem;
+    padding: 0.5rem 0.125rem;
+  }
+  
+  .fc .fc-col-header-cell-cushion {
+    padding: 0.25rem 0.125rem;
+  }
+  
+  /* Compact day headers */
+  .fc .fc-daygrid-day-number {
+    font-size: 0.875rem;
     padding: 0.25rem;
   }
   
-  /* Better day headers on mobile */
-  .fc .fc-col-header-cell {
-    font-size: 0.875rem;
-    padding: 0.5rem 0.25rem;
+  /* Hide toolbar title on mobile (we show it in day headers) */
+  .fc .fc-toolbar-title {
+    display: none;
   }
   
-  /* Hide toolbar title on very small screens */
-  .fc .fc-toolbar-title {
-    font-size: 1rem;
+  /* Tighter grid columns for 3-day view */
+  .fc .fc-timegrid-col {
+    min-width: 0 !important;
+  }
+  
+  /* Compact time slots */
+  .fc .fc-timegrid-slot {
+    height: 2.5rem;
+  }
+  
+  /* Better event text wrapping */
+  .fc .fc-event-title {
+    white-space: normal;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.2;
   }
 }
 
