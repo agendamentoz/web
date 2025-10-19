@@ -151,7 +151,7 @@ All colors MUST be HSL.
 
 @media (max-width: 1279px) {
   .fc .fc-toolbar-chunk > .fc-toolbar-title {
-    font-size: 0.5rem;
+    font-size: 0.75rem;
   }
 }
 
