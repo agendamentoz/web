@@ -381,7 +381,7 @@ export default function CalendarPage() {
         <CardContent className="pt-6">
           <FullCalendar
             plugins={[timeGridPlugin, interactionPlugin]}
-            initialView={isMobile ? "timeGridDay" : "timeGridWeek"}
+            initialView="timeGridDay"
             headerToolbar={isMobile ? {
               left: 'prev,next',
               center: 'title',
