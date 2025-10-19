@@ -197,17 +197,32 @@ All colors MUST be HSL.
         right: -4px;
         bottom: -4px;
         border-radius: 8px;
-        animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
         pointer-events: none;
+        /* Start with a red ring and rotate through hues */
+        filter: hue-rotate(0deg);
+        animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite, rainbow-hue 6s linear infinite;
     }
 
     @keyframes pulse-ring {
         0%,
         100% {
-            box-shadow: 0 0 0 0px var(--pulse-color);
+            box-shadow: 0 0 0 0px hsl(var(--pulse-color));
         }
         50% {
-            box-shadow: 0 0 0 4px var(--pulse-color);
+            box-shadow: 0 0 0 4px hsl(var(--pulse-color));
         }
+    }
+
+    /* Smoothly rotate the hue so the color cycles across the rainbow */
+    @keyframes rainbow-hue {
+        0% { filter: hue-rotate(0deg); }
+        100% { filter: hue-rotate(360deg); }
+    }
+
+    /* Utility to apply rainbow hue rotation to any element (e.g., pulsing dot) */
+    .rainbow {
+        filter: hue-rotate(0deg);
+        animation: rainbow-hue 6s linear infinite;
+        will-change: filter;
     }
 }

@@ -245,7 +245,7 @@ export default function CalendarPage () {
                   }}
                 >
                   {isNonRecurring && (
-                    <div className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full animate-pulse" />
+                    <div className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full animate-pulse rainbow" />
                   )}
                   <div className="font-medium truncate">{arg.event.title}</div>
                   <div className={`${isMobile ? "text-xs" : "text-[10px]"} opacity-90 truncate`}>{apt.userName}</div>

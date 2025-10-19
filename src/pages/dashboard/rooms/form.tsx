@@ -190,7 +190,7 @@ export default function RoomForm() {
                                 filter: "brightness(0.9)"
                               }}
                             >
-                              <div className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
+                              <div className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full animate-pulse rainbow"></div>
                               <div className="font-medium truncate">
                                 {form.watch("description") || t("rooms.fields.descriptionPlaceholder")}
                               </div>
