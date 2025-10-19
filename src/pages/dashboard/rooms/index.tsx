@@ -6,15 +6,17 @@ import { useTranslation } from "@/hooks/useTranslation";
 const roomService = getService('room') as RoomService;
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Link } from "react-router-dom";
-import { Plus, Search } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { Plus, Search, DoorOpen } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
+import { EmptyState } from "@/components/shared/EmptyState";
 import { useState } from "react";
 
 export default function RoomsOverview() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState("");
   
   const { data: rooms = [], isLoading } = useQuery({
@@ -61,7 +63,15 @@ export default function RoomsOverview() {
           {isLoading ? (
             <p className="text-center text-muted-foreground">{t("common.loading")}</p>
           ) : filteredRooms.length === 0 ? (
-            <p className="text-center text-muted-foreground">{t("common.noData")}</p>
+            <EmptyState
+              icon={DoorOpen}
+              title={t("rooms.emptyState.title")}
+              description={t("rooms.emptyState.description")}
+              action={{
+                label: t("rooms.addNew"),
+                onClick: () => navigate("new"),
+              }}
+            />
           ) : (
             <>
               <Table>

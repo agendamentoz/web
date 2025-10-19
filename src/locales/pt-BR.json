@@ -206,6 +206,10 @@
     "recent": "Salas Recentes",
     "addNew": "Nova Sala",
     "viewAll": "Ver Todos",
+    "emptyState": {
+      "title": "Nenhuma sala cadastrada",
+      "description": "Comece adicionando sua primeira sala ao sistema"
+    },
     "fields": {
       "description": "Descrição",
       "descriptionPlaceholder": "Ex: Sala de Reuniões Principal",
@@ -248,7 +252,11 @@
     "subtitle": "Gerencie os supervisores cadastrados no sistema",
     "recent": "Supervisores Recentes",
     "addNew": "Novo Supervisor",
-    "viewAll": "Ver Todos"
+    "viewAll": "Ver Todos",
+    "emptyState": {
+      "title": "Nenhum supervisor cadastrado",
+      "description": "Comece adicionando seu primeiro supervisor ao sistema"
+    }
   },
   "users": {
     "fields": {

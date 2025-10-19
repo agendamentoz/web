@@ -206,6 +206,10 @@
     "recent": "Recent Rooms",
     "addNew": "New Room",
     "viewAll": "View All",
+    "emptyState": {
+      "title": "No rooms yet",
+      "description": "Start by adding your first room to the system"
+    },
     "fields": {
       "description": "Description",
       "descriptionPlaceholder": "Ex: Main Conference Room",
@@ -248,7 +252,11 @@
     "subtitle": "Manage supervisors registered in the system",
     "recent": "Recent Supervisors",
     "addNew": "New Supervisor",
-    "viewAll": "View All"
+    "viewAll": "View All",
+    "emptyState": {
+      "title": "No supervisors yet",
+      "description": "Start by adding your first supervisor to the system"
+    }
   },
   "users": {
     "fields": {
