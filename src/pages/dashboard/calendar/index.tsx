@@ -31,7 +31,7 @@ import { Badge } from "@/components/ui/badge";
 import FullCalendar from '@fullcalendar/react';
 import timeGridPlugin from '@fullcalendar/timegrid';
 import interactionPlugin from '@fullcalendar/interaction';
-import listPlugin from '@fullcalendar/daygrid';
+import dayGridPlugin from '@fullcalendar/daygrid';
 import { EventClickArg, EventInput } from '@fullcalendar/core';
 import { useIsMobile } from '@/hooks/use-mobile';
 
@@ -380,8 +380,8 @@ export default function CalendarPage() {
       <Card>
         <CardContent className="pt-6">
           <FullCalendar
-            plugins={[timeGridPlugin, interactionPlugin]}
-            initialView="timeGridDay"
+            plugins={[timeGridPlugin, dayGridPlugin, interactionPlugin]}
+            initialView={isMobile ? "timeGridDay" : "timeGridWeek"}
             headerToolbar={isMobile ? {
               left: 'prev,next',
               center: 'title',
@@ -389,7 +389,7 @@ export default function CalendarPage() {
             } : {
               left: 'prev,next today',
               center: 'title',
-              right: 'timeGrid3Days,timeGridWeek,timeGridDay'
+              right: 'dayGridMonth,timeGridWeek,timeGridDay'
             }}
             views={{
               timeGrid3Days: {
@@ -436,6 +436,7 @@ export default function CalendarPage() {
             }}
             buttonText={{
               today: 'Hoje',
+              month: 'Mês',
               week: 'Semana',
               day: 'Dia'
             }}
