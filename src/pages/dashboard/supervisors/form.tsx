@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useNavigate, useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { getService } from "@/services";
@@ -14,8 +15,10 @@ import { UserService } from "@/types/services";
 import { toast } from "sonner";
 
 const userService = getService('user') as UserService;
-import { useEffect } from "react";
-import { ArrowLeft } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowLeft, Eye, EyeOff } from "lucide-react";
+
+const ALLOWED_DOMAINS = ["@alunos.estacio.br", "@professor.estacio.br", "@estacio.br"];
 
 export default function SupervisorForm() {
   const { t } = useTranslation();
@@ -23,6 +26,11 @@ export default function SupervisorForm() {
   const { id } = useParams();
   const queryClient = useQueryClient();
   const isEditing = !!id;
+  
+  const [emailUser, setEmailUser] = useState("");
+  const [emailDomain, setEmailDomain] = useState(ALLOWED_DOMAINS[0]);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const { data: user } = useQuery({
     queryKey: ["users", id],
@@ -36,20 +44,39 @@ export default function SupervisorForm() {
       name: "",
       email: "",
       password: "",
+      confirmPassword: "",
       active: true,
     },
   });
 
+  const handleEmailUserChange = (value: string) => {
+    setEmailUser(value);
+    form.setValue("email", value + emailDomain, { shouldValidate: true });
+  };
+
+  const handleEmailDomainChange = (value: string) => {
+    setEmailDomain(value);
+    form.setValue("email", emailUser + value, { shouldValidate: true });
+  };
+
   useEffect(() => {
     if (user) {
+      const [userPart, domainPart] = user.email.split("@");
+      setEmailUser(userPart);
+      setEmailDomain("@" + domainPart);
+      
       form.reset({
         name: user.name,
         email: user.email,
         active: user.active,
         password: "",
+        confirmPassword: "",
       });
+    } else {
+      // Initialize email field on mount for validation
+      form.setValue("email", emailUser + emailDomain);
     }
-  }, [user, form]);
+  }, [user, form, emailUser, emailDomain]);
 
   const mutation = useMutation({
     mutationFn: async (data: UserFormData) => {
@@ -88,7 +115,9 @@ export default function SupervisorForm() {
   });
 
   const onSubmit = (data: UserFormData) => {
-    mutation.mutate(data);
+    // Combine email user and domain
+    const fullEmail = emailUser + emailDomain;
+    mutation.mutate({ ...data, email: fullEmail });
   };
 
   return (
@@ -131,40 +160,107 @@ export default function SupervisorForm() {
               <FormField
                 control={form.control}
                 name="email"
-                render={({ field }) => (
+                render={() => (
                   <FormItem>
                     <FormLabel>{t("users.fields.email")}</FormLabel>
-                    <FormControl>
+                    <div className="flex gap-2">
                       <Input
-                        type="email"
-                        placeholder={t("users.fields.emailPlaceholder")}
-                        {...field}
+                        placeholder="usuario"
+                        value={emailUser}
+                        onChange={(e) => handleEmailUserChange(e.target.value)}
                         disabled={isEditing}
+                        className="flex-1"
                       />
-                    </FormControl>
+                      <Select
+                        value={emailDomain}
+                        onValueChange={handleEmailDomainChange}
+                        disabled={isEditing}
+                      >
+                        <SelectTrigger className="w-[220px]">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent className="bg-background z-50">
+                          {ALLOWED_DOMAINS.map((domain) => (
+                            <SelectItem key={domain} value={domain}>
+                              {domain}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
                     <FormMessage />
                   </FormItem>
                 )}
               />
 
               {!isEditing && (
-                <FormField
-                  control={form.control}
-                  name="password"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>{t("users.fields.password")}</FormLabel>
-                      <FormControl>
-                        <Input
-                          type="password"
-                          placeholder={t("users.fields.passwordPlaceholder")}
-                          {...field}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <FormField
+                    control={form.control}
+                    name="password"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>{t("users.fields.password")}</FormLabel>
+                        <FormControl>
+                          <div className="relative">
+                            <Input
+                              type={showPassword ? "text" : "password"}
+                              placeholder={t("users.fields.passwordPlaceholder")}
+                              {...field}
+                            />
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="sm"
+                              className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+                              onClick={() => setShowPassword(!showPassword)}
+                            >
+                              {showPassword ? (
+                                <EyeOff className="h-4 w-4" />
+                              ) : (
+                                <Eye className="h-4 w-4" />
+                              )}
+                            </Button>
+                          </div>
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="confirmPassword"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>{t("users.fields.confirmPassword")}</FormLabel>
+                        <FormControl>
+                          <div className="relative">
+                            <Input
+                              type={showConfirmPassword ? "text" : "password"}
+                              placeholder={t("users.fields.confirmPasswordPlaceholder")}
+                              {...field}
+                            />
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="sm"
+                              className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+                              onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                            >
+                              {showConfirmPassword ? (
+                                <EyeOff className="h-4 w-4" />
+                              ) : (
+                                <Eye className="h-4 w-4" />
+                              )}
+                            </Button>
+                          </div>
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
               )}
 
               <FormField
