@@ -19,6 +19,7 @@ import { useEffect, useState } from "react";
 import { ArrowLeft, Eye, EyeOff } from "lucide-react";
 
 const ALLOWED_DOMAINS = ["@alunos.estacio.br", "@professor.estacio.br", "@estacio.br"];
+const DEFAULT_TRAINEE_DOMAIN = import.meta.env.VITE_DEFAULT_TRAINEE_EMAIL_DOMAIN || "@alunos.estacio.br";
 
 export default function TraineeForm() {
   const { t } = useTranslation();
@@ -28,7 +29,7 @@ export default function TraineeForm() {
   const isEditing = !!id;
   
   const [emailUser, setEmailUser] = useState("");
-  const [emailDomain, setEmailDomain] = useState(ALLOWED_DOMAINS[0]);
+  const [emailDomain, setEmailDomain] = useState(DEFAULT_TRAINEE_DOMAIN);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
