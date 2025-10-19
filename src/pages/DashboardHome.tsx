@@ -2,7 +2,7 @@ import { useTranslation } from "@/hooks/useTranslation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useUserRole } from "@/hooks/useUserRole.ts";
-import { Calendar, Users, DoorOpen, UserCheck, ArrowRight, Heart } from "lucide-react";
+import { Calendar, Users, DoorOpen, UserCheck, Heart } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const DashboardHome = () => {
@@ -64,7 +64,7 @@ const DashboardHome = () => {
       {/* Quick Actions */}
       <div>
         <h3 className="text-xl font-semibold mb-4">Acesso Rápido</h3>
-        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-2 md:grid-cols-2 lg:grid-cols-4">
           {quickActions.map((action) => {
             const Icon = action.icon;
             return (
@@ -73,17 +73,16 @@ const DashboardHome = () => {
                 to={action.href}
               >
                 <Card className="hover:shadow-lg transition-all duration-300 hover:scale-105 cursor-pointer group h-full">
-                  <CardContent className="p-4">
-                    <div className="flex flex-col items-center text-center space-y-2">
-                      <div className={`p-2 rounded-full bg-muted group-hover:bg-accent transition-colors ${action.color}`}>
-                        <Icon className="h-5 w-5" />
-                      </div>
-                      <div>
-                        <h4 className="font-semibold mb-1">{action.title}</h4>
-                      </div>
-                      <ArrowRight className="h-3 w-3 text-muted-foreground group-hover:text-primary transition-colors group-hover:translate-x-1 transition-transform" />
-                    </div>
-                  </CardContent>
+                <CardContent className="p-3">
+                <div className="flex items-center gap-3">
+                <div className={`p-1.5 rounded-full bg-muted group-hover:bg-accent transition-colors flex-shrink-0 ${action.color}`}>
+                <Icon className="h-4 w-4" />
+                </div>
+                <div className="min-w-0">
+                <h4 className="font-semibold text-sm">{action.title}</h4>
+                </div>
+                </div>
+                </CardContent>
                 </Card>
               </Link>
             );

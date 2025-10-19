@@ -258,7 +258,7 @@ export default function CalendarPage () {
                     <div className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full animate-pulse rainbow" />
                   )}
                   <div className="font-medium truncate">{arg.event.title}</div>
-                  <div className="my-1"></div>
+                  <div className="my-0.5"></div>
                   <div className="truncate opacity-90">
                     {apt.userName}
                     {apt.description && (
