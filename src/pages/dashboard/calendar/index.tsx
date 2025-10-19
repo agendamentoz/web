@@ -551,14 +551,16 @@ export default function CalendarPage() {
               
               return (
                 <div 
-                  className={`p-1 ${isMobile ? 'text-sm' : 'text-xs'} h-full w-full ${isNonRecurring ? 'event-pulse' : ''}`}
+                  className={`p-1 ${isMobile ? 'text-sm' : 'text-xs'} h-full w-full relative`}
                   style={{ 
                     backgroundColor: roomColor,
                     color: '#fff',
-                    filter: 'brightness(0.9)',
-                    '--pulse-color': `${roomColor}80`
-                  } as React.CSSProperties & { '--pulse-color': string }}
+                    filter: 'brightness(0.9)'
+                  }}
                 >
+                  {isNonRecurring && (
+                    <div className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full animate-pulse" />
+                  )}
                   <div className="font-medium truncate">{arg.event.title}</div>
                   <div className={`${isMobile ? 'text-xs' : 'text-[10px]'} opacity-90 truncate`}>{apt.userName}</div>
                 </div>

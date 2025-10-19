@@ -195,30 +195,3 @@ All colors MUST be HSL.
   }
 }
 
-@layer utilities {
-  .event-pulse {
-    position: relative;
-  }
-  
-  .event-pulse::before {
-    content: '';
-    position: absolute;
-    top: -2px;
-    left: -2px;
-    right: -2px;
-    bottom: -2px;
-    border-radius: 4px;
-    animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-    pointer-events: none;
-  }
-  
-  @keyframes pulse-ring {
-    0%, 100% {
-      box-shadow: 0 0 0 0px var(--pulse-color);
-    }
-    50% {
-      box-shadow: 0 0 0 4px var(--pulse-color);
-    }
-  }
-}
-
