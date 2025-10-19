@@ -35,6 +35,13 @@ export default function CalendarPage () {
   const WORKING_HOURS_START = import.meta.env.VITE_WORKING_HOURS_START || "10:00";
   const WORKING_HOURS_END = import.meta.env.VITE_WORKING_HOURS_END || "20:00";
 
+  const hiddenDays = useMemo(() => {
+    const allowedDaysEnv = import.meta.env.VITE_ALLOWED_DAYS || "1,2,3,4,5";
+    const allowedDays = allowedDaysEnv.split(",").map((d: string) => parseInt(d.trim())).filter((d: number) => !isNaN(d) && d >= 0 && d <= 6);
+    const allDays = [0, 1, 2, 3, 4, 5, 6];
+    return allDays.filter(day => !allowedDays.includes(day));
+  }, []);
+
   const { t } = useTranslation();
   const isMobile = useIsMobile();
   const [deleteId, setDeleteId] = useState<string | null>(null);
@@ -216,6 +223,7 @@ export default function CalendarPage () {
             slotDuration="00:30"
             height="auto"
             allDaySlot={false}
+            hiddenDays={hiddenDays}
             events={events}
             eventClick={handleEventClick}
             firstDay={1}
