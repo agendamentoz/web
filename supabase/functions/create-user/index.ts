@@ -32,50 +32,140 @@ serve(async (req) => {
       auth: { autoRefreshToken: false, persistSession: false },
     });
 
-    // 1) Create auth user
-    const { data: authData, error: authError } = await supabaseAdmin.auth.admin.createUser({
-      email,
-      password: password || crypto.randomUUID(),
-      email_confirm: true,
-      user_metadata: { name },
-    });
+    // Snapshot inicial para rollback
+    let authUserId: string | null = null;
+    let authUserExisted = false;
+    let publicUserExisted = false;
+    let existingRoles: string[] = [];
 
-    if (authError || !authData?.user) {
-      return jsonResponse({ error: authError?.message || "Failed to create auth user" }, { status: 400 });
+    // 1) Verificar se usuário já existe em auth.users
+    const { data: existingAuthUser } = await supabaseAdmin.auth.admin.listUsers();
+    const authUser = existingAuthUser?.users?.find((u) => u.email === email);
+
+    if (authUser) {
+      authUserId = authUser.id;
+      authUserExisted = true;
+      console.log(`User already exists in auth.users with id: ${authUserId}`);
+    } else {
+      // Criar novo usuário em auth.users
+      const { data: authData, error: authError } = await supabaseAdmin.auth.admin.createUser({
+        email,
+        password: password || crypto.randomUUID(),
+        email_confirm: true,
+        user_metadata: { name },
+      });
+
+      if (authError || !authData?.user) {
+        return jsonResponse({ error: authError?.message || "Failed to create auth user" }, { status: 400 });
+      }
+
+      authUserId = authData.user.id;
+      console.log(`Created new auth user with id: ${authUserId}`);
     }
 
-    const authUserId = authData.user.id;
+    // 2) Verificar estado atual do public.users
+    const { data: existingPublicUser } = await supabaseAdmin
+      .from("users")
+      .select("*")
+      .eq("email", email)
+      .maybeSingle();
 
-    // 2) Create public.users record directly
+    if (existingPublicUser) {
+      publicUserExisted = true;
+      console.log(`User already exists in public.users with id: ${existingPublicUser.id}`);
+    }
+
+    // 3) Verificar roles existentes
+    if (existingPublicUser) {
+      const { data: currentRoles } = await supabaseAdmin
+        .from("user_roles")
+        .select("role")
+        .eq("user_id", existingPublicUser.id);
+      existingRoles = (currentRoles || []).map((r: any) => r.role);
+    }
+
+    // 4) Upsert em public.users (usando mesmo ID do auth.users)
     const { data: publicUser, error: publicUserError } = await supabaseAdmin
       .from("users")
-      .insert({
+      .upsert({
+        id: authUserId, // Usar mesmo ID do auth.users
         email,
         name,
         active,
-        user_id: supervisorId || null, // supervisor reference
+        user_id: supervisorId || null,
+      }, {
+        onConflict: 'email'
       })
       .select()
       .single();
 
     if (publicUserError || !publicUser) {
-      // Rollback: delete auth user
-      await supabaseAdmin.auth.admin.deleteUser(authUserId);
-      return jsonResponse({ error: publicUserError?.message || "Failed to create public user" }, { status: 500 });
+      // Rollback: deletar auth user apenas se foi criado agora
+      if (!authUserExisted && authUserId) {
+        await supabaseAdmin.auth.admin.deleteUser(authUserId);
+      }
+      return jsonResponse({ error: publicUserError?.message || "Failed to upsert public user" }, { status: 500 });
     }
 
-    // 3) Assign roles if any
+    // 5) Upsert roles (se fornecidos)
     if (Array.isArray(profiles) && profiles.length > 0) {
-      const rolesToInsert = profiles.map((role: string) => ({ user_id: publicUser.id, role }));
-      const { error: rolesError } = await supabaseAdmin.from("user_roles").insert(rolesToInsert);
+      const rolesToUpsert = profiles.map((role: string) => ({ 
+        user_id: publicUser.id, 
+        role 
+      }));
+      
+      const { error: rolesError } = await supabaseAdmin
+        .from("user_roles")
+        .upsert(rolesToUpsert, {
+          onConflict: 'user_id,role'
+        });
+
       if (rolesError) {
-        // Rollback: delete auth user (cascade will handle public.users if configured)
-        await supabaseAdmin.auth.admin.deleteUser(authUserId);
-        return jsonResponse({ error: "Failed to create user roles" }, { status: 500 });
+        console.error("Failed to upsert roles:", rolesError);
+        // Rollback completo
+        
+        // Restaurar roles ao estado original
+        if (existingRoles.length > 0) {
+          await supabaseAdmin
+            .from("user_roles")
+            .delete()
+            .eq("user_id", publicUser.id);
+          
+          const originalRoles = existingRoles.map((role: string) => ({
+            user_id: publicUser.id,
+            role
+          }));
+          await supabaseAdmin.from("user_roles").insert(originalRoles);
+        } else {
+          await supabaseAdmin
+            .from("user_roles")
+            .delete()
+            .eq("user_id", publicUser.id);
+        }
+
+        // Restaurar ou deletar public.users
+        if (publicUserExisted && existingPublicUser) {
+          await supabaseAdmin
+            .from("users")
+            .update(existingPublicUser)
+            .eq("id", publicUser.id);
+        } else {
+          await supabaseAdmin
+            .from("users")
+            .delete()
+            .eq("id", publicUser.id);
+        }
+
+        // Deletar auth user apenas se foi criado agora
+        if (!authUserExisted && authUserId) {
+          await supabaseAdmin.auth.admin.deleteUser(authUserId);
+        }
+
+        return jsonResponse({ error: "Failed to upsert user roles" }, { status: 500 });
       }
     }
 
-    // 4) Fetch roles back
+    // 6) Buscar roles finais
     const { data: roles } = await supabaseAdmin
       .from("user_roles")
       .select("role")
@@ -95,6 +185,7 @@ serve(async (req) => {
     return jsonResponse({ user: result }, { status: 200 });
   } catch (e) {
     const message = e instanceof Error ? e.message : String(e);
+    console.error("Error in create-user function:", message);
     return jsonResponse({ error: message }, { status: 500 });
   }
 });
