@@ -32,9 +32,12 @@ interface FormAppointmentProps {
   rooms: Room[];
   users: User[];
   appointments: AppointmentWithDetails[];
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  showTriggerButton?: boolean;
 }
 
-export default function FormAppointment ({ rooms, users, appointments }: FormAppointmentProps) {
+export default function FormAppointment ({ rooms, users, appointments, open, onOpenChange, showTriggerButton = true }: FormAppointmentProps) {
   const { t } = useTranslation();
   const appointmentService = getService("appointment") as AppointmentService;
   const queryClient = useQueryClient();
@@ -208,7 +211,7 @@ export default function FormAppointment ({ rooms, users, appointments }: FormApp
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["appointments"] });
       toast.success(t("calendar.messages.created"));
-      setIsDialogOpen(false);
+      handleOpenChange(false);
       form.reset({
         roomId: "",
         userId: isTrainee && user?.id ? user.id : "",
@@ -235,17 +238,25 @@ export default function FormAppointment ({ rooms, users, appointments }: FormApp
     createMutation.mutate(data);
   };
 
+  const isOpen = open ?? isDialogOpen;
+  const handleOpenChange = (value: boolean) => {
+    onOpenChange?.(value);
+    setIsDialogOpen(value);
+  };
+
   return (
     <Dialog
-      open={isDialogOpen}
-      onOpenChange={setIsDialogOpen}
+      open={isOpen}
+      onOpenChange={handleOpenChange}
     >
-      <DialogTrigger asChild>
-        <Button>
-          <Plus className="mr-2 h-4 w-4" />
-          {t("calendar.newAppointment")}
-        </Button>
-      </DialogTrigger>
+      {showTriggerButton && (
+        <DialogTrigger asChild>
+          <Button>
+            <Plus className="mr-2 h-4 w-4" />
+            {t("calendar.newAppointment")}
+          </Button>
+        </DialogTrigger>
+      )}
       <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>{t("calendar.newAppointment")}</DialogTitle>
@@ -468,7 +479,7 @@ export default function FormAppointment ({ rooms, users, appointments }: FormApp
                 type="button"
                 variant="outline"
                 onClick={() => {
-                  setIsDialogOpen(false);
+                  handleOpenChange(false);
                   form.reset({
                     roomId: "",
                     userId: isTrainee && user?.id ? user.id : "",

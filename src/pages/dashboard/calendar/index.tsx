@@ -23,7 +23,7 @@ import timeGridPlugin from "@fullcalendar/timegrid";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { addDays, addWeeks, endOfWeek, format, parse, startOfWeek } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { Trash2 } from "lucide-react";
+import { Trash2, RefreshCw, Plus } from "lucide-react";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import FormAppointment from "./form-appointment";
@@ -38,6 +38,7 @@ export default function CalendarPage () {
   const isMobile = useIsMobile();
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [selectedAppointment, setSelectedAppointment] = useState<(typeof appointments)[0] | null>(null);
+  const [openForm, setOpenForm] = useState<boolean>(false);
 
   const { data: appointments = [] } = useQuery({
     queryKey: ["appointments"],
@@ -155,7 +156,31 @@ export default function CalendarPage () {
           <p className="text-muted-foreground">{t("calendar.subtitle")}</p>
         </div>
 
-        <FormAppointment rooms={rooms} users={users} appointments={appointments} />
+        <div className="flex gap-2">
+          <Button
+            variant="ghost"
+            onClick={() => {
+              queryClient.invalidateQueries({ queryKey: ["appointments"] });
+              toast.success(t("calendar.messages.refreshed"));
+            }}
+          >
+            <RefreshCw className="mr-2 h-4 w-4" />
+            {t("common.refresh")}
+          </Button>
+          <Button onClick={() => setOpenForm(true)}>
+            <Plus className="mr-2 h-4 w-4" />
+            {t("calendar.newAppointment")}
+          </Button>
+        </div>
+
+        <FormAppointment
+          rooms={rooms}
+          users={users}
+          appointments={appointments}
+          open={openForm}
+          onOpenChange={setOpenForm}
+          showTriggerButton={false}
+        />
       </header>
 
       <Card>
@@ -327,7 +352,9 @@ export default function CalendarPage () {
             <AlertDialogAction
               onClick={() => {
                 console.log("Deleting appointment with ID:", deleteId);
-                deleteId && deleteMutation.mutate(deleteId);
+                if (deleteId) {
+                  deleteMutation.mutate(deleteId);
+                }
               }}
             >
               {t("common.delete")}

@@ -1,3 +1,4 @@
+import { useUserRole } from "@/hooks/useUserRole.ts";
 import { Building2, Calendar, GraduationCap, Home, UserCheck } from "lucide-react";
 import { NavLink } from "react-router-dom";
 import { useTranslation } from "@/hooks/useTranslation";
@@ -12,22 +13,26 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 
-const navigationItems = [
-  {
-    group: "schedule",
-    items: [{ icon: Calendar, label: "calendar", href: "/dashboard/calendar" }],
-  },
-  {
-    group: "registrations",
-    items: [
-      { icon: Building2, label: "rooms", href: "/dashboard/rooms" },
-      { icon: UserCheck, label: "supervisors", href: "/dashboard/supervisors" },
-      { icon: GraduationCap, label: "trainees", href: "/dashboard/trainees" },
-    ],
-  },
-];
-
 export function DashboardSidebar() {
+  const { isAdmin } = useUserRole();
+
+  const navigationItems = [
+    {
+      group: "schedule",
+      items: [{ icon: Calendar, label: "calendar", href: "/dashboard/calendar" }],
+    }
+  ];
+  if (isAdmin) {
+    navigationItems.push({
+      group: "registrations",
+      items: [
+        { icon: Building2, label: "rooms", href: "/dashboard/rooms" },
+        { icon: UserCheck, label: "supervisors", href: "/dashboard/supervisors" },
+        { icon: GraduationCap, label: "trainees", href: "/dashboard/trainees" },
+      ],
+    })
+  }
+
   const { t } = useTranslation();
 
   return (
