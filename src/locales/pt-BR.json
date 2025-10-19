@@ -302,7 +302,7 @@
   "calendar": {
     "title": "Agenda",
     "subtitle": "Gerencie agendamentos e horários",
-    "newAppointment": "Registrar Agendamento",
+    "newAppointment": "Agendar",
     "appointment": "Agendamento",
     "appointmentDetails": "Detalhes do Agendamento",
     "tabs": {

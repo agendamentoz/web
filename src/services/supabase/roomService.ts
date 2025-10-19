@@ -6,7 +6,7 @@ export const roomService = {
     let query = supabase
       .from('rooms')
       .select('*')
-      .order('created_at', { ascending: false });
+      .order('description', { ascending: true });
     
     if (options?.limit) {
       query = query.limit(options.limit);

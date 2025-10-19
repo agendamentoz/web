@@ -90,7 +90,7 @@ export default function TraineesOverview () {
                       <TableRow
                         key={trainee.id}
                         className="cursor-pointer hover:bg-muted/50"
-                        onClick={() => navigate(`/dashboard/trainees/${trainee.id}`)}
+                        onClick={() => navigate(trainee.id)}
                       >
                         <TableCell className="font-medium">{trainee.name}</TableCell>
                         <TableCell>{trainee.email}</TableCell>
