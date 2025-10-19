@@ -10,12 +10,12 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Plus, Trash2 } from "lucide-react";
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { createAppointmentSchema, AppointmentFormData } from "@/schemas/appointmentSchema";
 import { toast } from "sonner";
-import { format, startOfWeek, addDays } from "date-fns";
+import { format, parse, addWeeks, startOfWeek, endOfWeek, addDays } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import {
   AlertDialog,
@@ -28,6 +28,10 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
+import FullCalendar from '@fullcalendar/react';
+import timeGridPlugin from '@fullcalendar/timegrid';
+import interactionPlugin from '@fullcalendar/interaction';
+import { EventClickArg, EventInput } from '@fullcalendar/core';
 
 export default function CalendarPage() {
   const { t } = useTranslation();
@@ -52,8 +56,6 @@ export default function CalendarPage() {
   });
 
   const timeSlots = appointmentService.getAvailableTimeSlots();
-  const weekStart = startOfWeek(new Date(), { weekStartsOn: 1 });
-  const weekDays = Array.from({ length: 7 }, (_, i) => addDays(weekStart, i));
 
   const form = useForm<AppointmentFormData>({
     resolver: zodResolver(createAppointmentSchema()),
@@ -107,23 +109,77 @@ export default function CalendarPage() {
     createMutation.mutate(data);
   };
 
-  const getAppointmentsForSlot = (time: string, dayOfWeek: number) => {
-    return appointments.filter((apt) => {
-      if (apt.startTime !== time) return false;
-      
-      if (apt.recurrence === "none") {
-        const aptDate = new Date(apt.date!);
-        return aptDate.getDay() === dayOfWeek;
-      } else {
-        return apt.dayOfWeek === dayOfWeek;
-      }
-    });
-  };
-
   const getEndTime = (startTime: string) => {
     const [hours, minutes] = startTime.split(':').map(Number);
     const endHours = hours + 1;
     return `${String(endHours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
+  };
+
+  // Convert appointments to FullCalendar events
+  const events: EventInput[] = useMemo(() => {
+    const result: EventInput[] = [];
+    const today = new Date();
+    const weekStart = startOfWeek(today, { weekStartsOn: 1 });
+    const weekEnd = endOfWeek(today, { weekStartsOn: 1 });
+
+    appointments.forEach((apt) => {
+      if (apt.recurrence === "none" && apt.date) {
+        // Single event
+        const eventDate = new Date(apt.date);
+        const [hours, minutes] = apt.startTime.split(':').map(Number);
+        const startDateTime = new Date(eventDate);
+        startDateTime.setHours(hours, minutes, 0, 0);
+        
+        const endDateTime = new Date(startDateTime);
+        endDateTime.setHours(hours + 1, minutes, 0, 0);
+
+        result.push({
+          id: apt.id,
+          title: apt.roomDescription || '',
+          start: startDateTime,
+          end: endDateTime,
+          extendedProps: {
+            appointment: apt,
+          },
+        });
+      } else if (apt.recurrence !== "none" && apt.dayOfWeek !== undefined) {
+        // Recurring events - generate instances for next 12 weeks
+        const [hours, minutes] = apt.startTime.split(':').map(Number);
+        
+        for (let week = 0; week < 12; week++) {
+          const instanceDate = addWeeks(weekStart, week);
+          const dayOffset = (apt.dayOfWeek - instanceDate.getDay() + 7) % 7;
+          const eventDate = addDays(instanceDate, dayOffset);
+          
+          // Skip if biweekly and odd week
+          if (apt.recurrence === "biweekly" && week % 2 !== 0) continue;
+          
+          const startDateTime = new Date(eventDate);
+          startDateTime.setHours(hours, minutes, 0, 0);
+          
+          const endDateTime = new Date(startDateTime);
+          endDateTime.setHours(hours + 1, minutes, 0, 0);
+
+          result.push({
+            id: `${apt.id}-${week}`,
+            title: apt.roomDescription || '',
+            start: startDateTime,
+            end: endDateTime,
+            extendedProps: {
+              appointment: apt,
+              isRecurring: true,
+            },
+          });
+        }
+      }
+    });
+
+    return result;
+  }, [appointments]);
+
+  const handleEventClick = (clickInfo: EventClickArg) => {
+    const apt = clickInfo.event.extendedProps.appointment;
+    setSelectedAppointment(apt);
   };
 
   return (
@@ -312,59 +368,35 @@ export default function CalendarPage() {
       </header>
 
       <Card>
-        <CardHeader>
-          <CardTitle>
-            {t("calendar.title")} - {format(weekStart, "MMM dd", { locale: ptBR })} - {format(addDays(weekStart, 6), "MMM dd, yyyy", { locale: ptBR })}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="overflow-x-auto">
-            <div className="min-w-[800px]">
-              {/* Header with days */}
-              <div className="grid grid-cols-8 gap-2 mb-2">
-                <div className="font-semibold text-sm p-2">Horário</div>
-                {weekDays.map((day, idx) => (
-                  <div key={idx} className="font-semibold text-sm text-center p-2 border-l">
-                    {format(day, "EEE dd", { locale: ptBR })}
-                  </div>
-                ))}
-              </div>
-
-              {/* Time slots */}
-              {timeSlots.map((time) => (
-                <div key={time} className="grid grid-cols-8 gap-2 border-t">
-                  <div className="p-2 text-sm font-medium">{time}</div>
-                  {weekDays.map((day, idx) => {
-                    const slotAppointments = getAppointmentsForSlot(time, day.getDay());
-                    return (
-                      <div key={idx} className="p-1 min-h-[60px] border-l">
-                        {slotAppointments.map((apt) => (
-                          <div
-                            key={apt.id}
-                            className="text-xs p-2 mb-1 rounded bg-primary/10 hover:bg-primary/20 transition-colors cursor-pointer"
-                            onClick={() => setSelectedAppointment(apt)}
-                          >
-                            <div className="flex-1 min-w-0">
-                              <div className="font-medium truncate">{apt.roomDescription}</div>
-                              <div className="text-muted-foreground truncate">{apt.userName}</div>
-                              <div className="text-muted-foreground text-[10px] mt-1">
-                                {time} - {getEndTime(time)}
-                              </div>
-                              {apt.recurrence !== "none" && (
-                                <Badge variant="secondary" className="text-xs mt-1">
-                                  {t(`calendar.recurrence.${apt.recurrence}`)}
-                                </Badge>
-                              )}
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    );
-                  })}
+        <CardContent className="pt-6">
+          <FullCalendar
+            plugins={[timeGridPlugin, interactionPlugin]}
+            initialView="timeGridWeek"
+            headerToolbar={{
+              left: 'prev,next today',
+              center: 'title',
+              right: 'timeGridWeek,timeGridDay'
+            }}
+            locale="pt-br"
+            slotMinTime="08:00:00"
+            slotMaxTime="22:00:00"
+            slotDuration="00:30:00"
+            height="auto"
+            allDaySlot={false}
+            events={events}
+            eventClick={handleEventClick}
+            firstDay={1}
+            nowIndicator={true}
+            eventContent={(arg) => {
+              const apt = arg.event.extendedProps.appointment;
+              return (
+                <div className="p-1 text-xs">
+                  <div className="font-medium truncate">{arg.event.title}</div>
+                  <div className="text-[10px] opacity-90 truncate">{apt.userName}</div>
                 </div>
-              ))}
-            </div>
-          </div>
+              );
+            }}
+          />
         </CardContent>
       </Card>
 
