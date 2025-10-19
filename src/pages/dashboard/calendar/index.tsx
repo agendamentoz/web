@@ -546,11 +546,10 @@ export default function CalendarPage() {
               
               return (
                 <div 
-                  className={`p-1 ${isMobile ? 'text-sm' : 'text-xs'} h-full`}
+                  className={`p-1 ${isMobile ? 'text-sm' : 'text-xs'} h-full w-full`}
                   style={{ 
                     backgroundColor: roomColor,
                     color: '#fff',
-                    borderLeft: `4px solid ${roomColor}`,
                     filter: 'brightness(0.9)'
                   }}
                 >
