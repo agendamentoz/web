@@ -51,14 +51,14 @@ export default function FormAppointment ({ rooms, users, appointments, open, onO
   // Generate time slots based on working hours with 30-minute intervals
   const timeSlots = useMemo(() => {
     const slots: string[] = [];
-    const startTime = import.meta.env.VITE_WORKING_HOURS_START || "08:00";
-    const endTime = import.meta.env.VITE_WORKING_HOURS_END || "18:00";
+    const startTime = import.meta.env.VITE_WORKING_HOURS_START || "10:00";
+    const endTime = import.meta.env.VITE_WORKING_HOURS_END || "20:00";
 
     // Parse hours from HH:MM format
     const startHour = parseInt(startTime.split(":")[0]);
     const endHour = parseInt(endTime.split(":")[0]);
 
-    for (let hour = startHour; hour <= endHour; hour++) {
+    for (let hour = startHour; hour <= (endHour - 1); hour++) {
       slots.push(`${String(hour).padStart(2, "0")}:00`);
       if (hour < endHour) {
         slots.push(`${String(hour).padStart(2, "0")}:30`);
@@ -77,6 +77,7 @@ export default function FormAppointment ({ rooms, users, appointments, open, onO
       startTime: "",
       recurrence: "none",
       startDate: "",
+      description: "",
     },
   });
 
@@ -216,6 +217,7 @@ export default function FormAppointment ({ rooms, users, appointments, open, onO
         startTime: data.startTime,
         recurrence: data.recurrence,
         startDate: data.startDate,
+        description: data.description,
       }),
     onSuccess: () => {
       toast.success(t("calendar.messages.created"));
@@ -228,6 +230,7 @@ export default function FormAppointment ({ rooms, users, appointments, open, onO
         startTime: "",
         recurrence: "none",
         startDate: "",
+        description: "",
       });
       refetch();
     },
@@ -266,7 +269,7 @@ export default function FormAppointment ({ rooms, users, appointments, open, onO
           </Button>
         </DialogTrigger>
       )}
-      <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto">
+      <DialogContent className="max-w-[calc(100vw-2rem)] sm:max-w-md max-h-[90vh] overflow-y-auto overflow-x-hidden">
         <DialogHeader>
           <DialogTitle>{t("calendar.newAppointment")}</DialogTitle>
           <DialogDescription className="sr-only">{t("calendar.subtitle")}</DialogDescription>
@@ -334,7 +337,8 @@ export default function FormAppointment ({ rooms, users, appointments, open, onO
                               key={user.id}
                               value={user.id}
                             >
-                              {user.name} ({user.email})
+                              {(user?.nickname || user?.name?.slice(0, 20))}
+                              <span className="text-xs text-muted-foreground"> {user.email}</span>
                             </SelectItem>
                           ))}
                       </SelectContent>
@@ -399,7 +403,7 @@ export default function FormAppointment ({ rooms, users, appointments, open, onO
                       >
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue />
+                            <SelectValue placeholder={t("calendar.fields.dayOfWeekPlaceholder")} />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
@@ -472,6 +476,23 @@ export default function FormAppointment ({ rooms, users, appointments, open, onO
                       })}
                     </SelectContent>
                   </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="description"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>{t("calendar.fields.description")}</FormLabel>
+                  <FormControl>
+                    <Input
+                      placeholder={t("calendar.fields.descriptionPlaceholder")}
+                      {...field}
+                    />
+                  </FormControl>
                   <FormMessage />
                 </FormItem>
               )}

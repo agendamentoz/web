@@ -324,7 +324,9 @@
       "nextDate": "Start",
       "time": "Start Time",
       "timePlaceholder": "Select time",
-      "recurrence": "Recurrence"
+      "recurrence": "Recurrence",
+      "description": "Description",
+      "descriptionPlaceholder": "Ex: Team meeting, Training, etc."
     },
     "recurrence": {
       "none": "None (specific date)",
@@ -341,11 +343,12 @@
       "6": "Saturday"
     },
     "validation": {
-      "roomRequired": "Room is required",
-      "userRequired": "User is required",
-      "timeInvalid": "Invalid time format",
-      "dateOrDayRequired": "Date or day of week is required based on recurrence",
-      "dayNotAllowed": "This day of the week is not available for appointments"
+    "roomRequired": "Room is required",
+    "userRequired": "User is required",
+    "timeInvalid": "Invalid time format",
+    "dateOrDayRequired": "Date or day of week is required based on recurrence",
+    "dayNotAllowed": "This day of the week is not available for appointments",
+      "descriptionMaxLength": "Description cannot exceed 500 characters"
     },
     "messages": {
     "created": "Appointment created successfully!",

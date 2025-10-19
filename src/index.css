@@ -96,8 +96,16 @@ All colors MUST be HSL.
     }
 
     body {
-        @apply bg-background text-foreground;
+        @apply bg-background text-foreground overflow-x-hidden;
     }
+}
+
+.fc .fc-toolbar-title {
+    font-size: 1.3rem;
+}
+
+.fc .fc-scrollgrid-sync-inner, .fc .fc-timegrid-slot-label-cushion.fc-scrollgrid-shrink-cushion {
+    font-size: 0.8rem;
 }
 
 .fc .fc-button {
@@ -122,7 +130,6 @@ All colors MUST be HSL.
     filter: brightness(1.1);
 }
 
-/* Month view - eventos ocupam linha toda */
 .fc-daygrid-event {
     width: 100% !important;
     margin-right: 0 !important;
@@ -148,13 +155,11 @@ All colors MUST be HSL.
     }
 }
 
-/* Mobile optimizations */
 @media (max-width: 768px) {
     .fc .fc-toolbar-chunk > .fc-toolbar-title {
         display: none;
     }
 
-    /* Larger buttons for mobile */
     .fc .fc-button {
         padding: 0.5rem 0.75rem;
         font-size: 0.875rem;
@@ -162,37 +167,31 @@ All colors MUST be HSL.
         min-height: 40px;
     }
 
-    /* Better spacing for mobile toolbar */
     .fc .fc-toolbar {
         gap: 0.5rem;
         padding: 0.5rem 0;
     }
 
-    /* Larger event touch targets */
     .fc .fc-event {
         min-height: 50px !important;
         padding: 0.25rem;
     }
 
-    /* Better time labels on mobile */
     .fc .fc-timegrid-slot-label {
         font-size: 0.75rem;
         padding: 0.25rem;
     }
 
-    /* Better day headers on mobile */
     .fc .fc-col-header-cell {
         font-size: 0.875rem;
         padding: 0.5rem 0.25rem;
     }
 
-    /* Hide toolbar title on very small screens */
     .fc .fc-toolbar-title {
         font-size: 1rem;
     }
 }
 
-/* Make native date/time picker icons use a pointer cursor */
 input[type="date"]::-webkit-calendar-picker-indicator,
 input[type="time"]::-webkit-calendar-picker-indicator {
     cursor: pointer;
@@ -234,7 +233,6 @@ input[type="time"]::-webkit-calendar-picker-indicator {
             filter: hue-rotate(144deg) saturate(1) brightness(1) contrast(1);
         }
         50% {
-            /* Force white by removing contrast and boosting brightness */
             filter: hue-rotate(180deg) saturate(1) brightness(2) contrast(0);
         }
         60% {

@@ -27,6 +27,7 @@ export type Database = {
           start_time: string
           updated_at: string
           user_id: string
+          description: string | null
         }
         Insert: {
           created_at?: string
@@ -137,6 +138,7 @@ export type Database = {
           name: string
           updated_at: string
           user_id: string | null
+          nickname: string | null
         }
         Insert: {
           active?: boolean

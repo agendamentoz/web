@@ -231,12 +231,12 @@ export default function CalendarPage () {
             dayHeaderFormat={isMobile ? { weekday: "short", day: "numeric", month: "numeric" } : undefined}
             slotLabelFormat={
               isMobile
-                ? {
+                ? undefined
+                : {
                   hour: "2-digit",
                   minute: "2-digit",
                   hour12: false,
                 }
-                : undefined
             }
             eventContent={(arg) => {
               const apt = arg.event.extendedProps.appointment;
@@ -258,7 +258,13 @@ export default function CalendarPage () {
                     <div className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full animate-pulse rainbow" />
                   )}
                   <div className="font-medium truncate">{arg.event.title}</div>
-                  <div className={`${isMobile ? "text-xs" : "text-[10px]"} opacity-90 truncate`}>{apt.userName}</div>
+                  <div className="my-1"></div>
+                  <div className="truncate opacity-90">
+                    {apt.userName}
+                    {apt.description && (
+                      <span className=""> | {apt.description}</span>
+                    )}
+                  </div>
                 </div>
               );
             }}

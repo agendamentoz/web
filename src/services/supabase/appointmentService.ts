@@ -22,16 +22,17 @@ export const appointmentService = {
     }
 
     return (data || []).map(apt => ({
-      id: apt.id,
-      roomId: apt.room_id,
-      userId: apt.user_id,
-      date: apt.date || undefined,
-      dayOfWeek: apt.day_of_week ?? undefined,
-      startTime: apt.start_time,
-      recurrence: apt.recurrence as "none" | "weekly" | "biweekly",
-      startDate: apt.start_date || undefined,
-      endDate: apt.end_date || undefined,
-      createdAt: apt.created_at,
+    id: apt.id,
+    roomId: apt.room_id,
+    userId: apt.user_id,
+    date: apt.date || undefined,
+    dayOfWeek: apt.day_of_week ?? undefined,
+    startTime: apt.start_time,
+    recurrence: apt.recurrence as "none" | "weekly" | "biweekly",
+    startDate: apt.start_date || undefined,
+    endDate: apt.end_date || undefined,
+    description: apt.description || undefined,
+    createdAt: apt.created_at,
       updatedAt: apt.updated_at,
     }));
   },
@@ -42,7 +43,7 @@ export const appointmentService = {
       .select(`
         *,
         rooms:room_id (description),
-        users:user_id (name)
+        users:user_id (name, nickname)
       `)
       .order("created_at", { ascending: false });
 
@@ -51,21 +52,25 @@ export const appointmentService = {
       throw new Error("Failed to fetch appointments");
     }
 
-    return (data || []).map(apt => ({
-      id: apt.id,
-      roomId: apt.room_id,
-      userId: apt.user_id,
-      date: apt.date || undefined,
-      dayOfWeek: apt.day_of_week ?? undefined,
-      startTime: apt.start_time,
-      recurrence: apt.recurrence as "none" | "weekly" | "biweekly",
-      startDate: apt.start_date || undefined,
-      endDate: apt.end_date || undefined,
-      createdAt: apt.created_at,
-      updatedAt: apt.updated_at,
-      roomDescription: (apt.rooms as Room)?.description,
-      userName: (apt.users as User)?.name,
-    }));
+    return (data || []).map(apt => {
+      const user = apt.users as User
+      return {
+        id: apt.id,
+        roomId: apt.room_id,
+        userId: apt.user_id,
+        date: apt.date || undefined,
+        dayOfWeek: apt.day_of_week ?? undefined,
+        startTime: apt.start_time,
+        recurrence: apt.recurrence as "none" | "weekly" | "biweekly",
+        startDate: apt.start_date || undefined,
+        endDate: apt.end_date || undefined,
+        description: apt.description || undefined,
+        createdAt: apt.created_at,
+        updatedAt: apt.updated_at,
+        roomDescription: (apt.rooms as Room)?.description,
+        userName: user?.nickname || user?.name,
+      }
+    });
   },
 
   async getById (id: string): Promise<Appointment | null> {
@@ -109,16 +114,17 @@ export const appointmentService = {
     );
 
     const { data: newAppointment, error } = await supabase
-      .from("appointments")
-      .insert({
-        room_id: data.roomId,
-        user_id: data.userId,
-        date: data.date || null,
-        day_of_week: data.dayOfWeek ?? null,
-        start_time: data.startTime,
-        recurrence: data.recurrence,
-        start_date: data.startDate || null,
-        end_date: data.endDate || null,
+    .from("appointments")
+    .insert({
+    room_id: data.roomId,
+    user_id: data.userId,
+    date: data.date || null,
+    day_of_week: data.dayOfWeek ?? null,
+    start_time: data.startTime,
+    recurrence: data.recurrence,
+    start_date: data.startDate || null,
+    end_date: data.endDate || null,
+      description: data.description || null,
       })
       .select()
       .single();
@@ -129,16 +135,17 @@ export const appointmentService = {
     }
 
     return {
-      id: newAppointment.id,
-      roomId: newAppointment.room_id,
-      userId: newAppointment.user_id,
-      date: newAppointment.date || undefined,
-      dayOfWeek: newAppointment.day_of_week ?? undefined,
-      startTime: newAppointment.start_time,
-      recurrence: newAppointment.recurrence as "none" | "weekly" | "biweekly",
-      startDate: newAppointment.start_date || undefined,
-      endDate: newAppointment.end_date || undefined,
-      createdAt: newAppointment.created_at,
+    id: newAppointment.id,
+    roomId: newAppointment.room_id,
+    userId: newAppointment.user_id,
+    date: newAppointment.date || undefined,
+    dayOfWeek: newAppointment.day_of_week ?? undefined,
+    startTime: newAppointment.start_time,
+    recurrence: newAppointment.recurrence as "none" | "weekly" | "biweekly",
+    startDate: newAppointment.start_date || undefined,
+    endDate: newAppointment.end_date || undefined,
+    description: newAppointment.description || undefined,
+    createdAt: newAppointment.created_at,
       updatedAt: newAppointment.updated_at,
     };
   },

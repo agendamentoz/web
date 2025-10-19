@@ -109,22 +109,22 @@
       "phone": "Telefone"
     },
     "auth": {
-    "login": "Login",
-    "email": "E-mail",
-    "emailUsername": "Usuário",
-    "password": "Senha",
-    "signIn": "Entrar",
-    "invalidCredentials": "Credenciais inválidas",
-    "loginFailed": "Falha no login. Verifique suas credenciais e tente novamente.",
-    "signInToContinue": "Entre para continuar",
-    "enterEmailPassword": "Digite seu e-mail e senha abaixo para acessar sua conta",
-    "rememberMe": "Lembrar de mim",
-    "forgotPassword": "Esqueceu sua senha?",
-    "dontHaveAccount": "Não tem uma conta?",
-    "signUp": "Cadastre-se",
-    "termsOfService": "Termos de Serviço",
-    "privacyPolicy": "Política de Privacidade",
-    "agreeToTerms": "Ao clicar em continuar, você concorda com nossos",
+      "login": "Login",
+      "email": "E-mail",
+      "emailUsername": "Usuário",
+      "password": "Senha",
+      "signIn": "Entrar",
+      "invalidCredentials": "Credenciais inválidas",
+      "loginFailed": "Falha no login. Verifique suas credenciais e tente novamente.",
+      "signInToContinue": "Entre para continuar",
+      "enterEmailPassword": "Digite seu e-mail e senha abaixo para acessar sua conta",
+      "rememberMe": "Lembrar de mim",
+      "forgotPassword": "Esqueceu sua senha?",
+      "dontHaveAccount": "Não tem uma conta?",
+      "signUp": "Cadastre-se",
+      "termsOfService": "Termos de Serviço",
+      "privacyPolicy": "Política de Privacidade",
+      "agreeToTerms": "Ao clicar em continuar, você concorda com nossos",
       "and": "e"
     }
   },
@@ -272,25 +272,25 @@
   },
   "users": {
     "fields": {
-    "name": "Nome",
-    "namePlaceholder": "Ex: João Silva",
-    "nickname": "Apelido",
-    "nicknamePlaceholder": "Ex: João",
-    "email": "E-mail",
-    "emailPlaceholder": "Ex: usuario@estacio.br",
-    "password": "Senha",
-    "passwordPlaceholder": "Mínimo 6 caracteres",
-    "confirmPassword": "Confirmar Senha",
+      "name": "Nome",
+      "namePlaceholder": "Ex: João Silva",
+      "nickname": "Apelido",
+      "nicknamePlaceholder": "Ex: João",
+      "email": "E-mail",
+      "emailPlaceholder": "Ex: usuario@estacio.br",
+      "password": "Senha",
+      "passwordPlaceholder": "Mínimo 6 caracteres",
+      "confirmPassword": "Confirmar Senha",
       "confirmPasswordPlaceholder": "Digite a senha novamente",
       "active": "Ativo"
     },
     "validation": {
-    "nameMinLength": "Nome deve ter pelo menos 2 caracteres",
-    "nameMaxLength": "Nome não pode exceder 100 caracteres",
-    "nicknameMaxLength": "Apelido não pode exceder 20 caracteres",
-    "emailInvalid": "E-mail inválido",
-    "emailDomain": "E-mail deve ser de um domínio permitido",
-    "passwordMinLength": "Senha deve ter pelo menos 6 caracteres",
+      "nameMinLength": "Nome deve ter pelo menos 2 caracteres",
+      "nameMaxLength": "Nome não pode exceder 100 caracteres",
+      "nicknameMaxLength": "Apelido não pode exceder 20 caracteres",
+      "emailInvalid": "E-mail inválido",
+      "emailDomain": "E-mail deve ser de um domínio permitido",
+      "passwordMinLength": "Senha deve ter pelo menos 6 caracteres",
       "passwordMismatch": "As senhas não coincidem"
     },
     "messages": {
@@ -313,18 +313,21 @@
       "finalization": "Finalização"
     },
     "fields": {
-    "room": "Sala",
-    "roomPlaceholder": "Selecione uma sala",
-    "user": "Estagiário",
-    "userPlaceholder": "Selecione um usuário",
-    "date": "Data",
-    "startDate": "Data de Início",
-    "endDate": "Data de Fim",
-    "dayOfWeek": "Dia da Semana",
-    "nextDate": "Início",
-    "time": "Horário",
-    "timePlaceholder": "Selecione o horário",
-      "recurrence": "Recorrência"
+      "room": "Sala",
+      "roomPlaceholder": "Selecione uma sala",
+      "user": "Estagiário",
+      "userPlaceholder": "Selecione um usuário",
+      "dayOfWeekPlaceholder": "Selecione um dia",
+      "date": "Data",
+      "startDate": "Data de Início",
+      "endDate": "Data de Fim",
+      "dayOfWeek": "Dia da Semana",
+      "nextDate": "Início",
+      "time": "Horário",
+      "timePlaceholder": "Selecione o horário",
+      "recurrence": "Recorrência",
+      "description": "Descrição",
+      "descriptionPlaceholder": "Ex: CAMILA"
     },
     "recurrence": {
       "none": "Nenhuma (data específica)",
@@ -345,7 +348,8 @@
       "userRequired": "Usuário é obrigatório",
       "timeInvalid": "Formato de horário inválido",
       "dateOrDayRequired": "Data ou dia da semana é obrigatório conforme a recorrência",
-      "dayNotAllowed": "Este dia da semana não está disponível para agendamentos"
+      "dayNotAllowed": "Este dia da semana não está disponível para agendamentos",
+      "descriptionMaxLength": "Descrição não pode exceder 500 caracteres"
     },
     "messages": {
       "created": "Agendamento criado com sucesso!",
@@ -359,19 +363,19 @@
       "confirmDelete": "Tem certeza que deseja excluir este agendamento?"
     },
     "prompts": {
-    "finishDate": "Qual será a última data? (AAAA-MM-DD)",
-    "invalidDate": "Data inválida. Use o formato AAAA-MM-DD."
+      "finishDate": "Qual será a última data? (AAAA-MM-DD)",
+      "invalidDate": "Data inválida. Use o formato AAAA-MM-DD."
     }
-    },
+  },
   "account": {
-  "title": "Conta",
-  "subtitle": "Gerencie suas configurações de conta",
-  "userInfo": "Informações do Usuário",
-  "editInfo": "Editar Informações",
-  "changePassword": "Alterar Senha",
-  "newPassword": "Nova Senha",
-  "confirmPassword": "Confirmar Nova Senha",
-  "passwordChanged": "Senha alterada com sucesso!",
+    "title": "Conta",
+    "subtitle": "Gerencie suas configurações de conta",
+    "userInfo": "Informações do Usuário",
+    "editInfo": "Editar Informações",
+    "changePassword": "Alterar Senha",
+    "newPassword": "Nova Senha",
+    "confirmPassword": "Confirmar Nova Senha",
+    "passwordChanged": "Senha alterada com sucesso!",
     "error": "Erro ao alterar senha. Tente novamente."
   }
 }

@@ -19,6 +19,7 @@ export const createAppointmentSchema = () => {
     startTime: z.string().regex(/^\d{2}:\d{2}$/, t("calendar.validation.timeInvalid")),
     recurrence: z.enum(["none", "weekly", "biweekly"]).default("none"),
     startDate: z.string().optional(),
+    description: z.string().max(500, t("calendar.validation.descriptionMaxLength")).optional(),
   }).refine(
     (data) => {
       if (data.recurrence === "none") {

@@ -10,6 +10,7 @@ export interface Appointment {
   recurrence: RecurrenceType;
   startDate?: string; // ISO date - start date for recurring appointments
   endDate?: string; // ISO date - end date for appointments
+  description?: string;
   createdAt: string;
   updatedAt: string;
 }
