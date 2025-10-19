@@ -3,9 +3,24 @@
 
 import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+
+// Input validation schema
+const createUserSchema = z.object({
+  email: z.string().email().max(255).refine(
+    email => ['@alunos.estacio.br', '@professor.estacio.br', '@estacio.br']
+      .some(d => email.endsWith(d)),
+    { message: 'Invalid email domain' }
+  ),
+  password: z.string().min(6).max(128).optional(),
+  name: z.string().min(2).max(100),
+  active: z.boolean().default(true),
+  profiles: z.array(z.enum(['admin', 'supervisor', 'trainee'])).default([]),
+  supervisorId: z.string().uuid().optional()
+});
 
 function jsonResponse(body: unknown, init: ResponseInit = {}) {
   const headers = new Headers(init.headers);
@@ -22,15 +37,47 @@ serve(async (req) => {
   }
 
   try {
-    const { email, password, name, active = true, profiles = [], supervisorId } = await req.json();
-
-    if (!email || !name) {
-      return jsonResponse({ error: "Missing required fields: email, name" }, { status: 400 });
+    // 1. Authentication check - verify JWT and admin role
+    const authHeader = req.headers.get('authorization');
+    if (!authHeader) {
+      console.error("Missing authorization header");
+      return jsonResponse({ error: 'Unauthorized: Missing authorization header' }, { status: 401 });
     }
 
+    const token = authHeader.replace('Bearer ', '');
     const supabaseAdmin = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
       auth: { autoRefreshToken: false, persistSession: false },
     });
+
+    const { data: { user: callerUser }, error: userError } = await supabaseAdmin.auth.getUser(token);
+
+    if (userError || !callerUser) {
+      console.error("Invalid token:", userError?.message);
+      return jsonResponse({ error: 'Unauthorized: Invalid token' }, { status: 401 });
+    }
+
+    // Check if caller is admin
+    const { data: hasAdminRole, error: roleError } = await supabaseAdmin
+      .rpc('has_role', { _user_id: callerUser.id, _role: 'admin' });
+
+    if (roleError || !hasAdminRole) {
+      console.error("Forbidden: User is not admin", roleError?.message);
+      return jsonResponse({ error: 'Forbidden: Admin access required' }, { status: 403 });
+    }
+
+    // 2. Input validation
+    const requestBody = await req.json();
+    const validationResult = createUserSchema.safeParse(requestBody);
+    
+    if (!validationResult.success) {
+      console.error("Validation failed:", validationResult.error.issues);
+      return jsonResponse({ 
+        error: 'Invalid input', 
+        details: validationResult.error.issues 
+      }, { status: 400 });
+    }
+
+    const { email, password, name, active, profiles, supervisorId } = validationResult.data;
 
     // Initial snapshot for rollback
     let authUserId: string | null = null;
@@ -40,10 +87,10 @@ serve(async (req) => {
 
     // 1) Check if user already exists in auth.users
     const { data: existingAuthUser } = await supabaseAdmin.auth.admin.listUsers();
-    const authUser = existingAuthUser?.users?.find((u) => u.email === email);
+    const existingAuthUserRecord = existingAuthUser?.users?.find((u) => u.email === email);
 
-    if (authUser) {
-      authUserId = authUser.id;
+    if (existingAuthUserRecord) {
+      authUserId = existingAuthUserRecord.id;
       authUserExisted = true;
       console.log(`User already exists in auth.users with id: ${authUserId}`);
     } else {
