@@ -1,0 +1,127 @@
+import { supabase } from "@/integrations/supabase/client";
+import { Room } from "@/types/room";
+
+export const roomService = {
+  async list(options?: { limit?: number }): Promise<Room[]> {
+    let query = supabase
+      .from('rooms')
+      .select('*')
+      .order('created_at', { ascending: false });
+    
+    if (options?.limit) {
+      query = query.limit(options.limit);
+    }
+    
+    const { data, error } = await query;
+    
+    if (error) {
+      console.error("Error fetching rooms:", error);
+      throw new Error("Failed to fetch rooms");
+    }
+    
+    return (data || []).map(room => ({
+      id: room.id,
+      description: room.description,
+      color: room.color,
+      textColor: room.text_color,
+      active: room.active,
+      createdAt: room.created_at,
+      updatedAt: room.updated_at,
+    }));
+  },
+
+  async getById(id: string): Promise<Room | null> {
+    const { data, error } = await supabase
+      .from('rooms')
+      .select('*')
+      .eq('id', id)
+      .maybeSingle();
+    
+    if (error) {
+      console.error("Error fetching room:", error);
+      throw new Error("Failed to fetch room");
+    }
+    
+    if (!data) return null;
+    
+    return {
+      id: data.id,
+      description: data.description,
+      color: data.color,
+      textColor: data.text_color,
+      active: data.active,
+      createdAt: data.created_at,
+      updatedAt: data.updated_at,
+    };
+  },
+
+  async create(data: Omit<Room, "id" | "createdAt" | "updatedAt">): Promise<Room> {
+    const { data: newRoom, error } = await supabase
+      .from('rooms')
+      .insert({
+        description: data.description,
+        color: data.color,
+        text_color: data.textColor,
+        active: data.active,
+      })
+      .select()
+      .single();
+    
+    if (error) {
+      console.error("Error creating room:", error);
+      throw new Error("Failed to create room");
+    }
+    
+    return {
+      id: newRoom.id,
+      description: newRoom.description,
+      color: newRoom.color,
+      textColor: newRoom.text_color,
+      active: newRoom.active,
+      createdAt: newRoom.created_at,
+      updatedAt: newRoom.updated_at,
+    };
+  },
+
+  async update(id: string, data: Partial<Room>): Promise<Room> {
+    const updateData: any = {};
+    if (data.description !== undefined) updateData.description = data.description;
+    if (data.color !== undefined) updateData.color = data.color;
+    if (data.textColor !== undefined) updateData.text_color = data.textColor;
+    if (data.active !== undefined) updateData.active = data.active;
+    
+    const { data: updatedRoom, error } = await supabase
+      .from('rooms')
+      .update(updateData)
+      .eq('id', id)
+      .select()
+      .single();
+    
+    if (error) {
+      console.error("Error updating room:", error);
+      throw new Error("Failed to update room");
+    }
+    
+    return {
+      id: updatedRoom.id,
+      description: updatedRoom.description,
+      color: updatedRoom.color,
+      textColor: updatedRoom.text_color,
+      active: updatedRoom.active,
+      createdAt: updatedRoom.created_at,
+      updatedAt: updatedRoom.updated_at,
+    };
+  },
+
+  async delete(id: string): Promise<void> {
+    const { error } = await supabase
+      .from('rooms')
+      .delete()
+      .eq('id', id);
+    
+    if (error) {
+      console.error("Error deleting room:", error);
+      throw new Error("Failed to delete room");
+    }
+  },
+};
