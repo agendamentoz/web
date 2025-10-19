@@ -126,8 +126,8 @@ export type Database = {
           email: string
           id: string
           name: string
-          supervisor_id: string | null
           updated_at: string
+          user_id: string | null
         }
         Insert: {
           active?: boolean
@@ -135,8 +135,8 @@ export type Database = {
           email: string
           id?: string
           name: string
-          supervisor_id?: string | null
           updated_at?: string
+          user_id?: string | null
         }
         Update: {
           active?: boolean
@@ -144,13 +144,13 @@ export type Database = {
           email?: string
           id?: string
           name?: string
-          supervisor_id?: string | null
           updated_at?: string
+          user_id?: string | null
         }
         Relationships: [
           {
             foreignKeyName: "users_supervisor_id_fkey"
-            columns: ["supervisor_id"]
+            columns: ["user_id"]
             isOneToOne: false
             referencedRelation: "users"
             referencedColumns: ["id"]
