@@ -14,7 +14,7 @@ import { getService } from "@/services";
 import { UserService } from "@/types/services";
 import { toast } from "sonner";
 
-const userService = getService('user') as UserService;
+const userService = getService("user") as UserService;
 import { useEffect, useState } from "react";
 import { ArrowLeft, Eye, EyeOff } from "lucide-react";
 
@@ -27,7 +27,7 @@ export default function TraineeForm() {
   const { id } = useParams();
   const queryClient = useQueryClient();
   const isEditing = !!id;
-  
+
   const [emailUser, setEmailUser] = useState("");
   const [emailDomain, setEmailDomain] = useState(DEFAULT_TRAINEE_DOMAIN);
   const [showPassword, setShowPassword] = useState(false);
@@ -67,11 +67,11 @@ export default function TraineeForm() {
   };
 
   useEffect(() => {
-    if (user && supervisors.length > 0) {
+    if (user) {
       const [userPart, domainPart] = user.email.split("@");
       setEmailUser(userPart);
       setEmailDomain("@" + domainPart);
-      
+
       form.reset({
         name: user.name,
         email: user.email,
@@ -80,11 +80,11 @@ export default function TraineeForm() {
         confirmPassword: "",
         supervisorId: user.user_id,
       });
-    } else if (!user) {
+    } else {
       // Initialize email field on mount for validation
       form.setValue("email", emailUser + emailDomain);
     }
-  }, [user, supervisors, form]);
+  }, [user, form, emailUser, emailDomain]);
 
   const mutation = useMutation({
     mutationFn: async (data: UserFormData) => {
@@ -94,7 +94,7 @@ export default function TraineeForm() {
           user_id: data.supervisorId,
         });
       }
-      
+
       // Check if user exists
       const existingUser = await userService.getByEmail(data.email);
       if (existingUser) {
@@ -104,7 +104,7 @@ export default function TraineeForm() {
         }
         return userService.addProfile(data.email, "trainee");
       }
-      
+
       // Create new user with trainee profile
       return userService.create({
         name: data.name,
@@ -139,9 +139,7 @@ export default function TraineeForm() {
           <ArrowLeft className="h-4 w-4" />
         </Button>
         <div>
-          <h1 className="text-3xl font-bold">
-            {isEditing ? t("common.edit") : t("trainees.addNew")}
-          </h1>
+          <h1 className="text-3xl font-bold">{isEditing ? t("common.edit") : t("trainees.addNew")}</h1>
           <p className="text-muted-foreground">{t("trainees.subtitle")}</p>
         </div>
       </div>
@@ -208,11 +206,7 @@ export default function TraineeForm() {
                         disabled={isEditing}
                         className="flex-1"
                       />
-                      <Select
-                        value={emailDomain}
-                        onValueChange={handleEmailDomainChange}
-                        disabled={isEditing}
-                      >
+                      <Select value={emailDomain} onValueChange={handleEmailDomainChange} disabled={isEditing}>
                         <SelectTrigger className="w-[220px]">
                           <SelectValue />
                         </SelectTrigger>
@@ -252,11 +246,7 @@ export default function TraineeForm() {
                               className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
                               onClick={() => setShowPassword(!showPassword)}
                             >
-                              {showPassword ? (
-                                <EyeOff className="h-4 w-4" />
-                              ) : (
-                                <Eye className="h-4 w-4" />
-                              )}
+                              {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                             </Button>
                           </div>
                         </FormControl>
@@ -285,11 +275,7 @@ export default function TraineeForm() {
                               className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
                               onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                             >
-                              {showConfirmPassword ? (
-                                <EyeOff className="h-4 w-4" />
-                              ) : (
-                                <Eye className="h-4 w-4" />
-                              )}
+                              {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                             </Button>
                           </div>
                         </FormControl>
@@ -319,7 +305,7 @@ export default function TraineeForm() {
                 <Button type="submit" disabled={mutation.isPending}>
                   {mutation.isPending ? t("common.saving") : t("common.save")}
                 </Button>
-                <Button type="button" variant="outline" onClick={() => navigate(-1)}>
+                <Button type="button" variant="outline" onClick={() => navigate("/dashboard/trainees/list")}>
                   {t("common.cancel")}
                 </Button>
               </div>
