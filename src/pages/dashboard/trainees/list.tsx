@@ -7,8 +7,7 @@ const userService = getService('user') as UserService;
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Link, useNavigate } from "react-router-dom";
-import { Plus, Search, Pencil, Trash2, Users } from "lucide-react";
-import { EmptyState } from "@/components/shared/EmptyState";
+import { Plus, Search, Pencil, Trash2 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
@@ -90,15 +89,7 @@ export default function TraineesList() {
           {isLoading ? (
             <p className="text-center text-muted-foreground">{t("common.loading")}</p>
           ) : filteredTrainees.length === 0 ? (
-            <EmptyState
-              icon={Users}
-              title={t("trainees.noTrainees")}
-              description={t("trainees.noTraineesDescription")}
-              action={{
-                label: t("trainees.addNew"),
-                onClick: () => navigate("../new"),
-              }}
-            />
+            <p className="text-center text-muted-foreground">{t("common.noData")}</p>
           ) : (
             <Table>
               <TableHeader>
