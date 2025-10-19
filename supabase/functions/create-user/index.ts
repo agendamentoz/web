@@ -1,5 +1,5 @@
 // Supabase Edge Function: create-user
-// Creates a new auth user and provisions public.users via trigger, then assigns roles
+// Creates a new auth user, creates public.users record, and assigns roles
 
 import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
@@ -46,47 +46,36 @@ serve(async (req) => {
 
     const authUserId = authData.user.id;
 
-    // 2) Wait for trigger to create public.users row
-    let publicUser: any | null = null;
-    for (let i = 0; i < 10; i++) {
-      const { data, error } = await supabaseAdmin
-        .from("users")
-        .select("*")
-        .eq("user_id", authUserId)
-        .maybeSingle();
-      if (data) { publicUser = data; break; }
-      await new Promise((r) => setTimeout(r, 150));
-    }
+    // 2) Create public.users record directly
+    const { data: publicUser, error: publicUserError } = await supabaseAdmin
+      .from("users")
+      .insert({
+        email,
+        name,
+        active,
+        user_id: supervisorId || null, // supervisor reference
+      })
+      .select()
+      .single();
 
-    if (!publicUser) {
-      // cleanup auth user if public record missing
+    if (publicUserError || !publicUser) {
+      // Rollback: delete auth user
       await supabaseAdmin.auth.admin.deleteUser(authUserId);
-      return jsonResponse({ error: "Failed to provision public user" }, { status: 500 });
+      return jsonResponse({ error: publicUserError?.message || "Failed to create public user" }, { status: 500 });
     }
 
-    // 3) Update active and supervisorId if provided
-    const updates: any = {};
-    if (active !== undefined) updates.active = active;
-    if (supervisorId) updates.user_id = supervisorId;
-    
-    if (Object.keys(updates).length > 0) {
-      await supabaseAdmin.from("users").update(updates).eq("id", publicUser.id);
-      Object.assign(publicUser, updates);
-    }
-
-    // 4) Assign roles if any
+    // 3) Assign roles if any
     if (Array.isArray(profiles) && profiles.length > 0) {
       const rolesToInsert = profiles.map((role: string) => ({ user_id: publicUser.id, role }));
       const { error: rolesError } = await supabaseAdmin.from("user_roles").insert(rolesToInsert);
       if (rolesError) {
-        // rollback: remove created entities
-        await supabaseAdmin.from("users").delete().eq("id", publicUser.id);
+        // Rollback: delete auth user (cascade will handle public.users if configured)
         await supabaseAdmin.auth.admin.deleteUser(authUserId);
         return jsonResponse({ error: "Failed to create user roles" }, { status: 500 });
       }
     }
 
-    // 5) Fetch roles back
+    // 4) Fetch roles back
     const { data: roles } = await supabaseAdmin
       .from("user_roles")
       .select("role")
