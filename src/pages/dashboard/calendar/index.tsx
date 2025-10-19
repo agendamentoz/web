@@ -434,7 +434,7 @@ export default function CalendarPage() {
                       control={form.control}
                       name="startDate"
                       render={({ field }) => (
-                        <FormItem>
+                        <FormItem className="min-w-[80px]">
                           <FormLabel className="text-sm">{t("calendar.fields.nextDate")}</FormLabel>
                           <div className="pt-2 text-sm font-medium text-muted-foreground">
                             {nextDateForDayOfWeek ? format(parse(nextDateForDayOfWeek, 'yyyy-MM-dd', new Date()), 'dd/MM/yyyy', { locale: ptBR }) : '-'}
