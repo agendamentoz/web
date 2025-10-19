@@ -156,7 +156,7 @@ export default function CalendarPage() {
                         <SelectContent>
                           {rooms.filter(r => r.active).map((room) => (
                             <SelectItem key={room.id} value={room.id}>
-                              {room.description} (Cap: {room.capacity})
+                              {room.description}
                             </SelectItem>
                           ))}
                         </SelectContent>

@@ -31,7 +31,6 @@ export default function RoomForm() {
     resolver: zodResolver(createRoomSchema()),
     defaultValues: {
       description: "",
-      capacity: 1,
       active: true,
     },
   });
@@ -40,7 +39,6 @@ export default function RoomForm() {
     if (room) {
       form.reset({
         description: room.description,
-        capacity: room.capacity,
         active: room.active,
       });
     }
@@ -53,7 +51,6 @@ export default function RoomForm() {
       }
       return roomService.create({
         description: data.description,
-        capacity: data.capacity,
         active: data.active,
       });
     },
@@ -104,25 +101,6 @@ export default function RoomForm() {
                       <Input
                         placeholder={t("rooms.fields.descriptionPlaceholder")}
                         {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="capacity"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t("rooms.fields.capacity")}</FormLabel>
-                    <FormControl>
-                      <Input
-                        type="number"
-                        placeholder={t("rooms.fields.capacityPlaceholder")}
-                        {...field}
-                        onChange={(e) => field.onChange(parseInt(e.target.value) || 0)}
                       />
                     </FormControl>
                     <FormMessage />

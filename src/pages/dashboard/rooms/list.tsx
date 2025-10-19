@@ -90,7 +90,6 @@ export default function RoomsList() {
               <TableHeader>
                 <TableRow>
                   <TableHead>{t("rooms.fields.description")}</TableHead>
-                  <TableHead className="text-center">{t("rooms.fields.capacity")}</TableHead>
                   <TableHead className="text-center">{t("common.active")}</TableHead>
                   <TableHead className="text-right">{t("common.actions")}</TableHead>
                 </TableRow>
@@ -99,7 +98,6 @@ export default function RoomsList() {
                 {filteredRooms.map((room) => (
                   <TableRow key={room.id}>
                     <TableCell className="font-medium">{room.description}</TableCell>
-                    <TableCell className="text-center">{room.capacity}</TableCell>
                     <TableCell className="text-center">
                       {room.active ? (
                         <Badge variant="default">{t("common.active")}</Badge>
