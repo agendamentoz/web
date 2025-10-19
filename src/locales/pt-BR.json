@@ -318,7 +318,7 @@
       "deleted": "Agendamento excluído com sucesso!",
       "error": "Erro ao salvar agendamento. Tente novamente.",
       "collision": "Este horário já está reservado para esta sala",
-      "userCollision": "Usuário já possui um agendamento neste horário",
+      "userCollision": "Este usuário não está disponível neste horário",
       "confirmDelete": "Tem certeza que deseja excluir este agendamento?"
     }
   }
