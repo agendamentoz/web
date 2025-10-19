@@ -26,6 +26,7 @@ import SupervisorsOverview from "./pages/dashboard/supervisors/index";
 import SupervisorsList from "./pages/dashboard/supervisors/list";
 import SupervisorForm from "./pages/dashboard/supervisors/form";
 import CalendarPage from "./pages/dashboard/calendar/index";
+import Account from "./pages/dashboard/Account";
 
 import { appointmentService } from "@/services/supabase/appointmentService.ts";
 import { roomService } from "@/services/supabase/roomService.ts";
@@ -88,6 +89,9 @@ const App = () => (
                   
                   {/* Calendar routes */}
                   <Route path="calendar" element={<CalendarPage />} />
+
+                  {/* Account routes */}
+                  <Route path="account" element={<Account />} />
                 </Route>
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                 <Route path="*" element={<NotFound />} />

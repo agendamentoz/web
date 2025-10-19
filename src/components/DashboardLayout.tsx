@@ -1,5 +1,5 @@
 import { LogOut } from 'lucide-react';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useNavigate } from 'react-router-dom';
 import { useTranslation } from "@/hooks/useTranslation";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
@@ -11,9 +11,14 @@ import { DashboardSidebar } from "@/components/DashboardSidebar";
 const DashboardLayout = () => {
   const { t } = useTranslation();
   const { logout, user } = useAuth();
+  const navigate = useNavigate();
 
   const handleLogout = () => {
     logout();
+  };
+
+  const handleAccountClick = () => {
+    navigate("/dashboard/account");
   };
 
   return (
@@ -33,7 +38,10 @@ const DashboardLayout = () => {
                 <div className="flex items-center space-x-4">
                   <LanguageSwitch />
                   <ThemeToggle />
-                  <span className="text-sm text-muted-foreground">
+                  <span
+                    className="text-sm text-muted-foreground cursor-pointer hover:text-foreground transition-colors"
+                    onClick={handleAccountClick}
+                  >
                     {user?.name}
                   </span>
                   <Button variant="outline" size="sm" onClick={handleLogout} className="flex items-center gap-2">
