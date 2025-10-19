@@ -5,7 +5,7 @@ import { userService } from "@/services/local/userService";
 import { useTranslation } from "@/hooks/useTranslation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from "@/components/ui/dialog";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -94,7 +94,7 @@ export default function CalendarPage() {
   });
 
   const deleteMutation = useMutation({
-    mutationFn: appointmentService.delete,
+    mutationFn: (id: string) => appointmentService.delete(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["appointments"] });
       toast.success(t("calendar.messages.deleted"));
@@ -204,6 +204,7 @@ export default function CalendarPage() {
           <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto">
             <DialogHeader>
               <DialogTitle>{t("calendar.newAppointment")}</DialogTitle>
+              <DialogDescription className="sr-only">{t("calendar.subtitle")}</DialogDescription>
             </DialogHeader>
 
             <Form {...form}>
@@ -421,6 +422,7 @@ export default function CalendarPage() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>{t("calendar.appointmentDetails")}</DialogTitle>
+            <DialogDescription className="sr-only">{t("calendar.subtitle")}</DialogDescription>
           </DialogHeader>
           {selectedAppointment && (
             <div className="space-y-4">
