@@ -68,8 +68,10 @@ export default function RoomForm() {
       toast.success(isEditing ? t("rooms.messages.updated") : t("rooms.messages.created"));
       navigate("/dashboard/rooms");
     },
-    onError: () => {
-      toast.error(t("rooms.messages.error"));
+    onError: (error: any) => {
+      console.error("Erro ao salvar sala:", error);
+      const errorMessage = error?.message || t("rooms.messages.error");
+      toast.error(errorMessage);
     },
   });
 
