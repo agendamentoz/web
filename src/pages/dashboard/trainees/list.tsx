@@ -3,7 +3,7 @@ import { getService } from "@/services";
 import { UserService } from "@/types/services";
 import { useTranslation } from "@/hooks/useTranslation";
 
-const userService = getService('user') as UserService;
+const userService = getService("user") as UserService;
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Link, useNavigate } from "react-router-dom";
@@ -49,9 +49,10 @@ export default function TraineesList() {
     },
   });
 
-  const filteredTrainees = trainees.filter((trainee) =>
-    trainee.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    trainee.email.toLowerCase().includes(searchTerm.toLowerCase())
+  const filteredTrainees = trainees.filter(
+    (trainee) =>
+      trainee.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      trainee.email.toLowerCase().includes(searchTerm.toLowerCase()),
   );
 
   return (
@@ -72,7 +73,7 @@ export default function TraineesList() {
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
-          <Link to="../new">
+          <Link to="/dashboard/trainees/new">
             <Button>
               <Plus className="mr-2 h-4 w-4" />
               {t("trainees.addNew")}
@@ -114,18 +115,10 @@ export default function TraineesList() {
                     </TableCell>
                     <TableCell className="text-right">
                       <div className="flex justify-end gap-2">
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => navigate(`../${trainee.id}`)}
-                        >
+                        <Button variant="ghost" size="sm" onClick={() => navigate(`../${trainee.id}`)}>
                           <Pencil className="h-4 w-4" />
                         </Button>
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => setDeleteId(trainee.id)}
-                        >
+                        <Button variant="ghost" size="sm" onClick={() => setDeleteId(trainee.id)}>
                           <Trash2 className="h-4 w-4 text-destructive" />
                         </Button>
                       </div>
@@ -142,9 +135,7 @@ export default function TraineesList() {
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>{t("users.messages.confirmDelete")}</AlertDialogTitle>
-            <AlertDialogDescription>
-              {t("messages.confirmDelete")}
-            </AlertDialogDescription>
+            <AlertDialogDescription>{t("messages.confirmDelete")}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
