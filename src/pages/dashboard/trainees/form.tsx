@@ -67,7 +67,7 @@ export default function TraineeForm() {
   };
 
   useEffect(() => {
-    if (user) {
+    if (user && supervisors.length > 0) {
       const [userPart, domainPart] = user.email.split("@");
       setEmailUser(userPart);
       setEmailDomain("@" + domainPart);
@@ -80,11 +80,11 @@ export default function TraineeForm() {
         confirmPassword: "",
         supervisorId: user.user_id,
       });
-    } else {
+    } else if (!user) {
       // Initialize email field on mount for validation
       form.setValue("email", emailUser + emailDomain);
     }
-  }, [user, form, emailUser, emailDomain]);
+  }, [user, supervisors, form]);
 
   const mutation = useMutation({
     mutationFn: async (data: UserFormData) => {
