@@ -81,9 +81,9 @@ export default function CalendarPage() {
 
   // Get unavailable time slots based on selected room and date/day
   const unavailableTimeSlots = useMemo(() => {
-    if (!selectedRoomId) return new Set<string>();
+    if (!selectedRoomId) return new Map<string, string>();
     
-    const unavailable = new Set<string>();
+    const unavailable = new Map<string, string>();
     
     // Helper function to get all slots occupied by an appointment (1 hour = 2 slots of 30 min)
     const getOccupiedSlots = (startTime: string): string[] => {
@@ -108,12 +108,14 @@ export default function CalendarPage() {
       
       // Check non-recurring appointment against specific date
       if (recurrenceValue === "none" && selectedDate && selectedDate.trim() !== "" && apt.recurrence === "none" && apt.date === selectedDate) {
-        occupiedSlots.forEach(slot => unavailable.add(slot));
+        const formattedDate = format(parse(apt.date, 'yyyy-MM-dd', new Date()), 'dd/MM/yyyy');
+        occupiedSlots.forEach(slot => unavailable.set(slot, formattedDate));
       }
       
       // Check recurring appointment against selected day of week
       if (recurrenceValue !== "none" && selectedDayOfWeek !== undefined && apt.recurrence !== "none" && apt.dayOfWeek === selectedDayOfWeek) {
-        occupiedSlots.forEach(slot => unavailable.add(slot));
+        const recurrenceText = apt.recurrence === "weekly" ? "Semanal" : "Quinzenal";
+        occupiedSlots.forEach(slot => unavailable.set(slot, recurrenceText));
       }
       
       // Check if a recurring appointment conflicts with a specific date
@@ -122,7 +124,8 @@ export default function CalendarPage() {
         const recurringStartDate = parse(apt.startDate, 'yyyy-MM-dd', new Date());
         
         if (appointmentDate >= recurringStartDate && appointmentDate.getDay() === apt.dayOfWeek) {
-          occupiedSlots.forEach(slot => unavailable.add(slot));
+          const recurrenceText = apt.recurrence === "weekly" ? "Semanal" : "Quinzenal";
+          occupiedSlots.forEach(slot => unavailable.set(slot, recurrenceText));
         }
       }
       
@@ -132,7 +135,8 @@ export default function CalendarPage() {
         const newRecurringStartDate = parse(selectedStartDate, 'yyyy-MM-dd', new Date());
         
         if (existingDate >= newRecurringStartDate && existingDate.getDay() === selectedDayOfWeek) {
-          occupiedSlots.forEach(slot => unavailable.add(slot));
+          const formattedDate = format(existingDate, 'dd/MM/yyyy');
+          occupiedSlots.forEach(slot => unavailable.set(slot, formattedDate));
         }
       }
     });
@@ -431,14 +435,14 @@ export default function CalendarPage() {
                         </FormControl>
                         <SelectContent>
                           {timeSlots.map((time) => {
-                            const isUnavailable = unavailableTimeSlots.has(time);
+                            const occupiedInfo = unavailableTimeSlots.get(time);
                             return (
                               <SelectItem 
                                 key={time} 
                                 value={time}
-                                disabled={isUnavailable}
+                                disabled={!!occupiedInfo}
                               >
-                                {time} {isUnavailable ? "(Ocupado)" : ""}
+                                {time} {occupiedInfo ? `(${occupiedInfo})` : ""}
                               </SelectItem>
                             );
                           })}
