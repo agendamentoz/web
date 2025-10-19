@@ -547,14 +547,16 @@ export default function CalendarPage() {
               const apt = arg.event.extendedProps.appointment;
               const room = rooms.find(r => r.id === apt.roomId);
               const roomColor = room?.color || '#3b82f6';
+              const isNonRecurring = apt.recurrence === "none";
               
               return (
                 <div 
-                  className={`p-1 ${isMobile ? 'text-sm' : 'text-xs'} h-full w-full`}
+                  className={`p-1 ${isMobile ? 'text-sm' : 'text-xs'} h-full w-full ${isNonRecurring ? 'animate-pulse' : ''}`}
                   style={{ 
                     backgroundColor: roomColor,
                     color: '#fff',
-                    filter: 'brightness(0.9)'
+                    filter: 'brightness(0.9)',
+                    boxShadow: isNonRecurring ? `0 0 10px ${roomColor}` : 'none'
                   }}
                 >
                   <div className="font-medium truncate">{arg.event.title}</div>
