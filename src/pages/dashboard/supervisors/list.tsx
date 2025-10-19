@@ -7,7 +7,8 @@ const userService = getService('user') as UserService;
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Link, useNavigate } from "react-router-dom";
-import { Plus, Search, Pencil, Trash2 } from "lucide-react";
+import { Plus, Search, Pencil, Trash2, UserCheck } from "lucide-react";
+import { EmptyState } from "@/components/shared/EmptyState";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
@@ -88,7 +89,15 @@ export default function SupervisorsList() {
           {isLoading ? (
             <p className="text-center text-muted-foreground">{t("common.loading")}</p>
           ) : filteredSupervisors.length === 0 ? (
-            <p className="text-center text-muted-foreground">{t("common.noData")}</p>
+            <EmptyState
+              icon={UserCheck}
+              title={t("supervisors.noSupervisors")}
+              description={t("supervisors.noSupervisorsDescription")}
+              action={{
+                label: t("supervisors.addNew"),
+                onClick: () => navigate("../new"),
+              }}
+            />
           ) : (
             <Table>
               <TableHeader>

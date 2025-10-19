@@ -206,6 +206,8 @@
     "recent": "Recent Rooms",
     "addNew": "New Room",
     "viewAll": "View All",
+    "noRooms": "No rooms registered",
+    "noRoomsDescription": "Start by adding your first room to the system",
     "fields": {
       "description": "Description",
       "descriptionPlaceholder": "Ex: Main Conference Room",
@@ -238,17 +240,17 @@
     "recent": "Recent Trainees",
     "addNew": "New Trainee",
     "viewAll": "View All",
-    "emptyState": {
-      "title": "No trainees yet",
-      "description": "Start by adding your first trainee to the system"
-    }
+    "noTrainees": "No trainees registered",
+    "noTraineesDescription": "Start by adding your first trainee to the system"
   },
   "supervisors": {
     "title": "Supervisors",
     "subtitle": "Manage supervisors registered in the system",
     "recent": "Recent Supervisors",
     "addNew": "New Supervisor",
-    "viewAll": "View All"
+    "viewAll": "View All",
+    "noSupervisors": "No supervisors registered",
+    "noSupervisorsDescription": "Start by adding your first supervisor to the system"
   },
   "users": {
     "fields": {

@@ -206,6 +206,8 @@
     "recent": "Salas Recentes",
     "addNew": "Nova Sala",
     "viewAll": "Ver Todos",
+    "noRooms": "Nenhuma sala cadastrada",
+    "noRoomsDescription": "Comece adicionando sua primeira sala ao sistema",
     "fields": {
       "description": "Descrição",
       "descriptionPlaceholder": "Ex: Sala de Reuniões Principal",
@@ -238,17 +240,17 @@
     "recent": "Estagiários Recentes",
     "addNew": "Novo Estagiário",
     "viewAll": "Ver Todos",
-    "emptyState": {
-      "title": "Nenhum estagiário cadastrado",
-      "description": "Comece adicionando seu primeiro estagiário ao sistema"
-    }
+    "noTrainees": "Nenhum estagiário cadastrado",
+    "noTraineesDescription": "Comece adicionando seu primeiro estagiário ao sistema"
   },
   "supervisors": {
     "title": "Supervisores",
     "subtitle": "Gerencie os supervisores cadastrados no sistema",
     "recent": "Supervisores Recentes",
     "addNew": "Novo Supervisor",
-    "viewAll": "Ver Todos"
+    "viewAll": "Ver Todos",
+    "noSupervisors": "Nenhum supervisor cadastrado",
+    "noSupervisorsDescription": "Comece adicionando seu primeiro supervisor ao sistema"
   },
   "users": {
     "fields": {
