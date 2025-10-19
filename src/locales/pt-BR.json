@@ -52,7 +52,7 @@
     },
     "dashboard": {
       "title": "Dashboard",
-      "quickCreate": "Criação Rápida",
+      "quickCreate": "Agendar",
       "welcome": "Bem-vindo ao Sistema de Gestão Financeira",
       "totalRevenue": "Receita Total",
       "newCustomers": "Novos Clientes",
@@ -149,7 +149,7 @@
       "namePlaceholder": "Ex: Casa da Praia",
       "address": "Endereço",
       "addressPlaceholder": "Ex: Rua das Flores, 123",
-      "city": "Cidade", 
+      "city": "Cidade",
       "cityPlaceholder": "Ex: São Paulo",
       "state": "Estado",
       "zipCode": "CEP",
