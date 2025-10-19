@@ -30,8 +30,8 @@ const DashboardHome = () => {
       color: "text-green-600 dark:text-green-400"
     },
     {
-      title: "Residentes",
-      description: "Cadastre e acompanhe residentes",
+      title: "Estagiários",
+      description: "Cadastre e acompanhe os estagiários",
       icon: Users,
       href: "/dashboard/trainees",
       color: "text-orange-600 dark:text-orange-400"
