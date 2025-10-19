@@ -234,7 +234,11 @@
     "subtitle": "Gerencie os estagiários cadastrados no sistema",
     "recent": "Estagiários Recentes",
     "addNew": "Novo Estagiário",
-    "viewAll": "Ver Todos"
+    "viewAll": "Ver Todos",
+    "emptyState": {
+      "title": "Nenhum estagiário cadastrado",
+      "description": "Comece adicionando seu primeiro estagiário ao sistema"
+    }
   },
   "supervisors": {
     "title": "Supervisores",

@@ -234,7 +234,11 @@
     "subtitle": "Manage trainees registered in the system",
     "recent": "Recent Trainees",
     "addNew": "New Trainee",
-    "viewAll": "View All"
+    "viewAll": "View All",
+    "emptyState": {
+      "title": "No trainees yet",
+      "description": "Start by adding your first trainee to the system"
+    }
   },
   "supervisors": {
     "title": "Supervisors",
