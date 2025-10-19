@@ -1,5 +1,4 @@
 import { supabase } from "@/integrations/supabase/client";
-import { supabaseAdmin } from "@/integrations/supabase/admin";
 import { User, UserProfile } from "@/types/user";
 
 export const userService = {
@@ -119,76 +118,28 @@ export const userService = {
   },
 
   async create(data: Omit<User, "id" | "createdAt" | "updatedAt">): Promise<User> {
-    // First, create user in auth.users using admin client
-    const { data: authData, error: authError } = await supabaseAdmin.auth.admin.createUser({
-      email: data.email,
-      password: data.password || crypto.randomUUID(), // Generate random password if not provided
-      email_confirm: true,
-      user_metadata: {
+    // Delegate secure creation to Edge Function using service role
+    const { data: fnData, error: fnError } = await supabase.functions.invoke('create-user', {
+      body: {
+        email: data.email,
+        password: data.password,
         name: data.name,
+        active: data.active,
+        profiles: data.profiles,
       },
     });
-    
-    if (authError || !authData.user) {
-      console.error("Error creating auth user:", authError);
-      throw new Error(`Database error creating new user: ${authError?.message || 'Unknown error'}`);
+
+    if (fnError || !fnData) {
+      console.error('Edge function error:', fnError);
+      throw new Error('Failed to create user');
     }
-    
-    // The trigger will auto-create the user in public.users
-    // Wait a moment for the trigger to complete
-    await new Promise(resolve => setTimeout(resolve, 100));
-    
-    // Get the created user from public.users
-    const { data: publicUser, error: getUserError } = await supabase
-      .from('users')
-      .select('*')
-      .eq('user_id', authData.user.id)
-      .single();
-    
-    if (getUserError || !publicUser) {
-      console.error("Error fetching created user:", getUserError);
-      // Cleanup auth user if public user creation failed
-      await supabaseAdmin.auth.admin.deleteUser(authData.user.id);
-      throw new Error("Failed to create user in database");
+
+    if (fnData.error) {
+      console.error('Create user error:', fnData.error);
+      throw new Error(`Failed to create user: ${fnData.error}`);
     }
-    
-    // Update active status if needed
-    if (data.active !== true) {
-      await supabase
-        .from('users')
-        .update({ active: data.active })
-        .eq('id', publicUser.id);
-    }
-    
-    // Create user roles
-    if (data.profiles && data.profiles.length > 0) {
-      const rolesToInsert = data.profiles.map(profile => ({
-        user_id: publicUser.id,
-        role: profile,
-      }));
-      
-      const { error: rolesError } = await supabase
-        .from('user_roles')
-        .insert(rolesToInsert);
-      
-      if (rolesError) {
-        console.error("Error creating user roles:", rolesError);
-        // Rollback: delete both auth and public users
-        await supabaseAdmin.auth.admin.deleteUser(authData.user.id);
-        await supabase.from('users').delete().eq('id', publicUser.id);
-        throw new Error("Failed to create user roles");
-      }
-    }
-    
-    return {
-      id: publicUser.id,
-      name: publicUser.name,
-      email: publicUser.email,
-      active: data.active,
-      profiles: data.profiles,
-      createdAt: publicUser.created_at,
-      updatedAt: publicUser.updated_at,
-    };
+
+    return fnData.user as User;
   },
 
   async update(id: string, data: Partial<User>): Promise<User> {
