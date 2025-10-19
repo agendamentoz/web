@@ -127,8 +127,11 @@ All colors MUST be HSL.
 
 .fc .fc-event-main {
   border: none !important;
-  border-radius: 4px;
   box-shadow: none;
+}
+
+.fc .fc-event-main > div {
+  border-radius: 4px;
 }
 
 .fc .fc-event:hover {
