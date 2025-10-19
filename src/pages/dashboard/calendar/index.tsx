@@ -26,7 +26,7 @@ import { ptBR } from "date-fns/locale";
 import { Trash2 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
-import FormAppointment from "./form-appointment.tsx";
+import FormAppointment from "./form-appointment";
 
 export default function CalendarPage () {
   const appointmentService = getService("appointment") as AppointmentService;

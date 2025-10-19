@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { format, nextDay, parse } from "date-fns";
@@ -25,6 +25,8 @@ import { User } from "@/types/user";
 import { AppointmentWithDetails } from "@/types/appointment";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
+import { useAuth } from "@/contexts/AuthContext";
+import { useUserRole } from "@/hooks/useUserRole";
 
 interface FormAppointmentProps {
   rooms: Room[];
@@ -37,6 +39,8 @@ export default function FormAppointment ({ rooms, users, appointments }: FormApp
   const appointmentService = getService("appointment") as AppointmentService;
   const queryClient = useQueryClient();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const { user } = useAuth();
+  const { isTrainee } = useUserRole();
 
   // Generate time slots from 08:00 to 18:00 with 30-minute intervals
   const timeSlots = useMemo(() => {
@@ -54,7 +58,7 @@ export default function FormAppointment ({ rooms, users, appointments }: FormApp
     resolver: zodResolver(createAppointmentSchema()),
     defaultValues: {
       roomId: "",
-      userId: "",
+      userId: isTrainee && user?.id ? user.id : "",
       date: "",
       dayOfWeek: undefined,
       startTime: "",
@@ -62,6 +66,12 @@ export default function FormAppointment ({ rooms, users, appointments }: FormApp
       startDate: "",
     },
   });
+
+  useEffect(() => {
+    if (isTrainee && user?.id) {
+      form.setValue("userId", user.id, { shouldValidate: true });
+    }
+  }, [isTrainee, user?.id, form]);
 
   const recurrenceValue = form.watch("recurrence");
   const selectedRoomId = form.watch("roomId");
@@ -199,7 +209,15 @@ export default function FormAppointment ({ rooms, users, appointments }: FormApp
       queryClient.invalidateQueries({ queryKey: ["appointments"] });
       toast.success(t("calendar.messages.created"));
       setIsDialogOpen(false);
-      form.reset();
+      form.reset({
+        roomId: "",
+        userId: isTrainee && user?.id ? user.id : "",
+        date: "",
+        dayOfWeek: undefined,
+        startTime: "",
+        recurrence: "none",
+        startDate: "",
+      });
     },
     onError: (error: Error) => {
       console.error("Create mutation error:", error);
@@ -272,38 +290,40 @@ export default function FormAppointment ({ rooms, users, appointments }: FormApp
               )}
             />
 
-            <FormField
-              control={form.control}
-              name="userId"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>{t("calendar.fields.user")}</FormLabel>
-                  <Select
-                    onValueChange={field.onChange}
-                    value={field.value}
-                  >
-                    <FormControl>
-                      <SelectTrigger>
-                        <SelectValue placeholder={t("calendar.fields.userPlaceholder")} />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      {users
-                        .filter((u) => u.active)
-                        .map((user) => (
-                          <SelectItem
-                            key={user.id}
-                            value={user.id}
-                          >
-                            {user.name} ({user.email})
-                          </SelectItem>
-                        ))}
-                    </SelectContent>
-                  </Select>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+            {!isTrainee && (
+              <FormField
+                control={form.control}
+                name="userId"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t("calendar.fields.user")}</FormLabel>
+                    <Select
+                      onValueChange={field.onChange}
+                      value={field.value}
+                    >
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder={t("calendar.fields.userPlaceholder")} />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {users
+                          .filter((u) => u.active)
+                          .map((user) => (
+                            <SelectItem
+                              key={user.id}
+                              value={user.id}
+                            >
+                              {user.name} ({user.email})
+                            </SelectItem>
+                          ))}
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            )}
 
             <FormField
               control={form.control}
@@ -449,7 +469,15 @@ export default function FormAppointment ({ rooms, users, appointments }: FormApp
                 variant="outline"
                 onClick={() => {
                   setIsDialogOpen(false);
-                  form.reset();
+                  form.reset({
+                    roomId: "",
+                    userId: isTrainee && user?.id ? user.id : "",
+                    date: "",
+                    dayOfWeek: undefined,
+                    startTime: "",
+                    recurrence: "none",
+                    startDate: "",
+                  });
                 }}
               >
                 {t("common.cancel")}
