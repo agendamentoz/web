@@ -9,6 +9,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { LanguageSwitch } from "@/components/shared/LanguageSwitch";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import { Eye, EyeOff } from "lucide-react";
+
 const Login = () => {
   const { t } = useTranslation();
   const { login, isAuthenticated, isLoading } = useAuth();
@@ -17,24 +18,29 @@ const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
   const [error, setError] = useState("");
+
   if (isAuthenticated) {
     return <Navigate to="/dashboard" replace />;
   }
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+
     try {
       await login(email, password);
-    } catch (err) {
-      setError(t("pages.auth.invalidCredentials"));
+    } catch (err: any) {
+      setError(err.message || t("pages.auth.invalidCredentials"));
     }
   };
+
   return (
     <div className="container relative min-h-screen flex-col items-center justify-center grid lg:max-w-none lg:grid-cols-2 lg:px-0">
       <div className="absolute top-4 right-4 z-10 flex items-center gap-2">
         <ThemeToggle />
         <LanguageSwitch />
       </div>
+
       <div className="relative hidden h-full flex-col bg-muted p-10 text-white lg:flex dark:border-r">
         <div className="absolute inset-0 bg-zinc-900" />
 
@@ -42,12 +48,14 @@ const Login = () => {
           <blockquote className="space-y-2"></blockquote>
         </div>
       </div>
+
       <div className="lg:p-8">
         <div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[350px]">
           <div className="flex flex-col space-y-2 text-center">
             <h1 className="text-2xl font-semibold tracking-tight">{t("pages.auth.signInToContinue")}</h1>
             <p className="text-sm text-muted-foreground">{t("pages.auth.enterEmailPassword")}</p>
           </div>
+
           <div className="grid gap-6">
             <form onSubmit={handleSubmit}>
               <div className="grid gap-2">
@@ -123,4 +131,5 @@ const Login = () => {
     </div>
   );
 };
+
 export default Login;

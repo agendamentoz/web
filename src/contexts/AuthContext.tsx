@@ -1,17 +1,14 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
-import { getService } from "@/services";
-import { AuthService } from "@/types/services";
-import { User } from "@/services/supabase/authService";
-
-const authService = getService('auth') as AuthService;
+import { authService } from "@/services/supabase/authService";
+import type { User } from "@/services/supabase/authService";
 
 interface AuthContextType {
   user: User | null;
   isAuthenticated: boolean;
   isLoading: boolean;
   login: (email: string, password: string) => Promise<void>;
-  logout: () => void;
+  logout: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -25,7 +22,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
   const [isLoading, setIsLoading] = useState(true);
   const navigate = useNavigate();
 
-  // Check for existing authentication on mount and listen to auth changes
+  // Check for existing authentication on mount
   useEffect(() => {
     const checkAuth = async () => {
       try {
@@ -33,6 +30,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
         setUser(currentUser);
       } catch (error) {
         console.error("Auth check error:", error);
+        setUser(null);
       } finally {
         setIsLoading(false);
       }
@@ -40,18 +38,15 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
 
     checkAuth();
 
-    // Listen to auth state changes
+    // Set up auth state listener
     const { data: { subscription } } = authService.onAuthStateChange((user) => {
       setUser(user);
-      if (!user && window.location.pathname !== "/") {
-        navigate("/");
-      }
     });
 
     return () => {
       subscription.unsubscribe();
     };
-  }, [navigate]);
+  }, []);
 
   const login = async (email: string, password: string) => {
     setIsLoading(true);

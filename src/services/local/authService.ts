@@ -15,7 +15,7 @@ const MOCK_CREDENTIALS = {
 };
 
 // Mock authentication service
-export const authService = {
+export const localAuthService = {
   login: async (email: string, password: string): Promise<LoginResponse> => {
     // Simulate API delay
     await new Promise(resolve => setTimeout(resolve, 1000));
