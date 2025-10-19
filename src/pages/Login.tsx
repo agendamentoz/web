@@ -81,7 +81,7 @@ const Login = () => {
                       className="flex-1"
                     />
                     <Select value={emailDomain} onValueChange={setEmailDomain} disabled={isLoading}>
-                      <SelectTrigger className="w-[220px]">
+                      <SelectTrigger className="w-[190px]">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent className="bg-background z-50">
