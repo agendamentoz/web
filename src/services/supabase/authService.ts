@@ -15,13 +15,11 @@ export interface LoginResponse {
 }
 
 export const authService = {
-  login: async (email: string, password: string): Promise<LoginResponse> => {
+  login: async (email: string, password: string, rememberMe: boolean = true): Promise<LoginResponse> => {
     // Sign in with Supabase Auth
     const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
       email,
       password,
-    }, {
-      storage: rememberMe ? localStorage : sessionStorage,
     });
 
     if (authError) {
