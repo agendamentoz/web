@@ -54,7 +54,13 @@ const Login = () => {
         <div className="absolute inset-0 bg-zinc-900" />
 
         <div className="relative z-20 mt-auto">
-          <blockquote className="space-y-2"></blockquote>
+          <blockquote className="space-y-2">
+            <img
+              src="/estacio.png"
+              alt="logo"
+              style={{ width: "auto", height: "100px" }}
+            />
+          </blockquote>
         </div>
       </div>
 
