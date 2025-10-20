@@ -1,5 +1,5 @@
-import estacioLogo from "/estacio.png";
 import { LanguageSwitch } from "@/components/shared/LanguageSwitch";
+import { Logo } from "@/components/shared/Logo.tsx";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -48,22 +48,18 @@ const Login = () => {
   };
 
   return (
-    <div className="container relative min-h-screen flex-col items-center justify-center grid lg:max-w-none lg:grid-cols-2 lg:px-0">
+    <div className="container relative h-screen flex-col items-center justify-center grid lg:max-w-none lg:grid-cols-2 lg:px-0">
       <div className="absolute top-4 right-4 z-10 flex items-center gap-2">
         <ThemeToggle />
         <LanguageSwitch />
       </div>
 
       <div className="relative hidden h-full flex-col bg-muted p-10 text-white lg:flex dark:border-r">
-        <div className="absolute inset-0 bg-zinc-900" />
+        <div className="absolute inset-0 bg-muted" />
 
         <div className="relative z-20 mt-auto">
-          <blockquote className="space-y-2">
-            <img
-              src={estacioLogo}
-              alt="logo"
-              style={{ width: "auto", height: "100px" }}
-            />
+          <blockquote>
+            <Logo height="100px" />
           </blockquote>
         </div>
       </div>
@@ -162,8 +158,8 @@ const Login = () => {
                   </Label>
                 </div>
                 {error && (
-                  <Alert variant="destructive">
-                    <AlertCircle className="h-4 w-4" />
+                  <Alert variant="destructive" className="animate-bounce-3">
+                    <AlertCircle className="h-4 w-4 animate-pulse" />
                     <AlertDescription className="text-center pl-0">
                       {error}
                     </AlertDescription>
