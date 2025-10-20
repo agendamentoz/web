@@ -58,11 +58,12 @@ export default function FormAppointment ({ rooms, users, appointments, open, onO
     const startHour = parseInt(startTime.split(":")[0]);
     const endHour = parseInt(endTime.split(":")[0]);
 
-    for (let hour = startHour; hour <= (endHour - 1); hour++) {
+    for (let hour = startHour; hour <= endHour; hour++) {
       slots.push(`${String(hour).padStart(2, "0")}:00`);
-      if (hour < endHour) {
-        slots.push(`${String(hour).padStart(2, "0")}:30`);
+      if (hour >= endHour - 1) {
+        break;
       }
+      slots.push(`${String(hour).padStart(2, "0")}:30`);
     }
     return slots;
   }, []);

@@ -1,3 +1,4 @@
+import Event from "@/components/shared/Event.tsx";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -10,6 +11,8 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
+import { useAuth } from "@/contexts/AuthContext";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useTranslation } from "@/hooks/useTranslation";
 import { getService } from "@/services";
@@ -20,12 +23,10 @@ import interactionPlugin from "@fullcalendar/interaction";
 import FullCalendar from "@fullcalendar/react";
 import timeGridPlugin from "@fullcalendar/timegrid";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { addDays, addWeeks, differenceInCalendarWeeks, endOfWeek, parse, startOfWeek } from "date-fns";
+import { addDays, addWeeks, differenceInCalendarWeeks, parse, startOfWeek } from "date-fns";
 import { Plus, RefreshCw } from "lucide-react";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
-import { useAuth } from "@/contexts/AuthContext";
-import { Checkbox } from "@/components/ui/checkbox";
 import FormAppointment from "./form-appointment";
 import FormInfo from "./form-info";
 
@@ -268,26 +269,15 @@ export default function CalendarPage () {
               const isNonRecurring = apt.recurrence === "none";
 
               return (
-                <div
-                  className={`py-1 px-2 rounded-sm ${isMobile ? "text-sm" : "text-xs"} h-full w-full relative`}
-                  style={{
-                    backgroundColor: roomColor,
-                    color: textColor,
-                    filter: "brightness(0.9)",
-                  }}
-                >
-                  {isNonRecurring && (
-                    <div className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full animate-pulse rainbow" />
-                  )}
-                  <div className="font-medium truncate">{arg.event.title}</div>
-                  <div className="my-0.5"></div>
-                  <div className="truncate opacity-90">
-                    {apt.userName}
-                    {apt.description && (
-                      <span className=""> | {apt.description}</span>
-                    )}
-                  </div>
-                </div>
+                <Event
+                  isMobile={isMobile}
+                  roomColor={roomColor}
+                  textColor={textColor}
+                  isNonRecurring={isNonRecurring}
+                  title={arg.event.title}
+                  userName={apt.userName}
+                  description={apt.description}
+                />
               );
             }}
             buttonText={{

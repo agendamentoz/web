@@ -1,0 +1,45 @@
+interface AppointmentEventCardProps {
+  isMobile: boolean;
+  roomColor: string;
+  textColor: string;
+  isNonRecurring: boolean;
+  title: string;
+  userName: string;
+  description?: string;
+  maxWidth?: string;
+}
+
+export default function Event (props: AppointmentEventCardProps) {
+  const {
+    isMobile,
+    roomColor,
+    textColor,
+    isNonRecurring,
+    title,
+    userName,
+    description,
+    maxWidth,
+  } = props;
+  return (
+    <div
+      className={`py-1 px-2 rounded-sm ${isMobile ? "text-sm" : "text-xs"} h-full w-full relative`}
+      style={{
+        backgroundColor: roomColor,
+        color: textColor,
+        filter: "brightness(0.9)",
+        maxWidth: maxWidth,
+      }}
+    >
+      {isNonRecurring && (
+        <div className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full animate-pulse rainbow" />
+      )}
+      <div className="font-medium truncate">{title}</div>
+      <div className="truncate opacity-90">
+        {userName}
+        {description && (
+          <span className=""> | {description}</span>
+        )}
+      </div>
+    </div>
+  );
+}

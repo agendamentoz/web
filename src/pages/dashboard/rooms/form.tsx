@@ -15,6 +15,7 @@ import { toast } from "sonner";
 
 import { useEffect } from "react";
 import { ArrowLeft } from "lucide-react";
+import Event from "@/components/shared/Event.tsx";
 
 export default function RoomForm() {
   const roomService = getService('room') as RoomService;
@@ -69,7 +70,7 @@ export default function RoomForm() {
       toast.success(isEditing ? t("rooms.messages.updated") : t("rooms.messages.created"));
       navigate("/dashboard/rooms/list");
     },
-    onError: (error: any) => {
+    onError: (error: Error) => {
       console.error("Erro ao salvar sala:", error);
       const errorMessage = error?.message || t("rooms.messages.error");
       toast.error(errorMessage);
@@ -177,25 +178,19 @@ export default function RoomForm() {
 
                 <div>
                   <FormLabel>{t("rooms.fields.preview")}</FormLabel>
-                  <Card className="mt-2 border-none shadow-none">
+                  <Card className="mt-2 border-none shadow-none max-w-[200px]">
                     <CardContent className="fc p-4">
                       <div className="fc-timegrid-event-harness fc-timegrid-event-harness-inset" style={{ position: 'relative', height: '60px' }}>
                         <div className="fc-event fc-event-start fc-event-end fc-timegrid-event fc-v-event">
                           <div className="fc-event-main">
-                            <div 
-                              className="py-1 px-2 rounded-sm text-xs h-full w-full relative"
-                              style={{ 
-                                backgroundColor: form.watch("color"), 
-                                color: form.watch("textColor"),
-                                filter: "brightness(0.9)"
-                              }}
-                            >
-                              <div className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full animate-pulse rainbow"></div>
-                              <div className="font-medium truncate">
-                                {form.watch("description") || t("rooms.fields.descriptionPlaceholder")}
-                              </div>
-                              <div className="text-[10px] opacity-90 truncate">Estagiário Exemplo</div>
-                            </div>
+                            <Event
+                              isMobile={false}
+                              roomColor={form.watch("color")}
+                              textColor={form.watch("textColor")}
+                              isNonRecurring={true}
+                              title={form.watch("description") || t("rooms.fields.descriptionPlaceholder")}
+                              userName="Estagiário Exemplo"
+                            />
                           </div>
                         </div>
                       </div>
