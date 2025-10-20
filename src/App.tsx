@@ -7,8 +7,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Suspense } from "react";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { Suspense, useEffect } from "react";
+import { BrowserRouter, Route, Routes, useNavigate } from "react-router-dom";
 import Dashboard from "./pages/Dashboard";
 import DashboardHome from "./pages/DashboardHome";
 import Login from "./pages/Login";
@@ -41,6 +41,22 @@ registerService("appointment", appointmentService);
 registerService("room", roomService);
 registerService("user", userService);
 
+const RedirectHandler = () => {
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (import.meta.env.PROD) {
+      const search = window.location.search;
+      if (search.startsWith('?/')) {
+        const path = search.slice(2).replace(/~and~/g, '&');
+        navigate(path, { replace: true });
+      }
+    }
+  }, [navigate]);
+
+  return null;
+};
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <ThemeProvider defaultTheme="system" storageKey="ui-theme">
@@ -48,8 +64,9 @@ const App = () => (
         <TooltipProvider>
           <Toaster />
           <Sonner />
-          <BrowserRouter>
-            <NavigationProgress />
+          <BrowserRouter basename={import.meta.env.PROD ? "/calendary/" : undefined}>
+          <RedirectHandler />
+          <NavigationProgress />
             <AuthProvider>
               <Routes>
                 <Route path="/" element={<Login />} />
