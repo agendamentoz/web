@@ -20,6 +20,8 @@ export const authService = {
     const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
       email,
       password,
+    }, {
+      storage: rememberMe ? localStorage : sessionStorage,
     });
 
     if (authError) {

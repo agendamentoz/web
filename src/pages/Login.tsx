@@ -23,7 +23,7 @@ const Login = () => {
   const [emailDomain, setEmailDomain] = useState("@alunos.estacio.br");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [rememberMe, setRememberMe] = useState(false);
+  const [rememberMe, setRememberMe] = useState(true);
   const [error, setError] = useState("");
 
   if (isAuthenticated) {
@@ -39,7 +39,7 @@ const Login = () => {
 
     try {
       const fullEmail = emailUser + emailDomain;
-      await login(fullEmail, password);
+      await login(fullEmail, password, rememberMe);
     } catch (err: unknown) {
       const errorMessage = t("pages.auth.loginFailed");
       setError(errorMessage);
