@@ -177,8 +177,8 @@ export default function RoomForm() {
 
                 <div>
                   <FormLabel>{t("rooms.fields.preview")}</FormLabel>
-                  <Card className="mt-2">
-                    <CardContent className="p-4">
+                  <Card className="mt-2 border-none shadow-none">
+                    <CardContent className="fc p-4">
                       <div className="fc-timegrid-event-harness fc-timegrid-event-harness-inset" style={{ position: 'relative', height: '60px' }}>
                         <div className="fc-event fc-event-start fc-event-end fc-timegrid-event fc-v-event">
                           <div className="fc-event-main">

@@ -362,6 +362,7 @@
       "userCollision": "Você já agendou outra sala para este horário",
       "confirmDelete": "Tem certeza que deseja excluir este agendamento?"
     },
+    "myAppointments": "Meus Agendamentos",
     "prompts": {
       "finishDate": "Qual será a última data? (AAAA-MM-DD)",
       "invalidDate": "Data inválida. Use o formato AAAA-MM-DD."

@@ -24,6 +24,8 @@ import { addDays, addWeeks, differenceInCalendarWeeks, endOfWeek, parse, startOf
 import { Plus, RefreshCw } from "lucide-react";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
+import { useAuth } from "@/contexts/AuthContext";
+import { Checkbox } from "@/components/ui/checkbox";
 import FormAppointment from "./form-appointment";
 import FormInfo from "./form-info";
 
@@ -43,11 +45,13 @@ export default function CalendarPage () {
   }, []);
 
   const { t } = useTranslation();
+  const { user } = useAuth();
   const isMobile = useIsMobile();
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [selectedAppointment, setSelectedAppointment] = useState<(typeof appointments)[0] | null>(null);
   const [selectedOccurrenceDate, setSelectedOccurrenceDate] = useState<string | null>(null);
   const [openForm, setOpenForm] = useState<boolean>(false);
+  const [showOnlyMyAppointments, setShowOnlyMyAppointments] = useState<boolean>(false);
 
   const { data: appointments = [], refetch } = useQuery({
     queryKey: ["appointments"],
@@ -83,7 +87,12 @@ export default function CalendarPage () {
     const today = new Date();
     const weekStart = startOfWeek(today, { weekStartsOn: 1 });
 
-    appointments.forEach((apt) => {
+    // Filter appointments if showing only user's appointments
+    const filteredAppointments = showOnlyMyAppointments && user?.id
+      ? appointments.filter(apt => apt.userId === user.id)
+      : appointments;
+
+    filteredAppointments.forEach((apt) => {
       if (apt.recurrence === "none" && apt.date) {
         // Single event - parse date as a local timezone to avoid timezone issues
         const [year, month, day] = apt.date.split("-").map(Number);
@@ -148,7 +157,7 @@ export default function CalendarPage () {
     });
 
     return result;
-  }, [appointments]);
+  }, [appointments, showOnlyMyAppointments, user?.id]);
 
   const handleEventClick = (clickInfo: EventClickArg) => {
     const apt = clickInfo.event.extendedProps.appointment;
@@ -165,7 +174,20 @@ export default function CalendarPage () {
           <p className="text-muted-foreground">{t("calendar.subtitle")}</p>
         </div>
 
-        <div className="flex gap-2">
+        <div className="flex gap-4 items-center">
+          <div className="flex items-center gap-2">
+            <Checkbox
+              id="my-appointments"
+              checked={showOnlyMyAppointments}
+              onCheckedChange={(checked) => setShowOnlyMyAppointments(checked as boolean)}
+            />
+            <label
+              htmlFor="my-appointments"
+              className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer"
+            >
+              {t("calendar.myAppointments")}
+            </label>
+          </div>
           <Button
             variant="ghost"
             onClick={() => {

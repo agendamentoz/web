@@ -359,8 +359,9 @@
     "error": "Error saving appointment. Please try again.",
     "collision": "This time slot is already booked for this room",
     "userCollision": "This user is not available at this time",
-      "confirmDelete": "Are you sure you want to delete this appointment?"
+    "confirmDelete": "Are you sure you want to delete this appointment?"
     },
+    "myAppointments": "My Appointments",
     "prompts": {
     "finishDate": "What will be the last date? (YYYY-MM-DD)",
     "invalidDate": "Invalid date. Use format YYYY-MM-DD."
