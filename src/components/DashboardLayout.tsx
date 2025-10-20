@@ -1,3 +1,4 @@
+import { Logo } from "@/components/shared/Logo.tsx";
 import { LogOut } from 'lucide-react';
 import { Outlet, useNavigate } from 'react-router-dom';
 import { useTranslation } from "@/hooks/useTranslation";
@@ -33,7 +34,9 @@ const DashboardLayout = () => {
               <SidebarTrigger />
               <div className="flex items-center justify-between w-full">
                 <div className="flex items-center space-x-2">
-                  &nbsp;
+                  <div className="hidden md:block">
+                    <Logo height="30px" />
+                  </div>
                 </div>
                 <div className="flex items-center space-x-4">
                   <LanguageSwitch />
