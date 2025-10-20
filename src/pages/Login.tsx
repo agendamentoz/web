@@ -19,9 +19,14 @@ const ALLOWED_DOMAINS = ["@alunos.estacio.br", "@professor.estacio.br", "@estaci
 const Login = () => {
   const { t } = useTranslation();
   const { login, isAuthenticated, isLoading } = useAuth();
-  const [emailUser, setEmailUser] = useState("");
-  const [emailDomain, setEmailDomain] = useState("@alunos.estacio.br");
-  const [password, setPassword] = useState("");
+
+  const devUsername = import.meta.env.VITE_DEV_USERNAME;
+  const devDomain = import.meta.env.VITE_DEV_DOMAIN;
+  const devPassword = import.meta.env.VITE_DEV_PASSWORD;
+
+  const [emailUser, setEmailUser] = useState(devUsername || "");
+  const [emailDomain, setEmailDomain] = useState(devDomain || "@alunos.estacio.br");
+  const [password, setPassword] = useState(devPassword || "");
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
   const [error, setError] = useState("");
