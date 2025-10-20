@@ -1,16 +1,16 @@
-import { supabase } from "@/integrations/supabase/client";
+import { connect } from "@/integrations/supabase/client";
 import { User, UserProfile } from "@/types/user";
 
 export const userService = {
   async list(options?: { limit?: number; profile?: UserProfile }): Promise<User[]> {
-    let query = supabase
+    let query = connect()
       .from('users')
       .select('*')
       .order('created_at', { ascending: false });
     
     // Filter by profile will need to join with user_roles
     if (options?.profile) {
-      const { data: userRoles } = await supabase
+      const { data: userRoles } = await connect()
         .from('user_roles')
         .select('user_id')
         .eq('role', options.profile);
@@ -35,7 +35,7 @@ export const userService = {
     // Get profiles for each user
     const usersWithProfiles = await Promise.all(
       (data || []).map(async (user) => {
-        const { data: roles } = await supabase
+        const { data: roles } = await connect()
           .from('user_roles')
           .select('role')
           .eq('user_id', user.id);
@@ -58,7 +58,7 @@ export const userService = {
   },
 
   async getById(id: string): Promise<User | null> {
-    const { data, error } = await supabase
+    const { data, error } = await connect()
       .from('users')
       .select('*')
       .eq('id', id)
@@ -72,7 +72,7 @@ export const userService = {
     if (!data) return null;
     
     // Get profiles for the user
-    const { data: roles } = await supabase
+    const { data: roles } = await connect()
       .from('user_roles')
       .select('role')
       .eq('user_id', data.id);
@@ -82,7 +82,7 @@ export const userService = {
     name: data.name,
     email: data.email,
     active: data.active,
-    user_id: data.user_id,
+    userId: data.user_id,
     nickname: data.nickname,
     profiles: (roles || []).map(r => r.role as UserProfile),
     createdAt: data.created_at,
@@ -91,7 +91,7 @@ export const userService = {
   },
 
   async getByEmail(email: string): Promise<User | null> {
-    const { data, error } = await supabase
+    const { data, error } = await connect()
       .from('users')
       .select('*')
       .eq('email', email)
@@ -105,7 +105,7 @@ export const userService = {
     if (!data) return null;
     
     // Get profiles for the user
-    const { data: roles } = await supabase
+    const { data: roles } = await connect()
       .from('user_roles')
       .select('role')
       .eq('user_id', data.id);
@@ -115,7 +115,7 @@ export const userService = {
     name: data.name,
     email: data.email,
     active: data.active,
-    user_id: data.user_id,
+    userId: data.user_id,
     nickname: data.nickname,
     profiles: (roles || []).map(r => r.role as UserProfile),
     createdAt: data.created_at,
@@ -125,14 +125,14 @@ export const userService = {
 
   async create(data: Omit<User, "id" | "createdAt" | "updatedAt">): Promise<User> {
     // Delegate secure creation to Edge Function using service role
-    const { data: fnData, error: fnError } = await supabase.functions.invoke('create-user', {
+    const { data: fnData, error: fnError } = await connect().functions.invoke('create-user', {
     body: {
     email: data.email,
     password: data.password,
     name: data.name,
     active: data.active,
     profiles: data.profiles,
-    supervisorId: data.user_id,
+    supervisorId: data.userId,
       nickname: data.nickname,
       },
     });
@@ -152,14 +152,14 @@ export const userService = {
 
   async update(id: string, data: Partial<User>): Promise<User> {
     // Update user data
-    const updateData: any = {};
+    const updateData: Record<string, unknown> = {};
     if (data.name !== undefined) updateData.name = data.name;
     if (data.email !== undefined) updateData.email = data.email;
     if (data.active !== undefined) updateData.active = data.active;
-    if (data.user_id !== undefined) updateData.user_id = data.user_id;
+    if (data.userId !== undefined) updateData.user_id = data.userId;
     if (data.nickname !== undefined) updateData.nickname = data.nickname;
     
-    const { data: updatedUser, error: userError } = await supabase
+    const { data: updatedUser, error: userError } = await connect()
       .from('users')
       .update(updateData)
       .eq('id', id)
@@ -174,7 +174,7 @@ export const userService = {
     // Update profiles if provided
     if (data.profiles !== undefined) {
       // Delete existing roles
-      await supabase.from('user_roles').delete().eq('user_id', id);
+      await connect().from('user_roles').delete().eq('user_id', id);
       
       // Insert new roles
       if (data.profiles.length > 0) {
@@ -183,7 +183,7 @@ export const userService = {
           role: profile,
         }));
         
-        const { error: rolesError } = await supabase
+        const { error: rolesError } = await connect()
           .from('user_roles')
           .insert(rolesToInsert);
         
@@ -195,7 +195,7 @@ export const userService = {
     }
     
     // Get current profiles
-    const { data: roles } = await supabase
+    const { data: roles } = await connect()
       .from('user_roles')
       .select('role')
       .eq('user_id', id);
@@ -205,7 +205,7 @@ export const userService = {
     name: updatedUser.name,
     email: updatedUser.email,
     active: updatedUser.active,
-    user_id: updatedUser.user_id,
+    userId: updatedUser.user_id,
     nickname: updatedUser.nickname,
     profiles: (roles || []).map(r => r.role as UserProfile),
     createdAt: updatedUser.created_at,
@@ -226,7 +226,7 @@ export const userService = {
     }
     
     // Add the new role
-    const { error } = await supabase
+    const { error } = await connect()
       .from('user_roles')
       .insert({
         user_id: user.id,
@@ -244,10 +244,10 @@ export const userService = {
   async delete(id: string): Promise<void> {
     try {
       // Delete user roles first (CASCADE should handle this, but being explicit)
-      await supabase.from('user_roles').delete().eq('user_id', id);
+      await connect().from('user_roles').delete().eq('user_id', id);
       
       // Delete user
-      const { error } = await supabase
+      const { error } = await connect()
         .from('users')
         .delete()
         .eq('id', id);

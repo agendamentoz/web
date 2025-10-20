@@ -1,7 +1,9 @@
+import { getService } from "@/services";
+import { AuthService } from "@/types/services.ts";
+import { User } from "@/types/user.ts";
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
-import { authService } from "@/services/supabase/authService";
-import type { User } from "@/services/supabase/authService";
+
 
 interface AuthContextType {
   user: User | null;
@@ -19,6 +21,7 @@ interface AuthProviderProps {
 }
 
 export const AuthProvider = ({ children }: AuthProviderProps) => {
+  const authService = getService('auth') as AuthService
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const navigate = useNavigate();
@@ -27,8 +30,8 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
   useEffect(() => {
     const checkAuth = async () => {
       try {
-        const currentUser = await authService.getCurrentUser();
-        setUser(currentUser);
+        const user = await authService.getCurrentUser();
+        setUser(user ?? null);
       } catch (error) {
         console.error("Auth check error:", error);
         setUser(null);

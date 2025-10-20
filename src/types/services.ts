@@ -4,11 +4,11 @@ import { Room } from "./room";
 import { Appointment, AppointmentWithDetails } from "./appointment";
 
 export interface AuthService {
-  login(email: string, password: string): Promise<{ user: any; session: any }>;
+  login(email: string, password: string, remember: boolean): Promise<{ user: User; session: unknown }>;
   logout(): Promise<void>;
-  getSession(): Promise<any>;
-  getCurrentUser(): Promise<any>;
-  onAuthStateChange(callback: (user: any) => void): { data: { subscription: { unsubscribe: () => void } } };
+  getSession(): Promise<unknown>;
+  getCurrentUser(): Promise<User>;
+  onAuthStateChange(callback: (user: User) => void): { data: { subscription: { unsubscribe: () => void } } };
 }
 
 export interface ResidenceService {

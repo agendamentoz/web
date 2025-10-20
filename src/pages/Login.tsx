@@ -28,7 +28,7 @@ const Login = () => {
   const [emailDomain, setEmailDomain] = useState(devDomain || "@alunos.estacio.br");
   const [password, setPassword] = useState(devPassword || "");
   const [showPassword, setShowPassword] = useState(false);
-  const [rememberMe, setRememberMe] = useState(true);
+  const [rememberMe, setRememberMe] = useState(false);
   const [error, setError] = useState("");
 
   if (isAuthenticated) {

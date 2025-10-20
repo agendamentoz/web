@@ -81,7 +81,7 @@ export default function TraineeForm() {
         nickname: user.nickname || "",
         password: "",
         confirmPassword: "",
-        supervisorId: user.user_id,
+        supervisorId: user.userId,
       });
     } else {
       // Initialize email field on mount for validation
@@ -94,7 +94,7 @@ export default function TraineeForm() {
       if (isEditing) {
         return userService.update(id, {
           ...data,
-          user_id: data.supervisorId,
+          userId: data.supervisorId,
         });
       }
 
@@ -115,7 +115,7 @@ export default function TraineeForm() {
         password: data.password || "",
         active: data.active,
         profiles: ["trainee"],
-        user_id: data.supervisorId,
+        userId: data.supervisorId,
       });
     },
     onSuccess: () => {

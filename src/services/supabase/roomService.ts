@@ -1,9 +1,9 @@
-import { supabase } from "@/integrations/supabase/client";
+import { connect } from "@/integrations/supabase/client";
 import { Room } from "@/types/room";
 
 export const roomService = {
   async list(options?: { limit?: number }): Promise<Room[]> {
-    let query = supabase
+    let query = connect()
       .from('rooms')
       .select('*')
       .order('description', { ascending: true });
@@ -31,7 +31,7 @@ export const roomService = {
   },
 
   async getById(id: string): Promise<Room | null> {
-    const { data, error } = await supabase
+    const { data, error } = await connect()
       .from('rooms')
       .select('*')
       .eq('id', id)
@@ -56,7 +56,7 @@ export const roomService = {
   },
 
   async create(data: Omit<Room, "id" | "createdAt" | "updatedAt">): Promise<Room> {
-    const { data: newRoom, error } = await supabase
+    const { data: newRoom, error } = await connect()
       .from('rooms')
       .insert({
         description: data.description,
@@ -90,7 +90,7 @@ export const roomService = {
     if (data.textColor !== undefined) updateData.text_color = data.textColor;
     if (data.active !== undefined) updateData.active = data.active;
     
-    const { data: updatedRoom, error } = await supabase
+    const { data: updatedRoom, error } = await connect()
       .from('rooms')
       .update(updateData)
       .eq('id', id)
@@ -114,7 +114,7 @@ export const roomService = {
   },
 
   async delete(id: string): Promise<void> {
-    const { error } = await supabase
+    const { error } = await connect()
       .from('rooms')
       .delete()
       .eq('id', id);

@@ -1,4 +1,4 @@
-import { supabase } from "@/integrations/supabase/client";
+import { connect } from "@/integrations/supabase/client";
 import {
   validateAppointment,
   checkRoomCollision,
@@ -11,7 +11,7 @@ import { User } from "@/types/user";
 
 export const appointmentService = {
   async list (): Promise<Appointment[]> {
-    const { data, error } = await supabase
+    const { data, error } = await connect()
       .from("appointments")
       .select("*")
       .order("created_at", { ascending: false });
@@ -38,7 +38,7 @@ export const appointmentService = {
   },
 
   async listWithDetails (): Promise<AppointmentWithDetails[]> {
-    const { data, error } = await supabase
+    const { data, error } = await connect()
       .from("appointments")
       .select(`
         *,
@@ -74,7 +74,7 @@ export const appointmentService = {
   },
 
   async getById (id: string): Promise<Appointment | null> {
-    const { data, error } = await supabase
+    const { data, error } = await connect()
       .from("appointments")
       .select("*")
       .eq("id", id)
@@ -113,7 +113,7 @@ export const appointmentService = {
       async (data) => checkUserCollision(appointments, data)
     );
 
-    const { data: newAppointment, error } = await supabase
+    const { data: newAppointment, error } = await connect()
     .from("appointments")
     .insert({
     room_id: data.roomId,
@@ -153,7 +153,7 @@ export const appointmentService = {
   async delete (id: string): Promise<void> {
     let error: unknown;
     try {
-      const response = await supabase
+      const response = await connect()
         .from("appointments")
         .delete()
         .eq("id", id);
@@ -177,7 +177,7 @@ export const appointmentService = {
     const dd = String(todayLocal.getDate()).padStart(2, "0");
     const endDateToSave = endDate && endDate.trim() !== "" ? endDate : `${yyyy}-${mm}-${dd}`;
 
-    const { data: updatedAppointment, error } = await supabase
+    const { data: updatedAppointment, error } = await connect()
       .from("appointments")
       .update({
         end_date: endDateToSave,
@@ -208,7 +208,7 @@ export const appointmentService = {
   },
 
   async reactivate(id: string): Promise<Appointment> {
-    const { data: updatedAppointment, error } = await supabase
+    const { data: updatedAppointment, error } = await connect()
       .from("appointments")
       .update({
         end_date: null,

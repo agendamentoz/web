@@ -1,13 +1,5 @@
-import { supabase } from "@/integrations/supabase/client";
-import { UserProfile } from "@/types/user";
-
-export interface User {
-  id: string;
-  email: string;
-  name: string;
-  profiles: UserProfile[];
-  nickname?: string;
-}
+import { connect } from "@/integrations/supabase/client";
+import { UserProfile, User } from "@/types/user";
 
 export interface LoginResponse {
   user: User;
@@ -15,9 +7,8 @@ export interface LoginResponse {
 }
 
 export const authService = {
-  login: async (email: string, password: string, rememberMe: boolean = true): Promise<LoginResponse> => {
-    // Sign in with Supabase Auth
-    const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
+  login: async (email: string, password: string, remember: boolean = true): Promise<LoginResponse> => {
+    const { data: authData, error: authError } = await connect({ remember }).auth.signInWithPassword({
       email,
       password,
     });
@@ -30,10 +21,10 @@ export const authService = {
       throw new Error("Invalid credentials");
     }
 
-    const { data: userData, error: userError } = await supabase
-      .from('users')
-      .select('id,email,name')
-      .eq('id', authData.user.id)
+    const { data: userData, error: userError } = await connect()
+      .from("users")
+      .select("id,email,name")
+      .eq("id", authData.user.id)
       .maybeSingle();
 
     if (userError || !userData) {
@@ -41,10 +32,10 @@ export const authService = {
     }
 
     // Get user profiles
-    const { data: roles } = await supabase
-      .from('user_roles')
-      .select('role')
-      .eq('user_id', userData.id);
+    const { data: roles } = await connect()
+      .from("user_roles")
+      .select("role")
+      .eq("user_id", userData.id);
 
     return {
       user: {
@@ -58,25 +49,25 @@ export const authService = {
   },
 
   logout: async () => {
-    await supabase.auth.signOut();
+    await connect().auth.signOut();
   },
 
   getSession: async () => {
-    const { data } = await supabase.auth.getSession();
+    const { data } = await connect().auth.getSession();
     return data.session;
   },
 
   getCurrentUser: async (): Promise<User | null> => {
-    const { data: { user: authUser } } = await supabase.auth.getUser();
-    
+    const { data: { user: authUser } } = await connect().auth.getUser();
+
     if (!authUser) {
       return null;
     }
 
-    const { data: userData } = await supabase
-      .from('users')
-      .select('id,email,name')
-      .eq('id', authUser.id)
+    const { data: userData } = await connect()
+      .from("users")
+      .select("id,email,name")
+      .eq("id", authUser.id)
       .maybeSingle();
 
     if (!userData) {
@@ -84,10 +75,10 @@ export const authService = {
     }
 
     // Get user profiles
-    const { data: roles } = await supabase
-      .from('user_roles')
-      .select('role')
-      .eq('user_id', userData.id);
+    const { data: roles } = await connect()
+      .from("user_roles")
+      .select("role")
+      .eq("user_id", userData.id);
 
     return {
       id: userData.id,
@@ -98,7 +89,7 @@ export const authService = {
   },
 
   onAuthStateChange: (callback: (user: User | null) => void) => {
-    return supabase.auth.onAuthStateChange((event, session) => {
+    return connect().auth.onAuthStateChange((event, session) => {
       if (session?.user) {
         // Use setTimeout to defer async operations and prevent deadlock
         setTimeout(async () => {

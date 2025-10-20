@@ -11,7 +11,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { getService } from "@/services";
 import { UserService } from "@/types/services";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
+import { connect } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 
 import { useState, useEffect } from "react";
@@ -79,7 +79,7 @@ export default function Account () {
         throw new Error(t("common.error"));
       }
 
-      const { error } = await supabase.auth.updateUser({
+      const { error } = await connect().auth.updateUser({
         password: data.newPassword,
       });
 

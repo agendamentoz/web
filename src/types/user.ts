@@ -2,13 +2,13 @@ export type UserProfile = "admin" | "trainee" | "supervisor";
 
 export interface User {
   id: string;
-  name: string;
   email: string;
-  password?: string;
-  active: boolean;
+  name: string;
   profiles: UserProfile[];
-  user_id?: string;
+  active?: boolean;
   nickname?: string;
-  createdAt: string;
-  updatedAt: string;
+  password?: string;
+  userId?: string;
+  createdAt?: string;
+  updatedAt?: string;
 }
