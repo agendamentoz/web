@@ -1,17 +1,18 @@
-import { useState } from "react";
-import { Navigate } from "react-router-dom";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { useTranslation } from "@/hooks/useTranslation";
-import { useAuth } from "@/contexts/AuthContext";
+import estacioLogo from "/estacio.png";
 import { LanguageSwitch } from "@/components/shared/LanguageSwitch";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useAuth } from "@/contexts/AuthContext";
+import { useTranslation } from "@/hooks/useTranslation";
+import { AlertCircle, Eye, EyeOff } from "lucide-react";
+import { useState } from "react";
+import { Navigate } from "react-router-dom";
 import { toast } from "sonner";
-import { Eye, EyeOff, AlertCircle } from "lucide-react";
 
 const ALLOWED_DOMAINS = ["@alunos.estacio.br", "@professor.estacio.br", "@estacio.br"];
 
@@ -26,7 +27,10 @@ const Login = () => {
   const [error, setError] = useState("");
 
   if (isAuthenticated) {
-    return <Navigate to="/dashboard" replace />;
+    return <Navigate
+      to="/dashboard"
+      replace
+    />;
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -56,7 +60,7 @@ const Login = () => {
         <div className="relative z-20 mt-auto">
           <blockquote className="space-y-2">
             <img
-              src="/estacio.png"
+              src={estacioLogo}
               alt="logo"
               style={{ width: "auto", height: "100px" }}
             />
@@ -90,13 +94,20 @@ const Login = () => {
                       required
                       className="flex-1"
                     />
-                    <Select value={emailDomain} onValueChange={setEmailDomain} disabled={isLoading}>
+                    <Select
+                      value={emailDomain}
+                      onValueChange={setEmailDomain}
+                      disabled={isLoading}
+                    >
                       <SelectTrigger className="w-[190px]">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent className="bg-background z-50">
                         {ALLOWED_DOMAINS.map((domain) => (
-                          <SelectItem key={domain} value={domain}>
+                          <SelectItem
+                            key={domain}
+                            value={domain}
+                          >
                             {domain}
                           </SelectItem>
                         ))}
@@ -105,7 +116,10 @@ const Login = () => {
                   </div>
                 </div>
                 <div className="grid gap-1">
-                  <Label className="sr-only" htmlFor="password">
+                  <Label
+                    className="sr-only"
+                    htmlFor="password"
+                  >
                     {t("pages.auth.password")}
                   </Label>
                   <div className="relative">
@@ -155,7 +169,11 @@ const Login = () => {
                     </AlertDescription>
                   </Alert>
                 )}
-                <Button disabled={isLoading} type="submit" className="w-full">
+                <Button
+                  disabled={isLoading}
+                  type="submit"
+                  className="w-full"
+                >
                   {isLoading ? t("common.loading") : t("pages.auth.signIn")}
                 </Button>
               </div>
