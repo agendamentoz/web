@@ -249,20 +249,20 @@ export default function CalendarPage () {
             headerToolbar={
               isMobile
                 ? {
-                  left: "prev,next today",
-                  right: "timeGrid3Days,timeGridDay",
+                  left: "timeGrid3Days,timeGridDay",
+                  right: "today prev,next",
                 }
                 : {
-                  left: "prev,next today",
+                  left: "dayGridMonth,timeGridWeek,timeGrid3Days,timeGridDay",
                   center: "title",
-                  right: "dayGridMonth,timeGridWeek,timeGrid3Days,timeGridDay",
+                  right: "today prev,next",
                 }
             }
             views={{
               timeGrid3Days: {
                 type: "timeGrid",
                 visibleRange: (currentDate) => getVisibleRange(currentDate, 3),
-                buttonText: "3 Dias",
+                buttonText: t("calendar.buttons.threeDays"),
               },
             }}
             locale="pt-br"
@@ -306,10 +306,10 @@ export default function CalendarPage () {
               );
             }}
             buttonText={{
-              today: "Hoje",
-              month: "Mês",
-              week: "Semana",
-              day: "Dia",
+              today: t("calendar.buttons.today"),
+              month: t("calendar.buttons.month"),
+              week: t("calendar.buttons.week"),
+              day: t("calendar.buttons.day"),
             }}
             eventMinHeight={isMobile ? 50 : 30}
           />

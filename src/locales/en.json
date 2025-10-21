@@ -365,6 +365,13 @@
     "prompts": {
     "finishDate": "What will be the last date? (YYYY-MM-DD)",
     "invalidDate": "Invalid date. Use format YYYY-MM-DD."
+    },
+    "buttons": {
+      "today": "Today",
+      "month": "Month",
+      "week": "Week",
+      "day": "Day",
+      "threeDays": "3 Days"
     }
     },
   "account": {

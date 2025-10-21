@@ -366,6 +366,13 @@
     "prompts": {
       "finishDate": "Qual será a última data? (AAAA-MM-DD)",
       "invalidDate": "Data inválida. Use o formato AAAA-MM-DD."
+    },
+    "buttons": {
+      "today": "Hoje",
+      "month": "Mês",
+      "week": "Semana",
+      "day": "Dia",
+      "threeDays": "3 Dias"
     }
   },
   "account": {
