@@ -38,12 +38,37 @@ export default function CalendarPage () {
   const WORKING_HOURS_START = import.meta.env.VITE_WORKING_HOURS_START || "10:00";
   const WORKING_HOURS_END = import.meta.env.VITE_WORKING_HOURS_END || "20:00";
 
-  const hiddenDays = useMemo(() => {
-    const allowedDaysEnv = import.meta.env.VITE_ALLOWED_DAYS || "1,2,3,4,5";
-    const allowedDays = allowedDaysEnv.split(",").map((d: string) => parseInt(d.trim())).filter((d: number) => !isNaN(d) && d >= 0 && d <= 6);
-    const allDays = [0, 1, 2, 3, 4, 5, 6];
-    return allDays.filter(day => !allowedDays.includes(day));
-  }, []);
+  const allowedDaysEnv = import.meta.env.VITE_ALLOWED_DAYS || "1,2,3,4,5";
+  const allowedDays = allowedDaysEnv
+    .split(",")
+    .map((d: string) => parseInt(d.trim()))
+    .filter((d: number) => !isNaN(d) && d >= 0 && d <= 6);
+
+  const allDays = [0, 1, 2, 3, 4, 5, 6];
+  const hiddenDays = allDays.filter(day => !allowedDays.includes(day));
+
+  const getVisibleRange = (start: Date, daysCount: number) => {
+    const current = new Date(start);
+    current.setHours(0, 0, 0, 0);
+
+    while (!allowedDays.includes(current.getDay())) {
+      current.setDate(current.getDate() + 1);
+    }
+
+    const dates = [new Date(current)];
+
+    while (dates.length < daysCount) {
+      current.setDate(current.getDate() + 1);
+      if (allowedDays.includes(current.getDay())) {
+        dates.push(new Date(current));
+      }
+    }
+
+    const end = new Date(dates[dates.length - 1]);
+    end.setDate(end.getDate() + 1);
+
+    return { start: dates[0], end };
+  };
 
   const { t } = useTranslation();
   const { user } = useAuth();
@@ -236,7 +261,7 @@ export default function CalendarPage () {
             views={{
               timeGrid3Days: {
                 type: "timeGrid",
-                duration: { days: 3 },
+                visibleRange: (currentDate) => getVisibleRange(currentDate, 3),
                 buttonText: "3 Dias",
               },
             }}
