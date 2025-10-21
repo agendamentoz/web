@@ -9,23 +9,27 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useAuth } from "@/contexts/AuthContext";
 import { useTranslation } from "@/hooks/useTranslation";
+import { getParameter, setParameter } from "@/lib/parameters";
 import { AlertCircle, Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
 import { Navigate } from "react-router-dom";
 import { toast } from "sonner";
 
-const ALLOWED_DOMAINS = ["@alunos.estacio.br", "@professor.estacio.br", "@estacio.br"];
-
 const Login = () => {
   const { t } = useTranslation();
   const { login, isAuthenticated, isLoading } = useAuth();
+  const ALLOWED_DOMAINS = (import.meta.env.VITE_ALLOWED_EMAIL_DOMAINS || "")
+    .split(",")
+    .map((domain: string) => domain.trim())
+    .filter((domain: string) => domain.length > 0);
+
+  const DEFAULT_DOMAIN = import.meta.env.VITE_DEFAULT_LOGIN_DOMAIN || "";
 
   const devUsername = import.meta.env.VITE_DEV_USERNAME;
-  const devDomain = import.meta.env.VITE_DEV_DOMAIN;
   const devPassword = import.meta.env.VITE_DEV_PASSWORD;
 
   const [emailUser, setEmailUser] = useState(devUsername || "");
-  const [emailDomain, setEmailDomain] = useState(devDomain || "@alunos.estacio.br");
+  const [emailDomain, setEmailDomain] = useState<string>(String(getParameter("default_email", DEFAULT_DOMAIN)));
   const [password, setPassword] = useState(devPassword || "");
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
@@ -97,7 +101,10 @@ const Login = () => {
                     />
                     <Select
                       value={emailDomain}
-                      onValueChange={setEmailDomain}
+                      onValueChange={(value) => {
+                        setEmailDomain(value);
+                        setParameter("default_email", value);
+                      }}
                       disabled={isLoading}
                     >
                       <SelectTrigger className="w-[190px]">
@@ -163,7 +170,10 @@ const Login = () => {
                   </Label>
                 </div>
                 {error && (
-                  <Alert variant="destructive" className="animate-bounce-3">
+                  <Alert
+                    variant="destructive"
+                    className="animate-bounce-3"
+                  >
                     <AlertCircle className="h-4 w-4 animate-pulse" />
                     <AlertDescription className="text-center pl-0">
                       {error}
