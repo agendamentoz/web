@@ -372,7 +372,9 @@
       "month": "Mês",
       "week": "Semana",
       "day": "Dia",
-      "threeDays": "3 Dias"
+      "threeDays": "3 Dias",
+      "listWeek": "Lista",
+      "listMonth": "Mês"
     }
   },
   "account": {

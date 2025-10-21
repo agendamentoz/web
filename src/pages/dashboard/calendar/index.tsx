@@ -20,6 +20,7 @@ import { AppointmentService, RoomService, UserService } from "@/types/services";
 import { EventClickArg, EventInput } from "@fullcalendar/core";
 import dayGridPlugin from "@fullcalendar/daygrid";
 import interactionPlugin from "@fullcalendar/interaction";
+import listPlugin from "@fullcalendar/list";
 import FullCalendar from "@fullcalendar/react";
 import timeGridPlugin from "@fullcalendar/timegrid";
 import { useMutation, useQuery } from "@tanstack/react-query";
@@ -244,16 +245,16 @@ export default function CalendarPage () {
         <CardContent className="p-1">
           <FullCalendar
             key={`calendar-${isMobile ? "mobile" : "desktop"}`}
-            plugins={[timeGridPlugin, dayGridPlugin, interactionPlugin]}
+            plugins={[timeGridPlugin, dayGridPlugin, interactionPlugin, listPlugin]}
             initialView={isMobile ? "timeGridDay" : "timeGridWeek"}
             headerToolbar={
               isMobile
                 ? {
-                  left: "timeGrid3Days,timeGridDay",
+                  left: "timeGrid3Days,timeGridDay,listWeek",
                   right: "today prev,next",
                 }
                 : {
-                  left: "dayGridMonth,timeGridWeek,timeGrid3Days,timeGridDay",
+                  left: "timeGridWeek,dayGridMonth,timeGrid3Days,timeGridDay,listWeek",
                   center: "title",
                   right: "today prev,next",
                 }
@@ -310,6 +311,8 @@ export default function CalendarPage () {
               month: t("calendar.buttons.month"),
               week: t("calendar.buttons.week"),
               day: t("calendar.buttons.day"),
+              listWeek: t("calendar.buttons.listWeek"),
+              listMonth: t("calendar.buttons.listMonth"),
             }}
             eventMinHeight={isMobile ? 50 : 30}
           />
