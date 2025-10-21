@@ -195,12 +195,12 @@ export default function CalendarPage () {
   return (
     <section className="space-y-6">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
+        <div className="px-1">
           <h1 className="text-3xl font-bold">{t("calendar.title")}</h1>
           <p className="text-muted-foreground">{t("calendar.subtitle")}</p>
         </div>
 
-        <div className="flex gap-4 items-center">
+        <div className="flex gap-4 items-center justify-between px-1">
           <div className="flex items-center gap-2">
             <Checkbox
               id="my-appointments"
@@ -221,12 +221,12 @@ export default function CalendarPage () {
               toast.success(t("calendar.messages.refreshed"));
             }}
           >
-            <RefreshCw className="mr-2 h-4 w-4" />
-            {t("common.refresh")}
+            <RefreshCw className="h-4 w-4" />
+            <span className="ml-2 hidden md:block">{t("common.refresh")}</span>
           </Button>
           <Button onClick={() => setOpenForm(true)}>
-            <Plus className="mr-2 h-4 w-4" />
-            {t("calendar.newAppointment")}
+            <Plus className="h-4 w-4" />
+            <span className="ml-2 hidden md:block">{t("calendar.newAppointment")}</span>
           </Button>
         </div>
 
