@@ -250,7 +250,7 @@ export default function CalendarPage () {
             headerToolbar={
               isMobile
                 ? {
-                  left: "timeGrid3Days,timeGridDay,listWeek",
+                  left: "timeGrid3Days,timeGridDay",
                   right: "today prev,next",
                 }
                 : {
