@@ -2,6 +2,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { componentTagger } from "lovable-tagger";
+import { VitePWA } from "vite-plugin-pwa";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
@@ -20,9 +21,9 @@ export default defineConfig(({ mode }) => ({
       },
       includeAssets: ["favicon.ico", "apple-touch-icon.png", "masked-icon.svg"],
       manifest: {
-        name: "Agenda Fácil - Sistema de Agendamento",
-        short_name: "AgendaFácil",
-        description: "Sistema completo para agendamento de salas, supervisores e estagiários",
+        name: "%VITE_APP_TITLE%",
+        short_name: "%VITE_PWA_SHORT_NAME%",
+        description: "%VITE_APP_DESCRIPTION%",
         theme_color: "#ffffff",
         background_color: "#ffffff",
         display: "standalone",
