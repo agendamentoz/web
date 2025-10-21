@@ -25,8 +25,7 @@ import timeGridPlugin from "@fullcalendar/timegrid";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { addDays, addWeeks, differenceInCalendarWeeks, parse, startOfWeek } from "date-fns";
 import { Plus, RefreshCw } from "lucide-react";
-import { useMemo, useRef, useState } from "react";
-import { useSwipeable } from "react-swipeable";
+import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import FormAppointment from "./form-appointment";
 import FormInfo from "./form-info";
@@ -54,9 +53,6 @@ export default function CalendarPage () {
   const [selectedOccurrenceDate, setSelectedOccurrenceDate] = useState<string | null>(null);
   const [openForm, setOpenForm] = useState<boolean>(false);
   const [showOnlyMyAppointments, setShowOnlyMyAppointments] = useState<boolean>(false);
-  const [swipeDeltaX, setSwipeDeltaX] = useState<number>(0);
-  const [isNavigating, setIsNavigating] = useState<boolean>(false);
-  const calendarRef = useRef<FullCalendar>(null);
 
   const { data: appointments = [], refetch } = useQuery({
     queryKey: ["appointments"],
@@ -171,34 +167,15 @@ export default function CalendarPage () {
     setSelectedOccurrenceDate(occ ?? null);
   };
 
-  const swipeHandlers = useSwipeable({
-    onSwipedLeft: () => {
-      setIsNavigating(true);
-      calendarRef.current?.getApi().next();
-      setSwipeDeltaX(0);
-      setTimeout(() => setIsNavigating(false), 300);
-    },
-    onSwipedRight: () => {
-      setIsNavigating(true);
-      calendarRef.current?.getApi().prev();
-      setSwipeDeltaX(0);
-      setTimeout(() => setIsNavigating(false), 300);
-    },
-    onSwiping: (eventData) => setSwipeDeltaX(eventData.deltaX),
-    onSwiped: () => setSwipeDeltaX(0),
-    trackMouse: true,
-    preventScrollOnSwipe: true,
-  });
-
   return (
     <section className="space-y-6">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="px-1">
+        <div>
           <h1 className="text-3xl font-bold">{t("calendar.title")}</h1>
           <p className="text-muted-foreground">{t("calendar.subtitle")}</p>
         </div>
 
-        <div className="flex gap-4 items-center px-1">
+        <div className="flex gap-4 items-center">
           <div className="flex items-center gap-2">
             <Checkbox
               id="my-appointments"
@@ -220,7 +197,7 @@ export default function CalendarPage () {
             }}
           >
             <RefreshCw className="mr-2 h-4 w-4" />
-            <span className="hidden md:block">{t("common.refresh")}</span>
+            {t("common.refresh")}
           </Button>
           <Button onClick={() => setOpenForm(true)}>
             <Plus className="mr-2 h-4 w-4" />
@@ -240,85 +217,77 @@ export default function CalendarPage () {
 
       <Card>
         <CardContent className="p-1">
-          <div {...swipeHandlers} className={`bg-background rounded ${isNavigating ? 'animate-pulse opacity-75' : ''}`}
-               style={{
-                 transform: `translateX(${swipeDeltaX}px)`,
-                 transition: swipeDeltaX === 0 ? "transform 0.2s ease-out" : "none"
-               }}
-          >
-            <FullCalendar
-              ref={calendarRef}
-              key={`calendar-${isMobile ? "mobile" : "desktop"}`}
-              plugins={[timeGridPlugin, dayGridPlugin, interactionPlugin]}
-              initialView={isMobile ? "timeGridDay" : "timeGridWeek"}
-              headerToolbar={
-                isMobile
-                  ? {
-                    left: "prev,next today",
-                    right: "timeGrid3Days,timeGridDay",
-                  }
-                  : {
-                    left: "prev,next today",
-                    center: "title",
-                    right: "dayGridMonth,timeGridWeek,timeGrid3Days,timeGridDay",
-                  }
-              }
-              views={{
-                timeGrid3Days: {
-                  type: "timeGrid",
-                  duration: { days: 3 },
-                  buttonText: "3 Dias",
-                },
-              }}
-              locale="pt-br"
-              slotMinTime={WORKING_HOURS_START}
-              slotMaxTime={WORKING_HOURS_END}
-              slotDuration="00:30"
-              height="auto"
-              allDaySlot={false}
-              hiddenDays={hiddenDays}
-              events={events}
-              eventClick={handleEventClick}
-              firstDay={1}
-              nowIndicator={true}
-              dayHeaderFormat={isMobile ? { weekday: "short", day: "numeric", month: "numeric" } : undefined}
-              slotLabelFormat={
-                isMobile
-                  ? undefined
-                  : {
-                    hour: "2-digit",
-                    minute: "2-digit",
-                    hour12: false,
-                  }
-              }
-              eventContent={(arg) => {
-                const apt = arg.event.extendedProps.appointment;
-                const room = rooms.find((r) => r.id === apt.roomId);
-                const roomColor = room?.color || "#3b82f6";
-                const textColor = room?.textColor || "#ffffff";
-                const isNonRecurring = apt.recurrence === "none";
+          <FullCalendar
+            key={`calendar-${isMobile ? "mobile" : "desktop"}`}
+            plugins={[timeGridPlugin, dayGridPlugin, interactionPlugin]}
+            initialView={isMobile ? "timeGridDay" : "timeGridWeek"}
+            headerToolbar={
+              isMobile
+                ? {
+                  left: "prev,next today",
+                  right: "timeGrid3Days,timeGridDay",
+                }
+                : {
+                  left: "prev,next today",
+                  center: "title",
+                  right: "dayGridMonth,timeGridWeek,timeGrid3Days,timeGridDay",
+                }
+            }
+            views={{
+              timeGrid3Days: {
+                type: "timeGrid",
+                duration: { days: 3 },
+                buttonText: "3 Dias",
+              },
+            }}
+            locale="pt-br"
+            slotMinTime={WORKING_HOURS_START}
+            slotMaxTime={WORKING_HOURS_END}
+            slotDuration="00:30"
+            height="auto"
+            allDaySlot={false}
+            hiddenDays={hiddenDays}
+            events={events}
+            eventClick={handleEventClick}
+            firstDay={1}
+            nowIndicator={true}
+            dayHeaderFormat={isMobile ? { weekday: "short", day: "numeric", month: "numeric" } : undefined}
+            slotLabelFormat={
+              isMobile
+                ? undefined
+                : {
+                  hour: "2-digit",
+                  minute: "2-digit",
+                  hour12: false,
+                }
+            }
+            eventContent={(arg) => {
+              const apt = arg.event.extendedProps.appointment;
+              const room = rooms.find((r) => r.id === apt.roomId);
+              const roomColor = room?.color || "#3b82f6";
+              const textColor = room?.textColor || "#ffffff";
+              const isNonRecurring = apt.recurrence === "none";
 
-                return (
-                  <Event
-                    isMobile={isMobile}
-                    roomColor={roomColor}
-                    textColor={textColor}
-                    isNonRecurring={isNonRecurring}
-                    title={arg.event.title}
-                    userName={apt.userName}
-                    description={apt.description}
-                  />
-                );
-              }}
-              buttonText={{
-                today: "Hoje",
-                month: "Mês",
-                week: "Semana",
-                day: "Dia",
-              }}
-              eventMinHeight={isMobile ? 50 : 30}
-            />
-          </div>
+              return (
+                <Event
+                  isMobile={isMobile}
+                  roomColor={roomColor}
+                  textColor={textColor}
+                  isNonRecurring={isNonRecurring}
+                  title={arg.event.title}
+                  userName={apt.userName}
+                  description={apt.description}
+                />
+              );
+            }}
+            buttonText={{
+              today: "Hoje",
+              month: "Mês",
+              week: "Semana",
+              day: "Dia",
+            }}
+            eventMinHeight={isMobile ? 50 : 30}
+          />
         </CardContent>
       </Card>
 
