@@ -25,7 +25,8 @@ import timeGridPlugin from "@fullcalendar/timegrid";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { addDays, addWeeks, differenceInCalendarWeeks, parse, startOfWeek } from "date-fns";
 import { Plus, RefreshCw } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import { useSwipeable } from "react-swipeable";
 import { toast } from "sonner";
 import FormAppointment from "./form-appointment";
 import FormInfo from "./form-info";
@@ -53,6 +54,8 @@ export default function CalendarPage () {
   const [selectedOccurrenceDate, setSelectedOccurrenceDate] = useState<string | null>(null);
   const [openForm, setOpenForm] = useState<boolean>(false);
   const [showOnlyMyAppointments, setShowOnlyMyAppointments] = useState<boolean>(false);
+  const [swipeDeltaX, setSwipeDeltaX] = useState<number>(0);
+  const calendarRef = useRef<FullCalendar>(null);
 
   const { data: appointments = [], refetch } = useQuery({
     queryKey: ["appointments"],
@@ -167,6 +170,20 @@ export default function CalendarPage () {
     setSelectedOccurrenceDate(occ ?? null);
   };
 
+  const swipeHandlers = useSwipeable({
+    onSwipedLeft: () => {
+      calendarRef.current?.getApi().next();
+      setSwipeDeltaX(0);
+    },
+    onSwipedRight: () => {
+      calendarRef.current?.getApi().prev();
+      setSwipeDeltaX(0);
+    },
+    onSwiping: (eventData) => setSwipeDeltaX(eventData.deltaX),
+    onSwiped: () => setSwipeDeltaX(0),
+    trackMouse: true,
+  });
+
   return (
     <section className="space-y-6">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -217,7 +234,9 @@ export default function CalendarPage () {
 
       <Card>
         <CardContent className="p-1">
-          <FullCalendar
+          <div {...swipeHandlers} style={{ transform: `translateX(${swipeDeltaX}px)`, transition: swipeDeltaX === 0 ? 'transform 0.2s ease-out' : 'none' }}>
+            <FullCalendar
+              ref={calendarRef}
             key={`calendar-${isMobile ? "mobile" : "desktop"}`}
             plugins={[timeGridPlugin, dayGridPlugin, interactionPlugin]}
             initialView={isMobile ? "timeGridDay" : "timeGridWeek"}
@@ -288,6 +307,7 @@ export default function CalendarPage () {
             }}
             eventMinHeight={isMobile ? 50 : 30}
           />
+          </div>
         </CardContent>
       </Card>
 
