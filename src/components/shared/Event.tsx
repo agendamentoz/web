@@ -22,7 +22,7 @@ export default function Event (props: AppointmentEventCardProps) {
   } = props;
   return (
     <div
-      className={`py-1 px-2 rounded-sm ${isMobile ? "text-sm" : "text-xs"} h-full w-full relative`}
+      className={`p-1 md:p-2 rounded-sm ${isMobile ? "text-sm" : "text-xs"} h-full w-full relative`}
       style={{
         backgroundColor: roomColor,
         color: textColor,
