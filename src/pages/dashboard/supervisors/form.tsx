@@ -17,8 +17,11 @@ import { toast } from "sonner";
 import { useEffect, useState } from "react";
 import { ArrowLeft, Eye, EyeOff } from "lucide-react";
 
-const ALLOWED_DOMAINS = ["@alunos.estacio.br", "@professor.estacio.br", "@estacio.br"];
-const DEFAULT_SUPERVISOR_DOMAIN = import.meta.env.VITE_DEFAULT_SUPERVISOR_EMAIL_DOMAIN || "@professor.estacio.br";
+const ALLOWED_DOMAINS = (import.meta.env.VITE_ALLOWED_EMAIL_DOMAINS || "")
+  .split(",")
+  .map((domain: string) => domain.trim())
+  .filter((domain: string) => domain.length > 0);
+const DEFAULT_SUPERVISOR_DOMAIN = import.meta.env.VITE_DEFAULT_SUPERVISOR_EMAIL_DOMAIN || ALLOWED_DOMAINS[0] || "";
 
 export default function SupervisorForm() {
   const userService = getService('user') as UserService;

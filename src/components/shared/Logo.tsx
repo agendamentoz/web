@@ -1,5 +1,5 @@
-import estacioLogoWhite from "/estacio-white.png";
-import estacioLogoBlack from "/estacio-black.png";
+import logoWhite from "/logo-white.png";
+import logoBlack from "/logo-black.png";
 import { cn } from "@/lib/utils.ts";
 
 interface LogoProps {
@@ -9,13 +9,13 @@ interface LogoProps {
 export const Logo = ({ height = "30px" }: LogoProps) => (
   <>
     <img
-      src={estacioLogoBlack}
+      src={logoBlack}
       alt="logo"
       style={{ height }}
       className={cn("w-auto object-contain block dark:hidden")}
     />
     <img
-      src={estacioLogoWhite}
+      src={logoWhite}
       alt="logo"
       style={{ height }}
       className={cn("w-auto object-contain hidden dark:block")}

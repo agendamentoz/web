@@ -10,11 +10,7 @@ const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 
 // Input validation schema
 const createUserSchema = z.object({
-  email: z.string().email().max(255).refine(
-    email => ['@alunos.estacio.br', '@professor.estacio.br', '@estacio.br']
-      .some(d => email.endsWith(d)),
-    { message: 'Invalid email domain' }
-  ),
+  email: z.string().email().max(255),
   password: z.string().min(6).max(128).optional(),
   name: z.string().min(2).max(100),
   active: z.boolean().default(true),

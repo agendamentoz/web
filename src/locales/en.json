@@ -277,7 +277,7 @@
     "nickname": "Nickname",
     "nicknamePlaceholder": "Ex: John",
     "email": "Email",
-    "emailPlaceholder": "Ex: user@estacio.br",
+    "emailPlaceholder": "Ex: user@company.com",
     "password": "Password",
     "passwordPlaceholder": "Minimum 6 characters",
     "confirmPassword": "Confirm Password",

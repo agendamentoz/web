@@ -1,3 +1,4 @@
+import { bootstrap } from "@/bootstrap.tsx";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import { FormLoading } from "@/components/shared/LoadingStates";
 import { NavigationProgress } from "@/components/shared/NavigationProgress";
@@ -6,13 +7,6 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { ThemeProvider } from "@/contexts/ThemeContext";
-import { registerService } from "@/services";
-import { initParametersFromURL } from "@/lib/parameters";
-
-import { appointmentService } from "@/services/supabase/appointmentService.ts";
-import { authService } from "@/services/supabase/authService.ts";
-import { roomService } from "@/services/supabase/roomService.ts";
-import { userService } from "@/services/supabase/userService.ts";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Suspense, useEffect } from "react";
 import { BrowserRouter, Route, Routes, useNavigate } from "react-router-dom";
@@ -39,11 +33,6 @@ import "./lib/i18n";
 
 const queryClient = new QueryClient();
 
-registerService("auth", authService);
-registerService("appointment", appointmentService);
-registerService("room", roomService);
-registerService("user", userService);
-
 const RedirectHandler = () => {
   const navigate = useNavigate();
 
@@ -63,8 +52,7 @@ const RedirectHandler = () => {
 };
 
 const App = () => {
-
-  initParametersFromURL();
+  bootstrap();
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -76,7 +64,10 @@ const App = () => {
           <TooltipProvider>
             <Toaster />
             <Sonner />
-            <BrowserRouter basename={import.meta.env.PROD ? "/calendary/" : undefined} future={{ v7_relativeSplatPath: true, v7_startTransition: true }}>
+            <BrowserRouter
+              basename={import.meta.env.PROD ? "/calendary/" : undefined}
+              future={{ v7_relativeSplatPath: true, v7_startTransition: true }}
+            >
               <RedirectHandler />
               <NavigationProgress />
               <AuthProvider>
@@ -194,7 +185,7 @@ const App = () => {
         </Suspense>
       </ThemeProvider>
     </QueryClientProvider>
-  )
+  );
 };
 
 export default App;

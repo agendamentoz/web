@@ -1,4 +1,4 @@
-import { useLocation } from "react-router-dom";
+import { useLocation, Link } from "react-router-dom";
 import { useEffect } from "react";
 import { useTranslation } from "@/hooks/useTranslation";
 
@@ -15,9 +15,9 @@ const NotFound = () => {
       <div className="text-center">
         <h1 className="mb-4 text-4xl font-bold">{t("pages.notFound.title")}</h1>
         <p className="mb-4 text-xl">{t("pages.notFound.message")}</p>
-        <a href="/" className="text-blue-500 underline hover:text-blue-700">
+        <Link to="/" className="text-blue-500 underline hover:text-blue-700">
           {t("pages.notFound.returnHome")}
-        </a>
+        </Link>
       </div>
     </div>
   );

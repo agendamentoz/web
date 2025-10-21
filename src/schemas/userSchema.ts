@@ -1,9 +1,10 @@
 import { z } from "zod";
 import { useTranslation } from "@/hooks/useTranslation";
 
-const ALLOWED_DOMAINS = import.meta.env.VITE_ALLOWED_EMAIL_DOMAINS
-  ?.split(",")
-  .map((d: string) => d.trim()) || ["@alunos.estacio.br", "@professor.estacio.br", "@estacio.br"];
+const ALLOWED_DOMAINS = (import.meta.env.VITE_ALLOWED_EMAIL_DOMAINS || "")
+  .split(",")
+  .map((domain: string) => domain.trim())
+  .filter((domain: string) => domain.length > 0);
 
 export const createUserSchema = (isEditing: boolean = false) => {
   const { t } = useTranslation();

@@ -24,7 +24,8 @@
     "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"]
-    }
+    },
+    "exclude": ["supabase"]
   },
   "include": ["src"]
 }
