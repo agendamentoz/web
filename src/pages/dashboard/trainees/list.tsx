@@ -67,12 +67,22 @@ export default function TraineesList () {
         trainee.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
         (supervisorsMap[trainee.userId || ""]?.name || "").toLowerCase().includes(searchTerm.toLowerCase()),
     )
-    .map((trainee) => ({
-      ...trainee,
-      supervisorName: supervisorsMap[trainee.userId || ""]?.name || "-",
-    }))
+    .map((trainee) => {
+      const supervisor = supervisorsMap[trainee.userId || ""] || { name: t("common.unknown"), email: "" };
+      return {
+        ...trainee,
+        supervisor: {
+          name: supervisor.name,
+          email: supervisor.email,
+        }
+      };
+    })
     .sort((a, b) => {
-      return a.supervisorName.localeCompare(b.supervisorName);
+      const supervisorCompare = a.supervisor.name.localeCompare(b.supervisor.name);
+      if (supervisorCompare !== 0) {
+        return supervisorCompare;
+      }
+      return a.name.localeCompare(b.name);
     });
 
   return (
@@ -118,7 +128,6 @@ export default function TraineesList () {
                   <TableRow>
                     <TableHead>{t("trainees.fields.supervisor")}</TableHead>
                     <TableHead>{t("users.fields.name")}</TableHead>
-                    <TableHead>{t("users.fields.email")}</TableHead>
                     <TableHead className="text-center">{t("common.active")}</TableHead>
                     <TableHead className="text-right">{t("common.actions")}</TableHead>
                   </TableRow>
@@ -126,9 +135,14 @@ export default function TraineesList () {
                 <TableBody>
                   {filteredTrainees.map((trainee) => (
                     <TableRow key={trainee.id}>
-                      <TableCell>{trainee.supervisorName}</TableCell>
-                      <TableCell className="font-medium">{trainee.name}</TableCell>
-                      <TableCell>{trainee.email}</TableCell>
+                      <TableCell>
+                        {trainee.supervisor.name}
+                        <small className="block text-muted-foreground">{trainee.supervisor.email}</small>
+                      </TableCell>
+                      <TableCell className="font-medium">
+                        {trainee.name}
+                        <small className="block text-muted-foreground">{trainee.email}</small>
+                      </TableCell>
                       <TableCell className="text-center">
                         {trainee.active ? (
                           <Badge variant="default">{t("common.active")}</Badge>
