@@ -1,7 +1,8 @@
 import { connect } from "@/integrations/supabase/client";
+import { UserService } from "@/types/services.ts";
 import { User, UserProfile } from "@/types/user";
 
-export const userService = {
+export const userService: UserService = {
   async list(options?: { limit?: number; profile?: UserProfile }): Promise<User[]> {
     let query = connect()
       .from('users')
@@ -33,28 +34,26 @@ export const userService = {
     }
     
     // Get profiles for each user
-    const usersWithProfiles = await Promise.all(
-      (data || []).map(async (user) => {
+    return await Promise.all(
+      (data || []).map(async (user): Promise<User> => {
         const { data: roles } = await connect()
           .from('user_roles')
           .select('role')
           .eq('user_id', user.id);
-        
+
         return {
-        id: user.id,
-        name: user.name,
-        email: user.email,
-        active: user.active,
-        user_id: user.user_id,
-        nickname: user.nickname,
-        profiles: (roles || []).map(r => r.role as UserProfile),
-        createdAt: user.created_at,
+          id: user.id,
+          name: user.name,
+          email: user.email,
+          active: user.active,
+          userId: user.user_id,
+          nickname: user.nickname,
+          profiles: (roles || []).map(r => r.role as UserProfile),
+          createdAt: user.created_at,
           updatedAt: user.updated_at,
         };
       })
     );
-    
-    return usersWithProfiles;
   },
 
   async getById(id: string): Promise<User | null> {

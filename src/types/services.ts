@@ -42,15 +42,12 @@ export interface RoomService {
 }
 
 export interface AppointmentService {
-  list(options?: { roomId?: string; userId?: string; date?: string }): Promise<Appointment[]>;
-  listWithDetails(options?: { roomId?: string; userId?: string; date?: string }): Promise<AppointmentWithDetails[]>;
+  list(): Promise<Appointment[]>;
+  listWithDetails(): Promise<AppointmentWithDetails[]>;
   getById(id: string): Promise<Appointment | null>;
   create(data: Omit<Appointment, "id" | "createdAt" | "updatedAt">): Promise<Appointment>;
-  update(id: string, data: Partial<Appointment>): Promise<Appointment>;
+  delete(id: string): Promise<void>;
   finish(id: string, endDate?: string): Promise<Appointment>;
   reactivate(id: string): Promise<Appointment>;
-  delete(id: string): Promise<void>;
-  checkCollision(appointment: Partial<Appointment>, excludeId?: string): Promise<boolean>;
-  checkUserCollision(userId: string, startTime: string, date?: string, dayOfWeek?: number, excludeId?: string): Promise<boolean>;
-  getAvailableTimeSlots(roomId: string, date: string): Promise<string[]>;
+  getAvailableTimeSlots(): string[];
 }

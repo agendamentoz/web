@@ -257,6 +257,9 @@
     "emptyState": {
       "title": "No trainees yet",
       "description": "Start by adding your first trainee to the system"
+    },
+    "validation": {
+      "supervisorRequired": "Supervisor is required"
     }
   },
   "supervisors": {

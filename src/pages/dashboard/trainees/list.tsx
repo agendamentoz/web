@@ -23,7 +23,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 
-export default function TraineesList() {
+export default function TraineesList () {
   const userService = getService("user") as UserService;
 
   const { t } = useTranslation();
@@ -36,6 +36,16 @@ export default function TraineesList() {
     queryKey: ["trainees"],
     queryFn: () => userService.list({ profile: "trainee" }),
   });
+
+  const { data: supervisors = [] } = useQuery({
+    queryKey: ["supervisors"],
+    queryFn: () => userService.list({ profile: "supervisor" }),
+  });
+
+  const supervisorsMap = supervisors.reduce((acc, sup) => {
+    acc[sup.id] = sup;
+    return acc;
+  }, {} as Record<string, typeof supervisors[0]>);
 
   const deleteMutation = useMutation({
     mutationFn: userService.delete,
@@ -50,11 +60,20 @@ export default function TraineesList() {
     },
   });
 
-  const filteredTrainees = trainees.filter(
-    (trainee) =>
-      trainee.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      trainee.email.toLowerCase().includes(searchTerm.toLowerCase()),
-  );
+  const filteredTrainees = trainees
+    .filter(
+      (trainee) =>
+        trainee.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        trainee.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        (supervisorsMap[trainee.userId || ""]?.name || "").toLowerCase().includes(searchTerm.toLowerCase()),
+    )
+    .map((trainee) => ({
+      ...trainee,
+      supervisorName: supervisorsMap[trainee.userId || ""]?.name || "-",
+    }))
+    .sort((a, b) => {
+      return a.supervisorName.localeCompare(b.supervisorName);
+    });
 
   return (
     <section className="space-y-6">
@@ -97,6 +116,7 @@ export default function TraineesList() {
               <Table>
                 <TableHeader>
                   <TableRow>
+                    <TableHead>{t("trainees.fields.supervisor")}</TableHead>
                     <TableHead>{t("users.fields.name")}</TableHead>
                     <TableHead>{t("users.fields.email")}</TableHead>
                     <TableHead className="text-center">{t("common.active")}</TableHead>
@@ -106,6 +126,7 @@ export default function TraineesList() {
                 <TableBody>
                   {filteredTrainees.map((trainee) => (
                     <TableRow key={trainee.id}>
+                      <TableCell>{trainee.supervisorName}</TableCell>
                       <TableCell className="font-medium">{trainee.name}</TableCell>
                       <TableCell>{trainee.email}</TableCell>
                       <TableCell className="text-center">
@@ -117,10 +138,18 @@ export default function TraineesList() {
                       </TableCell>
                       <TableCell className="text-right">
                         <div className="flex justify-end gap-2">
-                          <Button variant="ghost" size="sm" onClick={() => navigate(`/dashboard/trainees/${trainee.id}`)}>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => navigate(`/dashboard/trainees/${trainee.id}`)}
+                          >
                             <Pencil className="h-4 w-4" />
                           </Button>
-                          <Button variant="ghost" size="sm" onClick={() => setDeleteId(trainee.id)}>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => setDeleteId(trainee.id)}
+                          >
                             <Trash2 className="h-4 w-4 text-destructive" />
                           </Button>
                         </div>
@@ -134,7 +163,10 @@ export default function TraineesList() {
         </CardContent>
       </Card>
 
-      <AlertDialog open={!!deleteId} onOpenChange={() => setDeleteId(null)}>
+      <AlertDialog
+        open={!!deleteId}
+        onOpenChange={() => setDeleteId(null)}
+      >
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>{t("users.messages.confirmDelete")}</AlertDialogTitle>

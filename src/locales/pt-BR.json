@@ -257,6 +257,9 @@
     "emptyState": {
       "title": "Nenhum estagiário cadastrado",
       "description": "Comece adicionando seu primeiro estagiário ao sistema"
+    },
+    "validation": {
+      "supervisorRequired": "Supervisor é obrigatório"
     }
   },
   "supervisors": {

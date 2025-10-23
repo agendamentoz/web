@@ -7,9 +7,10 @@ import {
 } from "@/services/support/appointment";
 import { Appointment, AppointmentWithDetails } from "@/types/appointment";
 import { Room } from "@/types/room";
+import { AppointmentService } from "@/types/services.ts";
 import { User } from "@/types/user";
 
-export const appointmentService = {
+export const appointmentService: AppointmentService = {
   async list (): Promise<Appointment[]> {
     const { data, error } = await connect()
       .from("appointments")

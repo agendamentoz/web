@@ -22,7 +22,7 @@ export const createUserSchema = (isEditing: boolean = false) => {
         t("users.validation.emailDomain")
       ),
     active: z.boolean().default(true),
-    supervisorId: z.string().uuid().optional(),
+    supervisorId: z.union([z.string().uuid(), z.literal("")]).refine((val) => val !== "", t("trainees.validation.supervisorRequired") || "Supervisor is required"),
     nickname: z.string().max(50, t("users.validation.nicknameMaxLength")).optional(),
   });
 

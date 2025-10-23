@@ -23,7 +23,7 @@ const ALLOWED_DOMAINS = (import.meta.env.VITE_ALLOWED_EMAIL_DOMAINS || "")
   .filter((domain: string) => domain.length > 0);
 const DEFAULT_TRAINEE_DOMAIN = import.meta.env.VITE_DEFAULT_TRAINEE_EMAIL_DOMAIN || ALLOWED_DOMAINS[0] || "";
 
-export default function TraineeForm() {
+export default function TraineeForm () {
   const userService = getService("user") as UserService;
 
   const { t } = useTranslation();
@@ -141,7 +141,11 @@ export default function TraineeForm() {
   return (
     <section className="space-y-6">
       <div className="flex items-center gap-4">
-        <Button variant="ghost" size="icon" onClick={() => navigate(-1)}>
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={() => navigate(-1)}
+        >
           <ArrowLeft className="h-4 w-4" />
         </Button>
         <div>
@@ -158,14 +162,20 @@ export default function TraineeForm() {
         </CardHeader>
         <CardContent>
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+            <form
+              onSubmit={form.handleSubmit(onSubmit)}
+              className="space-y-6"
+            >
               <FormField
                 control={form.control}
                 name="supervisorId"
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>{t("trainees.fields.supervisor")}</FormLabel>
-                    <Select onValueChange={field.onChange} value={field.value}>
+                    <Select
+                      onValueChange={field.onChange}
+                      value={field.value}
+                    >
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder={t("trainees.fields.selectSupervisor")} />
@@ -173,7 +183,10 @@ export default function TraineeForm() {
                       </FormControl>
                       <SelectContent className="bg-background z-50">
                         {supervisors.map((supervisor) => (
-                          <SelectItem key={supervisor.id} value={supervisor.id}>
+                          <SelectItem
+                            key={supervisor.id}
+                            value={supervisor.id}
+                          >
                             {supervisor.name}
                           </SelectItem>
                         ))}
@@ -184,33 +197,38 @@ export default function TraineeForm() {
                 )}
               />
 
-              <FormField
-                control={form.control}
-                name="name"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t("users.fields.name")}</FormLabel>
-                    <FormControl>
-                      <Input placeholder={t("users.fields.namePlaceholder")} {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="nickname"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t("users.fields.nickname")}</FormLabel>
-                    <FormControl>
-                      <Input placeholder={t("users.fields.nicknamePlaceholder")} {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+              <div className="grid grid-cols-1 lg:grid-cols-8 gap-6">
+                <div className="lg:col-span-5">
+                  <FormField
+                    control={form.control}
+                    name="name"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>{t("users.fields.name")}</FormLabel>
+                        <FormControl>
+                          <Input placeholder={t("users.fields.namePlaceholder")} {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+                <div className="lg:col-span-3">
+                  <FormField
+                    control={form.control}
+                    name="nickname"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>{t("users.fields.nickname")}</FormLabel>
+                        <FormControl>
+                          <Input placeholder={t("users.fields.nicknamePlaceholder")} {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+              </div>
 
               <FormField
                 control={form.control}
@@ -226,13 +244,20 @@ export default function TraineeForm() {
                         disabled={isEditing}
                         className="flex-1"
                       />
-                      <Select value={emailDomain} onValueChange={handleEmailDomainChange} disabled={isEditing}>
+                      <Select
+                        value={emailDomain}
+                        onValueChange={handleEmailDomainChange}
+                        disabled={isEditing}
+                      >
                         <SelectTrigger className="w-[220px]">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent className="bg-background z-50">
                           {ALLOWED_DOMAINS.map((domain) => (
-                            <SelectItem key={domain} value={domain}>
+                            <SelectItem
+                              key={domain}
+                              value={domain}
+                            >
                               {domain}
                             </SelectItem>
                           ))}
@@ -312,7 +337,10 @@ export default function TraineeForm() {
                 render={({ field }) => (
                   <FormItem className="flex flex-row items-start space-x-3 space-y-0">
                     <FormControl>
-                      <Checkbox checked={field.value} onCheckedChange={field.onChange} />
+                      <Checkbox
+                        checked={field.value}
+                        onCheckedChange={field.onChange}
+                      />
                     </FormControl>
                     <div className="space-y-1 leading-none">
                       <FormLabel>{t("users.fields.active")}</FormLabel>
@@ -322,10 +350,17 @@ export default function TraineeForm() {
               />
 
               <div className="flex gap-2">
-                <Button type="submit" disabled={mutation.isPending}>
+                <Button
+                  type="submit"
+                  disabled={mutation.isPending}
+                >
                   {mutation.isPending ? t("common.saving") : t("common.save")}
                 </Button>
-                <Button type="button" variant="outline" onClick={() => navigate("/dashboard/trainees/list")}>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => navigate("/dashboard/trainees/list")}
+                >
                   {t("common.cancel")}
                 </Button>
               </div>

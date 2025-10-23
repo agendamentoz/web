@@ -1,7 +1,8 @@
 import { connect } from "@/integrations/supabase/client";
 import { Room } from "@/types/room";
+import { RoomService } from "@/types/services.ts";
 
-export const roomService = {
+export const roomService: RoomService = {
   async list(options?: { limit?: number }): Promise<Room[]> {
     let query = connect()
       .from('rooms')
@@ -84,7 +85,7 @@ export const roomService = {
   },
 
   async update(id: string, data: Partial<Room>): Promise<Room> {
-    const updateData: any = {};
+    const updateData: Record<string, unknown> = {};
     if (data.description !== undefined) updateData.description = data.description;
     if (data.color !== undefined) updateData.color = data.color;
     if (data.textColor !== undefined) updateData.text_color = data.textColor;
