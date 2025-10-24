@@ -119,7 +119,7 @@
       "invalidCredentials": "Credenciais inválidas",
       "loginFailed": "Whoops! Revise seu usuário ou matrícula, o domínio, a senha e tente novamente. Por questões de segurança entre em contato com um administrador e solicite uma redefinição de senha caso necessário.",
       "signInToContinue": "Entre para continuar",
-      "enterEmailPassword": "Digite seu e-mail e senha abaixo para acessar sua conta",
+      "enterEmailPassword": "Digite seu usuário ou matrícula, selecione o domínio e informe sua senha abaixo para acessar sua conta",
       "rememberMe": "Lembrar de mim",
       "forgotPassword": "Esqueceu sua senha?",
       "dontHaveAccount": "Não tem uma conta?",

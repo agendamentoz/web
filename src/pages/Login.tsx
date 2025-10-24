@@ -85,7 +85,7 @@ const Login = () => {
               <div className="grid gap-2">
                 <div className="grid gap-1">
                   <Label htmlFor="email">{t("pages.auth.email")}</Label>
-                  <div className="flex gap-2">
+                  <div className="flex flex-col gap-2 xs:flex-row">
                     <Input
                       id="emailUser"
                       placeholder={t("pages.auth.emailUsername")}
@@ -107,7 +107,7 @@ const Login = () => {
                       }}
                       disabled={isLoading}
                     >
-                      <SelectTrigger className="w-[190px]">
+                      <SelectTrigger className="w-full xs:w-[190px]">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent className="bg-background z-50">
