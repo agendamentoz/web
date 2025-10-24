@@ -1,3 +1,5 @@
+import { cn } from "@/lib/utils.ts";
+
 interface AppointmentEventCardProps {
   isMobile: boolean;
   roomColor: string;
@@ -7,6 +9,7 @@ interface AppointmentEventCardProps {
   userName: string;
   description?: string;
   maxWidth?: string;
+  isMine?: boolean;
 }
 
 export default function Event (props: AppointmentEventCardProps) {
@@ -19,10 +22,15 @@ export default function Event (props: AppointmentEventCardProps) {
     userName,
     description,
     maxWidth,
+    isMine,
   } = props;
   return (
     <div
-      className={`p-1 md:p-2 rounded-sm ${isMobile ? "text-sm" : "text-xs"} h-full w-full relative`}
+      className={cn(
+        "p-1 md:p-2 rounded-sm h-full w-full relative",
+        isMobile ? "text-sm" : "text-xs",
+        isMine ? "shimmer-effect" : "",
+      )}
       style={{
         backgroundColor: roomColor,
         color: textColor,

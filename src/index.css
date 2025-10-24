@@ -201,6 +201,10 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     cursor: pointer;
 }
 
+.pulse-rainbow {
+    animation: pulse-rainbow-effect 3s ease-in-out infinite;
+}
+
 @keyframes pulse-rainbow-effect {
     0%, 100% {
         background-color: rgb(239, 68, 68); /* red */
@@ -232,6 +236,30 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     }
 }
 
-.pulse-rainbow {
-    animation: pulse-rainbow-effect 3s ease-in-out infinite;
+.shimmer-effect {
+    position: relative;
+    overflow: hidden;
+}
+
+.shimmer-effect::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.5) 50%,
+            transparent
+    );
+    animation: shimmer 2s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
 }

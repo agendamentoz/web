@@ -108,13 +108,11 @@ export default function CalendarPage () {
     },
   });
 
-  // Convert appointments to FullCalendar events
   const events: EventInput[] = useMemo(() => {
     const result: EventInput[] = [];
     const today = new Date();
     const weekStart = startOfWeek(today, { weekStartsOn: 1 });
 
-    // Filter appointments if showing only user's appointments
     const filteredAppointments = showOnlyMyAppointments && user?.id
       ? appointments.filter(apt => apt.userId === user.id)
       : appointments;
@@ -303,6 +301,7 @@ export default function CalendarPage () {
                   title={arg.event.title}
                   userName={apt.userName}
                   description={apt.description}
+                  isMine={apt.userId === user.id}
                 />
               );
             }}
