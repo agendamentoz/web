@@ -133,7 +133,7 @@ export default function FormInfo ({ open, appointment, onClose, onDelete, occurr
         {appointment && (
           <Tabs
             defaultValue="details"
-            className="w-full bg-muted rounded-sm"
+            className="w-full"
           >
             <TabsList className="grid grid-cols-2 w-full">
               <TabsTrigger value="details">{t("calendar.tabs.details")}</TabsTrigger>
