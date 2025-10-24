@@ -131,6 +131,7 @@
       "passwordReset": {
         "title": "Redefinir Senha do Usuário",
         "subtitle": "Digite o e-mail do usuário e a nova senha",
+        "header": "Redefinição de Senha",
         "userEmail": "E-mail do Usuário",
         "newPassword": "Nova Senha",
         "confirmPassword": "Confirmar Nova Senha",

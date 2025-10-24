@@ -93,16 +93,29 @@ export default function RoomsList () {
             <div className="border border-border rounded-sm">
               <Table>
                 <TableHeader>
-                  <TableRow>
-                    <TableHead>{t("rooms.fields.description")}</TableHead>
-                    <TableHead className="text-center">{t("common.active")}</TableHead>
-                    <TableHead className="text-right">{t("common.actions")}</TableHead>
+                <TableRow>
+                <TableHead>{t("rooms.fields.description")}</TableHead>
+                <TableHead className="text-center">{t("rooms.fields.color")}</TableHead>
+                <TableHead className="text-center">{t("common.active")}</TableHead>
+                  <TableHead className="text-right">{t("common.actions")}</TableHead>
                   </TableRow>
-                </TableHeader>
+                 </TableHeader>
                 <TableBody>
                   {filteredRooms.map((room) => (
                     <TableRow key={room.id}>
                       <TableCell className="font-medium">{room.description}</TableCell>
+                      <TableCell className="text-center">
+                        <div className="flex items-center justify-center gap-2">
+                          <div
+                            className="w-6 h-6 rounded border border-border"
+                            style={{ backgroundColor: room.color }}
+                            title={`${t("rooms.fields.color")}: ${room.color}`}
+                          />
+                          <span className="text-xs text-muted-foreground font-mono">
+                            {room.color.toUpperCase()}
+                          </span>
+                        </div>
+                      </TableCell>
                       <TableCell className="text-center">
                         {room.active ? (
                           <Badge variant="default">{t("common.active")}</Badge>
