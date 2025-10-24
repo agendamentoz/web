@@ -1,6 +1,6 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { createPasswordSchema, createAccountSchema, PasswordFormData, AccountFormData } from "@/schemas/passwordSchema";
+import { createPasswordSchema, updateAccountSchema, PasswordFormData, AccountFormData } from "@/schemas/passwordSchema";
 import { useTranslation } from "@/hooks/useTranslation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -29,9 +29,8 @@ export default function Account () {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const accountForm = useForm<AccountFormData>({
-    resolver: zodResolver(createAccountSchema()),
+    resolver: zodResolver(updateAccountSchema()),
     defaultValues: {
-      name: "",
       nickname: "",
     },
   });
@@ -47,7 +46,6 @@ export default function Account () {
   useEffect(() => {
     if (authUser) {
       accountForm.reset({
-        name: authUser.name,
         nickname: authUser.nickname || "",
       });
     }
@@ -163,25 +161,6 @@ export default function Account () {
               onSubmit={accountForm.handleSubmit(onAccountSubmit)}
               className="space-y-6"
             >
-              <FormField
-                control={accountForm.control}
-                name="name"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t("users.fields.name")}</FormLabel>
-                    <FormControl>
-                      <Input
-                        placeholder={t("users.fields.namePlaceholder")}
-                        {...field}
-                        disabled
-                        className="bg-muted"
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
               <FormField
                 control={accountForm.control}
                 name="nickname"

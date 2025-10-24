@@ -13,17 +13,13 @@ export const createPasswordSchema = () => {
   });
 };
 
-export const createAccountSchema = () => {
+export const updateAccountSchema = () => {
   const { t } = useTranslation();
 
   return z.object({
-    name: z
-      .string()
-      .min(2, t("users.validation.nameMinLength"))
-      .max(100, t("users.validation.nameMaxLength")),
     nickname: z.string().max(20, t("users.validation.nicknameMaxLength")).optional(),
   });
 };
 
 export type PasswordFormData = z.infer<ReturnType<typeof createPasswordSchema>>;
-export type AccountFormData = z.infer<ReturnType<typeof createAccountSchema>>;
+export type AccountFormData = z.infer<ReturnType<typeof updateAccountSchema>>;
