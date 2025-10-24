@@ -154,12 +154,10 @@ export default function FormInfo ({ open, appointment, onClose, onDelete, occurr
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {appointment.recurrence !== "none" && (
-                    <div className="sm:col-span-2">
-                      <p className="text-sm font-medium text-muted-foreground">{t("calendar.fields.recurrence")}</p>
-                      <p className="text-lg">{t(`calendar.recurrence.${appointment.recurrence}`)}</p>
-                    </div>
-                  )}
+                  <div className="sm:col-span-2">
+                    <p className="text-sm font-medium text-muted-foreground">{t("calendar.fields.recurrence")}</p>
+                    <p className="text-lg">{t(`calendar.recurrence.${appointment.recurrence}`)}</p>
+                  </div>
 
                   <div>
                     <p className="text-sm font-medium text-muted-foreground">{t(dateLabelKey)}</p>

@@ -24,6 +24,7 @@ import TraineesOverview from "./pages/dashboard/trainees/index";
 import TraineesList from "./pages/dashboard/trainees/list";
 import DashboardHome from "./pages/DashboardHome";
 import Login from "./pages/Login";
+import PasswordReset from "./pages/PasswordReset";
 import NotFound from "./pages/NotFound";
 import ResidenceForm from "./pages/residence/ResidenceForm";
 import ResidenceHome from "./pages/residence/ResidenceHome.tsx";
@@ -171,6 +172,12 @@ const App = () => {
                     <Route
                       path="account"
                       element={<Account />}
+                    />
+
+                    {/* Password Reset routes */}
+                    <Route
+                      path="password-reset"
+                      element={<PasswordReset />}
                     />
                   </Route>
                   {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

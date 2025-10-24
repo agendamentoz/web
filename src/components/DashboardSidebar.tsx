@@ -1,5 +1,5 @@
 import { useUserRole } from "@/hooks/useUserRole.ts";
-import { Building2, Calendar, GraduationCap, Home, UserCheck } from "lucide-react";
+import { Building2, Calendar, GraduationCap, Home, UserCheck, KeySquare } from "lucide-react";
 import { NavLink } from "react-router-dom";
 import { useTranslation } from "@/hooks/useTranslation";
 import {
@@ -29,6 +29,12 @@ export function DashboardSidebar() {
         { icon: Building2, label: "rooms", href: "/dashboard/rooms" },
         { icon: UserCheck, label: "supervisors", href: "/dashboard/supervisors" },
         { icon: GraduationCap, label: "trainees", href: "/dashboard/trainees" },
+      ],
+    })
+    navigationItems.push({
+      group: "administration",
+      items: [
+        { icon: KeySquare, label: "passwordReset", href: "/dashboard/password-reset" },
       ],
     })
   }

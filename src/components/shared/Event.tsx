@@ -31,7 +31,7 @@ export default function Event (props: AppointmentEventCardProps) {
       }}
     >
       {isNonRecurring && (
-        <div className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full animate-pulse rainbow" />
+        <div className="absolute top-1 right-1 w-[10px] h-[10px] bg-white rounded-full pulse-rainbow" />
       )}
       <div className="font-medium truncate">{title}</div>
       <div className="truncate opacity-90">

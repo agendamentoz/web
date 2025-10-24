@@ -44,7 +44,9 @@
     "calendar": "Agendamentos",
     "schedule": "Agenda",
     "home": "Início",
-    "logout": "Sair"
+    "logout": "Sair",
+    "passwordReset": "Redefinir Senha",
+    "administration": "Administração"
   },
   "pages": {
     "index": {
@@ -125,7 +127,20 @@
       "termsOfService": "Termos de Serviço",
       "privacyPolicy": "Política de Privacidade",
       "agreeToTerms": "Ao clicar em continuar, você concorda com nossos",
-      "and": "e"
+      "and": "e",
+      "passwordReset": {
+        "title": "Redefinir Senha do Usuário",
+        "subtitle": "Digite o e-mail do usuário e a nova senha",
+        "userEmail": "E-mail do Usuário",
+        "newPassword": "Nova Senha",
+        "confirmPassword": "Confirmar Nova Senha",
+        "resetPassword": "Redefinir Senha",
+        "resetting": "Redefinindo...",
+        "passwordMismatch": "As senhas não coincidem",
+        "passwordTooShort": "A senha deve ter pelo menos 6 caracteres",
+        "resetSuccess": "Senha redefinida com sucesso",
+        "resetFailed": "Falha ao redefinir senha"
+      }
     }
   },
   "messages": {
@@ -333,7 +348,7 @@
       "descriptionPlaceholder": "Ex: CAMILA"
     },
     "recurrence": {
-      "none": "Nenhuma (data específica)",
+      "none": "Sem recorrência",
       "weekly": "Semanal",
       "biweekly": "Quinzenal"
     },
