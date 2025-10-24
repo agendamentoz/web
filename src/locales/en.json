@@ -272,7 +272,13 @@
       "description": "Start by adding your first trainee to the system"
     },
     "validation": {
-      "supervisorRequired": "Supervisor is required"
+    "supervisorRequired": "Supervisor is required"
+    },
+      "messages": {
+      "created": "Trainee created successfully!",
+      "updated": "Trainee updated successfully!",
+      "deleted": "Trainee deleted successfully!",
+      "error": "Error saving trainee. Please try again."
     }
   },
   "supervisors": {
@@ -282,8 +288,14 @@
     "addNew": "New Supervisor",
     "viewAll": "View All",
     "emptyState": {
-      "title": "No supervisors yet",
-      "description": "Start by adding your first supervisor to the system"
+    "title": "No supervisors yet",
+    "description": "Start by adding your first supervisor to the system"
+    },
+      "messages": {
+      "created": "Supervisor created successfully!",
+      "updated": "Supervisor updated successfully!",
+      "deleted": "Supervisor deleted successfully!",
+      "error": "Error saving supervisor. Please try again."
     }
   },
   "users": {
@@ -301,12 +313,13 @@
       "active": "Active"
     },
     "validation": {
-      "nameMinLength": "Name must be at least 2 characters",
-      "nameMaxLength": "Name cannot exceed 100 characters",
-      "nicknameMaxLength": "Nickname cannot exceed 20 characters",
-      "emailInvalid": "Invalid email address",
-      "emailDomain": "Email must be from an allowed domain",
-      "passwordMinLength": "Password must be at least 6 characters",
+    "nameMinLength": "Name must be at least 2 characters",
+    "nameMaxLength": "Name cannot exceed 100 characters",
+    "nicknameRequired": "Nickname is required",
+    "nicknameMaxLength": "Nickname cannot exceed 20 characters",
+    "emailInvalid": "Invalid email address",
+    "emailDomain": "Email must be from an allowed domain",
+    "passwordMinLength": "Password must be at least 6 characters",
       "passwordMismatch": "Passwords do not match"
     },
     "messages": {
@@ -400,6 +413,7 @@
     "changePassword": "Change Password",
     "newPassword": "New Password",
     "confirmPassword": "Confirm New Password",
+    "nicknameInfo": "This is the name that will be displayed in the system for identification.",
     "passwordChanged": "Password changed successfully!",
     "error": "Error changing password. Please try again."
   }

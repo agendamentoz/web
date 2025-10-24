@@ -1,6 +1,6 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { createPasswordSchema, updateAccountSchema, PasswordFormData, AccountFormData } from "@/schemas/passwordSchema";
+import { updatePasswordSchema, updateAccountSchema, PasswordFormData, AccountFormData } from "@/schemas/passwordSchema";
 import { useTranslation } from "@/hooks/useTranslation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -36,7 +36,7 @@ export default function Account () {
   });
 
   const passwordForm = useForm<PasswordFormData>({
-    resolver: zodResolver(createPasswordSchema()),
+    resolver: zodResolver(updatePasswordSchema()),
     defaultValues: {
       newPassword: "",
       confirmPassword: "",
@@ -174,6 +174,7 @@ export default function Account () {
                   </FormItem>
                 )}
               />
+              <small className="text-xs ml-1 mt-1 text-muted-foreground">{t("account.nicknameInfo")}</small>
 
               <div className="flex gap-2">
                 <Button

@@ -23,15 +23,15 @@ const ALLOWED_DOMAINS = (import.meta.env.VITE_ALLOWED_EMAIL_DOMAINS || "")
   .filter((domain: string) => domain.length > 0);
 const DEFAULT_SUPERVISOR_DOMAIN = import.meta.env.VITE_DEFAULT_SUPERVISOR_EMAIL_DOMAIN || ALLOWED_DOMAINS[0] || "";
 
-export default function SupervisorForm() {
-  const userService = getService('user') as UserService;
+export default function SupervisorForm () {
+  const userService = getService("user") as UserService;
 
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { id } = useParams();
   const queryClient = useQueryClient();
   const isEditing = !!id;
-  
+
   const [emailUser, setEmailUser] = useState("");
   const [emailDomain, setEmailDomain] = useState(DEFAULT_SUPERVISOR_DOMAIN);
   const [showPassword, setShowPassword] = useState(false);
@@ -70,7 +70,7 @@ export default function SupervisorForm() {
       const [userPart, domainPart] = user.email.split("@");
       setEmailUser(userPart);
       setEmailDomain("@" + domainPart);
-      
+
       form.reset({
         name: user.name,
         email: user.email,
@@ -90,7 +90,7 @@ export default function SupervisorForm() {
       if (isEditing) {
         return userService.update(id, data);
       }
-      
+
       // Check if user exists
       const existingUser = await userService.getByEmail(data.email);
       if (existingUser) {
@@ -100,7 +100,7 @@ export default function SupervisorForm() {
         }
         return userService.addProfile(data.email, "supervisor");
       }
-      
+
       // Create new user with supervisor profile
       return userService.create({
         name: data.name,
@@ -113,11 +113,11 @@ export default function SupervisorForm() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["supervisors"] });
       queryClient.invalidateQueries({ queryKey: ["users"] });
-      toast.success(isEditing ? t("users.messages.updated") : t("users.messages.created"));
+      toast.success(isEditing ? t("supervisors.messages.updated") : t("supervisors.messages.created"));
       navigate("/dashboard/supervisors/list");
     },
     onError: (error: Error) => {
-      toast.error(error.message || t("users.messages.error"));
+      toast.error(error.message || t("supervisors.messages.error"));
     },
   });
 
@@ -130,7 +130,11 @@ export default function SupervisorForm() {
   return (
     <section className="space-y-6">
       <div className="flex items-center gap-4">
-        <Button variant="ghost" size="icon" onClick={() => navigate(-1)}>
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={() => navigate(-1)}
+        >
           <ArrowLeft className="h-4 w-4" />
         </Button>
         <div>
@@ -149,7 +153,10 @@ export default function SupervisorForm() {
         </CardHeader>
         <CardContent>
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+            <form
+              onSubmit={form.handleSubmit(onSubmit)}
+              className="space-y-6"
+            >
               <FormField
                 control={form.control}
                 name="name"
@@ -202,14 +209,20 @@ export default function SupervisorForm() {
                         </SelectTrigger>
                         <SelectContent className="bg-background z-50">
                           {ALLOWED_DOMAINS.map((domain) => (
-                            <SelectItem key={domain} value={domain}>
+                            <SelectItem
+                              key={domain}
+                              value={domain}
+                            >
                               {domain}
                             </SelectItem>
                           ))}
                         </SelectContent>
                       </Select>
                       {/* Hidden input to connect to form validation */}
-                      <input type="hidden" {...field} value={emailUser + emailDomain} />
+                      <input
+                        type="hidden" {...field}
+                        value={emailUser + emailDomain}
+                      />
                     </div>
                     <FormMessage />
                   </FormItem>
@@ -292,7 +305,10 @@ export default function SupervisorForm() {
                 render={({ field }) => (
                   <FormItem className="flex flex-row items-start space-x-3 space-y-0">
                     <FormControl>
-                      <Checkbox checked={field.value} onCheckedChange={field.onChange} />
+                      <Checkbox
+                        checked={field.value}
+                        onCheckedChange={field.onChange}
+                      />
                     </FormControl>
                     <div className="space-y-1 leading-none">
                       <FormLabel>{t("users.fields.active")}</FormLabel>
@@ -302,10 +318,17 @@ export default function SupervisorForm() {
               />
 
               <div className="flex gap-2">
-                <Button type="submit" disabled={mutation.isPending}>
+                <Button
+                  type="submit"
+                  disabled={mutation.isPending}
+                >
                   {mutation.isPending ? t("common.saving") : t("common.save")}
                 </Button>
-                <Button type="button" variant="outline" onClick={() => navigate(-1)}>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => navigate(-1)}
+                >
                   {t("common.cancel")}
                 </Button>
               </div>

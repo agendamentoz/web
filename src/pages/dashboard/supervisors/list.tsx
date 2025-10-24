@@ -23,7 +23,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 
-export default function SupervisorsList() {
+export default function SupervisorsList () {
   const userService = getService("user") as UserService;
 
   const { t } = useTranslation();
@@ -41,11 +41,11 @@ export default function SupervisorsList() {
     mutationFn: userService.delete,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["supervisors"] });
-      toast.success(t("users.messages.deleted"));
+      toast.success(t("supervisors.messages.deleted"));
       setDeleteId(null);
     },
     onError: () => {
-      toast.error(t("users.messages.error"));
+      toast.error(t("supervisors.messages.error"));
     },
   });
 
@@ -116,10 +116,18 @@ export default function SupervisorsList() {
                       </TableCell>
                       <TableCell className="text-right">
                         <div className="flex justify-end gap-2">
-                          <Button variant="ghost" size="sm" onClick={() => navigate(`/dashboard/supervisors/${supervisor.id}`)}>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => navigate(`/dashboard/supervisors/${supervisor.id}`)}
+                          >
                             <Pencil className="h-4 w-4" />
                           </Button>
-                          <Button variant="ghost" size="sm" onClick={() => setDeleteId(supervisor.id)}>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => setDeleteId(supervisor.id)}
+                          >
                             <Trash2 className="h-4 w-4 text-destructive" />
                           </Button>
                         </div>
@@ -133,7 +141,10 @@ export default function SupervisorsList() {
         </CardContent>
       </Card>
 
-      <AlertDialog open={!!deleteId} onOpenChange={() => setDeleteId(null)}>
+      <AlertDialog
+        open={!!deleteId}
+        onOpenChange={() => setDeleteId(null)}
+      >
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>{t("users.messages.confirmDelete")}</AlertDialogTitle>

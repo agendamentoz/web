@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { useTranslation } from "@/hooks/useTranslation";
 
-export const createPasswordSchema = () => {
+export const updatePasswordSchema = () => {
   const { t } = useTranslation();
 
   return z.object({
@@ -14,12 +14,12 @@ export const createPasswordSchema = () => {
 };
 
 export const updateAccountSchema = () => {
-  const { t } = useTranslation();
+const { t } = useTranslation();
 
-  return z.object({
-    nickname: z.string().max(20, t("users.validation.nicknameMaxLength")).optional(),
-  });
+return z.object({
+nickname: z.string().min(1, t("users.validation.nicknameRequired")).max(20, t("users.validation.nicknameMaxLength")),
+});
 };
 
-export type PasswordFormData = z.infer<ReturnType<typeof createPasswordSchema>>;
+export type PasswordFormData = z.infer<ReturnType<typeof updatePasswordSchema>>;
 export type AccountFormData = z.infer<ReturnType<typeof updateAccountSchema>>;

@@ -51,12 +51,12 @@ export default function TraineesList () {
     mutationFn: userService.delete,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["trainees"] });
-      toast.success(t("users.messages.deleted"));
+      toast.success(t("trainees.messages.deleted"));
       setDeleteId(null);
     },
     onError: (error) => {
       console.error("Delete error:", error);
-      toast.error(t("users.messages.deleteError") || t("users.messages.error"));
+      toast.error(t("trainees.messages.error"));
     },
   });
 

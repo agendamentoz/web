@@ -124,11 +124,11 @@ export default function TraineeForm () {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["trainees"] });
       queryClient.invalidateQueries({ queryKey: ["users"] });
-      toast.success(isEditing ? t("users.messages.updated") : t("users.messages.created"));
+      toast.success(isEditing ? t("trainees.messages.updated") : t("trainees.messages.created"));
       navigate("/dashboard/trainees/list");
     },
     onError: (error: Error) => {
-      toast.error(error.message || t("users.messages.error"));
+      toast.error(error.message || t("trainees.messages.error"));
     },
   });
 
