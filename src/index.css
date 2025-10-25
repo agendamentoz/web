@@ -108,6 +108,10 @@ All colors MUST be HSL.
     font-size: 0.8rem;
 }
 
+.fc-timegrid-event .fc-event-main {
+    padding: 0 !important;
+}
+
 .fc .fc-button {
     text-transform: capitalize;
     font-weight: 500;
@@ -176,11 +180,6 @@ All colors MUST be HSL.
         padding: 0.5rem 0;
     }
 
-    .fc .fc-event {
-        min-height: 50px !important;
-        padding: 0.25rem;
-    }
-
     .fc .fc-timegrid-slot-label {
         font-size: 0.75rem;
         padding: 0.25rem;
@@ -199,6 +198,29 @@ All colors MUST be HSL.
 input[type="date"]::-webkit-calendar-picker-indicator,
 input[type="time"]::-webkit-calendar-picker-indicator {
     cursor: pointer;
+}
+
+.non-recurrency {
+    width: 0;
+    height: 0;
+    border-top: 16px solid black;
+    border-right: 16px solid transparent;
+    animation: non-recurrency-effect 3s ease-in-out infinite;
+}
+
+@keyframes non-recurrency-effect {
+    0% {
+        filter: drop-shadow(0 0 0 rgba(239, 68, 68, 0.7))
+        drop-shadow(0 0 0 rgba(239, 68, 68, 0.4));
+    }
+    50% {
+        filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.6))
+        drop-shadow(0 0 15px rgba(239, 68, 68, 0.3));
+    }
+    100% {
+        filter: drop-shadow(0 0 0 rgba(239, 68, 68, 0.7))
+        drop-shadow(0 0 0 rgba(239, 68, 68, 0.4));
+    }
 }
 
 .pulse-rainbow {

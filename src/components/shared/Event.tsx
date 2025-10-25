@@ -27,7 +27,7 @@ export default function Event (props: AppointmentEventCardProps) {
   return (
     <div
       className={cn(
-        "p-1 md:p-2 rounded-sm h-full w-full relative",
+        "p-1 px-2 md:p-2 rounded-sm h-full w-full relative",
         isMobile ? "text-sm" : "text-xs",
         isMine ? "shimmer-effect" : "",
       )}
@@ -39,14 +39,16 @@ export default function Event (props: AppointmentEventCardProps) {
       }}
     >
       {isNonRecurring && (
-        <div className="absolute top-1 right-1 w-[10px] h-[10px] bg-white rounded-full pulse-rainbow" />
+        <div className="absolute top-0 left-0 non-recurrency z-10" />
       )}
-      <div className="font-medium truncate">{title}</div>
-      <div className="truncate opacity-90">
-        {userName}
-        {description && (
-          <span className=""> | {description}</span>
-        )}
+      <div className="relative z-0">
+        <div className="font-medium truncate">{title}</div>
+        <div className="truncate opacity-90">
+          {userName}
+          {description && (
+            <span className=""> | {description}</span>
+          )}
+        </div>
       </div>
     </div>
   );

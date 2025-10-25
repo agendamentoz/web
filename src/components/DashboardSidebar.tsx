@@ -11,10 +11,18 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  useSidebar,
 } from "@/components/ui/sidebar";
 
-export function DashboardSidebar() {
+export function DashboardSidebar () {
   const { isAdmin } = useUserRole();
+  const { isMobile, setOpenMobile } = useSidebar();
+
+  const handleLinkClick = () => {
+    if (isMobile) {
+      setOpenMobile(false);
+    }
+  };
 
   const navigationItems = [
     {
@@ -30,13 +38,13 @@ export function DashboardSidebar() {
         { icon: UserCheck, label: "supervisors", href: "/dashboard/supervisors" },
         { icon: GraduationCap, label: "trainees", href: "/dashboard/trainees" },
       ],
-    })
+    });
     navigationItems.push({
       group: "administration",
       items: [
         { icon: KeySquare, label: "passwordReset", href: "/dashboard/password-reset" },
       ],
-    })
+    });
   }
 
   const { t } = useTranslation();
@@ -52,6 +60,7 @@ export function DashboardSidebar() {
                 <SidebarMenuButton asChild>
                   <NavLink
                     to="/dashboard"
+                    onClick={handleLinkClick}
                     className={({ isActive }) => (isActive ? "bg-muted text-primary font-medium" : "hover:bg-muted/50")}
                   >
                     <Home className="h-4 w-4" />
@@ -74,6 +83,7 @@ export function DashboardSidebar() {
                     <SidebarMenuButton asChild>
                       <NavLink
                         to={item.href}
+                        onClick={handleLinkClick}
                         className={({ isActive }) =>
                           isActive ? "bg-muted text-primary font-medium" : "hover:bg-muted/50"
                         }

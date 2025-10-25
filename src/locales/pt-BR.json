@@ -117,7 +117,7 @@
       "password": "Senha",
       "signIn": "Entrar",
       "invalidCredentials": "Credenciais inválidas",
-      "loginFailed": "Whoops! Revise seu usuário ou matrícula, o domínio, a senha e tente novamente. Por questões de segurança entre em contato com um administrador e solicite uma redefinição de senha caso necessário.",
+      "loginFailed": "Eitaaa! Revise seu usuário ou matrícula, o domínio, a senha e tente novamente. Entre em contato com um administrador e solicite uma redefinição de senha, caso necessário.",
       "signInToContinue": "Entre para continuar",
       "enterEmailPassword": "Digite seu usuário ou matrícula, selecione o domínio e informe sua senha abaixo para acessar sua conta",
       "rememberMe": "Lembrar de mim",
