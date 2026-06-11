@@ -15,6 +15,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { useAuth } from "@/contexts/AuthContext";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useTranslation } from "@/hooks/useTranslation";
+import { getParameter, setParameter } from "@/lib/parameters";
 import { getService } from "@/services";
 import { AppointmentService, RoomService, UserService } from "@/types/services";
 import { EventClickArg, EventInput } from "@fullcalendar/core";
@@ -78,7 +79,9 @@ export default function CalendarPage () {
   const [selectedAppointment, setSelectedAppointment] = useState<(typeof appointments)[0] | null>(null);
   const [selectedOccurrenceDate, setSelectedOccurrenceDate] = useState<string | null>(null);
   const [openForm, setOpenForm] = useState<boolean>(false);
-  const [showOnlyMyAppointments, setShowOnlyMyAppointments] = useState<boolean>(false);
+  const [showOnlyMyAppointments, setShowOnlyMyAppointments] = useState<boolean>(
+    Boolean(getParameter("showOnlyMyAppointments", false))
+  );
 
   const { data: appointments = [], refetch } = useQuery({
     queryKey: ["appointments"],
@@ -204,7 +207,11 @@ export default function CalendarPage () {
             <Checkbox
               id="my-appointments"
               checked={showOnlyMyAppointments}
-              onCheckedChange={(checked) => setShowOnlyMyAppointments(checked as boolean)}
+              onCheckedChange={(checked) => {
+                const value = checked as boolean;
+                setShowOnlyMyAppointments(value);
+                setParameter("showOnlyMyAppointments", value);
+              }}
             />
             <label
               htmlFor="my-appointments"
@@ -267,7 +274,7 @@ export default function CalendarPage () {
             locale="pt-br"
             slotMinTime={WORKING_HOURS_START}
             slotMaxTime={WORKING_HOURS_END}
-            slotDuration="00:30"
+            slotDuration="01:00"
             height="auto"
             allDaySlot={false}
             hiddenDays={hiddenDays}

@@ -12,7 +12,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/shared/EmptyState";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function RoomsOverview() {
   const roomService = getService('room') as RoomService;
@@ -23,13 +23,26 @@ export default function RoomsOverview() {
   const { isAdmin } = useUserRole();
 
   const { data: rooms = [], isLoading } = useQuery({
-    queryKey: ["rooms", "recent"],
-    queryFn: () => roomService.list({ limit: 5 }),
+    queryKey: ["rooms"],
+    queryFn: () => roomService.list(),
   });
 
-  const filteredRooms = rooms.filter((room) =>
-    room.description.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const recentRooms = rooms.slice(0, 5);
+
+  const submitSearch = () => {
+    const term = searchTerm.trim();
+    if (!term) return;
+    navigate(`list?search=${encodeURIComponent(term)}`);
+  };
+
+  useEffect(() => {
+    const term = searchTerm.trim();
+    if (!term) return;
+    const timer = window.setTimeout(() => {
+      navigate(`list?search=${encodeURIComponent(term)}`);
+    }, 500);
+    return () => window.clearTimeout(timer);
+  }, [searchTerm, navigate]);
 
   return (
     <section className="space-y-6">
@@ -47,6 +60,9 @@ export default function RoomsOverview() {
               className="pl-9 w-48"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") submitSearch();
+              }}
             />
           </div>
           {isAdmin && (
@@ -67,7 +83,7 @@ export default function RoomsOverview() {
         <CardContent>
           {isLoading ? (
             <p className="text-center text-muted-foreground">{t("common.loading")}</p>
-          ) : filteredRooms.length === 0 ? (
+          ) : recentRooms.length === 0 ? (
             <EmptyState
               icon={DoorOpen}
               title={t("rooms.emptyState.title")}
@@ -88,7 +104,7 @@ export default function RoomsOverview() {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {filteredRooms.map((room) => (
+                    {recentRooms.map((room) => (
                       <TableRow
                         key={room.id}
                         className="cursor-pointer hover:bg-muted/50"

@@ -11,7 +11,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/shared/EmptyState";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function TraineesOverview () {
   const userService = getService("user") as UserService;
@@ -21,14 +21,26 @@ export default function TraineesOverview () {
   const [searchTerm, setSearchTerm] = useState("");
 
   const { data: trainees = [], isLoading } = useQuery({
-    queryKey: ["trainees", "recent"],
-    queryFn: () => userService.list({ limit: 5, profile: "trainee" }),
+    queryKey: ["trainees"],
+    queryFn: () => userService.list({ profile: "trainee" }),
   });
 
-  const filteredTrainees = trainees.filter((trainee) =>
-    trainee.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    trainee.email.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const recentTrainees = trainees.slice(0, 5);
+
+  const submitSearch = () => {
+    const term = searchTerm.trim();
+    if (!term) return;
+    navigate(`list?search=${encodeURIComponent(term)}`);
+  };
+
+  useEffect(() => {
+    const term = searchTerm.trim();
+    if (!term) return;
+    const timer = window.setTimeout(() => {
+      navigate(`list?search=${encodeURIComponent(term)}`);
+    }, 500);
+    return () => window.clearTimeout(timer);
+  }, [searchTerm, navigate]);
 
   return (
     <section className="space-y-6">
@@ -46,6 +58,9 @@ export default function TraineesOverview () {
               className="pl-9 w-48"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") submitSearch();
+              }}
             />
           </div>
           <Link to="new">
@@ -64,7 +79,7 @@ export default function TraineesOverview () {
         <CardContent>
           {isLoading ? (
             <p className="text-center text-muted-foreground">{t("common.loading")}</p>
-          ) : filteredTrainees.length === 0 ? (
+          ) : recentTrainees.length === 0 ? (
             <EmptyState
               icon={GraduationCap}
               title={t("trainees.emptyState.title")}
@@ -86,7 +101,7 @@ export default function TraineesOverview () {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {filteredTrainees.map((trainee) => (
+                    {recentTrainees.map((trainee) => (
                       <TableRow
                         key={trainee.id}
                         className="cursor-pointer hover:bg-muted/50"
