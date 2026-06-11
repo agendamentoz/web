@@ -48,22 +48,16 @@ export default function FormAppointment ({ rooms, users, appointments, open, onO
   const { user } = useAuth();
   const { isTrainee } = useUserRole();
 
-  // Generate time slots based on working hours with 30-minute intervals
   const timeSlots = useMemo(() => {
     const slots: string[] = [];
     const startTime = import.meta.env.VITE_WORKING_HOURS_START || "10:00";
     const endTime = import.meta.env.VITE_WORKING_HOURS_END || "20:00";
 
-    // Parse hours from HH:MM format
     const startHour = parseInt(startTime.split(":")[0]);
     const endHour = parseInt(endTime.split(":")[0]);
 
-    for (let hour = startHour; hour <= endHour; hour++) {
+    for (let hour = startHour; hour < endHour; hour++) {
       slots.push(`${String(hour).padStart(2, "0")}:00`);
-      if (hour >= endHour - 1) {
-        break;
-      }
-      slots.push(`${String(hour).padStart(2, "0")}:30`);
     }
     return slots;
   }, []);
@@ -125,28 +119,22 @@ export default function FormAppointment ({ rooms, users, appointments, open, onO
 
     const unavailable = new Map<string, string>();
 
-    // Helper function to get all slots occupied by an appointment (1 hour = 2 slots of 30 min)
     const getOccupiedSlots = (startTime: string): string[] => {
       const [hours, minutes] = startTime.split(":").map(Number);
-      const slots = [startTime];
-
-      // Add the next 30-minute slot
-      const nextMinutes = minutes + 30;
-      if (nextMinutes >= 60) {
-        slots.push(`${String(hours + 1).padStart(2, "0")}:00`);
-      } else {
-        slots.push(`${String(hours).padStart(2, "0")}:${String(nextMinutes).padStart(2, "0")}`);
+      if (minutes === 0) {
+        return [startTime];
       }
-
-      return slots;
+      const prev = `${String(hours).padStart(2, "0")}:00`;
+      const next = `${String(hours + 1).padStart(2, "0")}:00`;
+      return [prev, next];
     };
 
     appointments.forEach((apt) => {
       if (apt.roomId !== selectedRoomId) return;
 
       const occupiedSlots = getOccupiedSlots(apt.startTime);
+      const aptEndDate = apt.endDate ? parse(apt.endDate, "yyyy-MM-dd", new Date()) : null;
 
-      // Check non-recurring appointment against a specific date
       if (
         recurrenceValue === "none" &&
         selectedDate &&
@@ -158,18 +146,23 @@ export default function FormAppointment ({ rooms, users, appointments, open, onO
         occupiedSlots.forEach((slot) => unavailable.set(slot, formattedDate));
       }
 
-      // Check recurring appointment against selected day of week
       if (
         recurrenceValue !== "none" &&
         selectedDayOfWeek !== undefined &&
         apt.recurrence !== "none" &&
         apt.dayOfWeek === selectedDayOfWeek
       ) {
-        const recurrenceText = apt.recurrence === "weekly" ? "Semanal" : "Quinzenal";
-        occupiedSlots.forEach((slot) => unavailable.set(slot, recurrenceText));
+        const newStart = selectedStartDate && selectedStartDate.trim() !== ""
+          ? parse(selectedStartDate, "yyyy-MM-dd", new Date())
+          : null;
+        const expired = aptEndDate && newStart && aptEndDate < newStart;
+
+        if (!expired) {
+          const recurrenceText = apt.recurrence === "weekly" ? "Semanal" : "Quinzenal";
+          occupiedSlots.forEach((slot) => unavailable.set(slot, recurrenceText));
+        }
       }
 
-      // Check if a recurring appointment conflicts with a specific date
       if (
         recurrenceValue === "none" &&
         selectedDate &&
@@ -181,7 +174,11 @@ export default function FormAppointment ({ rooms, users, appointments, open, onO
         const appointmentDate = parse(selectedDate, "yyyy-MM-dd", new Date());
         const recurringStartDate = parse(apt.startDate, "yyyy-MM-dd", new Date());
 
-        if (appointmentDate >= recurringStartDate && appointmentDate.getDay() === apt.dayOfWeek) {
+        const withinRange = appointmentDate >= recurringStartDate
+          && appointmentDate.getDay() === apt.dayOfWeek
+          && (!aptEndDate || appointmentDate <= aptEndDate);
+
+        if (withinRange) {
           const recurrenceText = apt.recurrence === "weekly" ? "Semanal" : "Quinzenal";
           occupiedSlots.forEach((slot) => unavailable.set(slot, recurrenceText));
         }
