@@ -32,7 +32,10 @@
     "finishing": "Finishing...",
     "itemsSelected": "items selected",
     "reactivate": "Reactivate",
-    "reactivating": "Reactivating..."
+    "reactivating": "Reactivating...",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {{page}} of {{totalPages}}"
   },
   "navigation": {
     "dashboard": "Dashboard",

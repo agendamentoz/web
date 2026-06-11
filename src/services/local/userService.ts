@@ -1,8 +1,39 @@
+import { Page, PaginateUsersParams } from "@/types/services";
 import { User, UserProfile } from "@/types/user";
 
 const STORAGE_KEY = "users";
 
 export const userService = {
+  async paginate(params?: PaginateUsersParams): Promise<Page<User>> {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    let users: User[] = stored ? JSON.parse(stored) : [];
+
+    if (params?.profile) {
+      users = users.filter(u => u.profiles.includes(params.profile!));
+    }
+
+    if (params?.search) {
+      const term = params.search.toLowerCase();
+      users = users.filter(u =>
+        u.name.toLowerCase().includes(term) ||
+        u.email.toLowerCase().includes(term)
+      );
+    }
+
+    users.sort((a, b) => a.name.localeCompare(b.name));
+
+    const page = params?.page ?? 1;
+    const pageSize = params?.pageSize ?? 20;
+    const from = (page - 1) * pageSize;
+
+    return {
+      items: users.slice(from, from + pageSize),
+      total: users.length,
+      page,
+      pageSize,
+    };
+  },
+
   async list(options?: { limit?: number; profile?: UserProfile }): Promise<User[]> {
     const stored = localStorage.getItem(STORAGE_KEY);
     let users: User[] = stored ? JSON.parse(stored) : [];

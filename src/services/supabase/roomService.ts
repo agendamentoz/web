@@ -1,8 +1,46 @@
 import { connect } from "@/integrations/supabase/client";
 import { Room } from "@/types/room";
-import { RoomService } from "@/types/services.ts";
+import { Page, PaginateRoomsParams, RoomService } from "@/types/services.ts";
 
 export const roomService: RoomService = {
+  async paginate(params?: PaginateRoomsParams): Promise<Page<Room>> {
+    const page = params?.page ?? 1;
+    const pageSize = params?.pageSize ?? 20;
+    const from = (page - 1) * pageSize;
+    const to = from + pageSize - 1;
+
+    let query = connect()
+      .from("rooms")
+      .select("*", { count: "exact" })
+      .order("description", { ascending: true });
+
+    if (params?.search) {
+      query = query.ilike("description", `%${params.search}%`);
+    }
+
+    const { data, error, count } = await query.range(from, to);
+
+    if (error) {
+      console.error("Error paginating rooms:", error);
+      throw new Error("Failed to paginate rooms");
+    }
+
+    return {
+      items: (data || []).map(room => ({
+        id: room.id,
+        description: room.description,
+        color: room.color,
+        textColor: room.text_color,
+        active: room.active,
+        createdAt: room.created_at,
+        updatedAt: room.updated_at,
+      })),
+      total: count ?? 0,
+      page,
+      pageSize,
+    };
+  },
+
   async list(options?: { limit?: number }): Promise<Room[]> {
     let query = connect()
       .from('rooms')

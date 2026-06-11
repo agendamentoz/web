@@ -32,7 +32,10 @@
     "finishing": "Finalizando...",
     "itemsSelected": "itens selecionados",
     "reactivate": "Reativar",
-    "reactivating": "Reativando..."
+    "reactivating": "Reativando...",
+    "previous": "Anterior",
+    "next": "Próxima",
+    "pageOf": "Página {{page}} de {{totalPages}}"
   },
   "navigation": {
     "dashboard": "Dashboard",
@@ -359,7 +362,7 @@
       "timePlaceholder": "Selecione o horário",
       "recurrence": "Recorrência",
       "description": "Descrição",
-      "descriptionPlaceholder": "Ex: CAMILA"
+      "descriptionPlaceholder": "Ex: ATENDIMENTO / TRIAGEM"
     },
     "recurrence": {
       "none": "Sem recorrência",

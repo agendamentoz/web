@@ -3,6 +3,26 @@ import { User, UserProfile } from "./user";
 import { Room } from "./room";
 import { Appointment, AppointmentWithDetails } from "./appointment";
 
+export interface Page<T> {
+  items: T[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
+
+export interface PaginateUsersParams {
+  search?: string;
+  profile?: UserProfile;
+  page?: number;
+  pageSize?: number;
+}
+
+export interface PaginateRoomsParams {
+  search?: string;
+  page?: number;
+  pageSize?: number;
+}
+
 export interface AuthService {
   login(email: string, password: string, remember: boolean): Promise<{ user: User; session: unknown }>;
   logout(): Promise<void>;
@@ -25,6 +45,7 @@ export interface ResidenceService {
 
 export interface UserService {
   list(options?: { limit?: number; profile?: UserProfile }): Promise<User[]>;
+  paginate(params?: PaginateUsersParams): Promise<Page<User>>;
   getById(id: string): Promise<User | null>;
   getByEmail(email: string): Promise<User | null>;
   create(data: Omit<User, "id" | "createdAt" | "updatedAt">): Promise<User>;
@@ -35,6 +56,7 @@ export interface UserService {
 
 export interface RoomService {
   list(options?: { limit?: number }): Promise<Room[]>;
+  paginate(params?: PaginateRoomsParams): Promise<Page<Room>>;
   getById(id: string): Promise<Room | null>;
   create(data: Omit<Room, "id" | "createdAt" | "updatedAt">): Promise<Room>;
   update(id: string, data: Partial<Room>): Promise<Room>;

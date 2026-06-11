@@ -1,8 +1,64 @@
 import { connect } from "@/integrations/supabase/client";
-import { UserService } from "@/types/services.ts";
+import { Page, PaginateUsersParams, UserService } from "@/types/services.ts";
 import { User, UserProfile } from "@/types/user";
 
 export const userService: UserService = {
+  async paginate(params?: PaginateUsersParams): Promise<Page<User>> {
+    const page = params?.page ?? 1;
+    const pageSize = params?.pageSize ?? 20;
+    const from = (page - 1) * pageSize;
+    const to = from + pageSize - 1;
+
+    let userIds: string[] | undefined;
+    if (params?.profile) {
+      const { data: userRoles } = await connect()
+        .from("user_roles")
+        .select("user_id")
+        .eq("role", params.profile);
+      userIds = (userRoles || []).map(ur => ur.user_id);
+      if (userIds.length === 0) {
+        return { items: [], total: 0, page, pageSize };
+      }
+    }
+
+    let query = connect()
+      .from("users")
+      .select("*, user_roles(role)", { count: "exact" })
+      .order("name", { ascending: true });
+
+    if (userIds) {
+      query = query.in("id", userIds);
+    }
+
+    if (params?.search) {
+      query = query.or(`name.ilike.%${params.search}%,email.ilike.%${params.search}%`);
+    }
+
+    const { data, error, count } = await query.range(from, to);
+
+    if (error) {
+      console.error("Error paginating users:", error);
+      throw new Error("Failed to paginate users");
+    }
+
+    return {
+      items: (data || []).map((user): User => ({
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        active: user.active,
+        userId: user.user_id,
+        nickname: user.nickname,
+        profiles: ((user.user_roles as { role: string }[] | null) || []).map(r => r.role as UserProfile),
+        createdAt: user.created_at,
+        updatedAt: user.updated_at,
+      })),
+      total: count ?? 0,
+      page,
+      pageSize,
+    };
+  },
+
   async list(options?: { limit?: number; profile?: UserProfile }): Promise<User[]> {
     let query = connect()
       .from('users')

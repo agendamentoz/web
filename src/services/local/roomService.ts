@@ -1,8 +1,32 @@
 import { Room } from "@/types/room";
+import { Page, PaginateRoomsParams } from "@/types/services";
 
 const STORAGE_KEY = "rooms";
 
 export const roomService = {
+  async paginate(params?: PaginateRoomsParams): Promise<Page<Room>> {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    let rooms: Room[] = stored ? JSON.parse(stored) : [];
+
+    if (params?.search) {
+      const term = params.search.toLowerCase();
+      rooms = rooms.filter(r => r.description.toLowerCase().includes(term));
+    }
+
+    rooms.sort((a, b) => a.description.localeCompare(b.description));
+
+    const page = params?.page ?? 1;
+    const pageSize = params?.pageSize ?? 20;
+    const from = (page - 1) * pageSize;
+
+    return {
+      items: rooms.slice(from, from + pageSize),
+      total: rooms.length,
+      page,
+      pageSize,
+    };
+  },
+
   async list(options?: { limit?: number }): Promise<Room[]> {
     const stored = localStorage.getItem(STORAGE_KEY);
     const rooms: Room[] = stored ? JSON.parse(stored) : [];
