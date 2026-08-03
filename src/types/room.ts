@@ -4,6 +4,7 @@ export interface Room {
   color: string;
   textColor: string;
   active: boolean;
+  businessUnitId?: string;
   createdAt: string;
   updatedAt: string;
 }

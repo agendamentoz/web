@@ -12,13 +12,16 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { getService } from "@/services";
 import { RoomService } from "@/types/services";
 import { toast } from "sonner";
+import { useAuth } from "@/contexts/AuthContext";
+import { connect } from "@/integrations/supabase/client";
 
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { ArrowLeft } from "lucide-react";
 import Event from "@/components/shared/Event.tsx";
 
 export default function RoomForm() {
   const roomService = getService('room') as RoomService;
+  const { user } = useAuth();
 
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -31,6 +34,24 @@ export default function RoomForm() {
     queryFn: () => roomService.getById(id!),
     enabled: isEditing,
   });
+
+  const { data: businessUnits = [] } = useQuery({
+    queryKey: ["business_units", user?.organizationId],
+    queryFn: async () => {
+      const { data, error } = await connect()
+        .from("business_units")
+        .select("*")
+        .eq("organization_id", user!.organizationId!)
+        .order("name", { ascending: true });
+      if (error) throw error;
+      return data || [];
+    },
+    enabled: !!user?.organizationId,
+  });
+
+  const defaultBusinessUnitId = useMemo(() => {
+    return businessUnits[0]?.id;
+  }, [businessUnits]);
 
   const form = useForm<RoomFormData>({
     resolver: zodResolver(createRoomSchema()),
@@ -63,6 +84,7 @@ export default function RoomForm() {
         color: data.color,
         textColor: data.textColor,
         active: data.active,
+        businessUnitId: defaultBusinessUnitId,
       });
     },
     onSuccess: () => {

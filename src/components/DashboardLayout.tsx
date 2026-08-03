@@ -8,11 +8,34 @@ import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { LanguageSwitch } from "@/components/shared/LanguageSwitch";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import { DashboardSidebar } from "@/components/DashboardSidebar";
+import { getService } from "@/services";
+import { Organization, OrganizationService } from "@/types/organization";
+import { useEffect, useState } from "react";
 
 const DashboardLayout = () => {
   const { t } = useTranslation();
   const { logout, user } = useAuth();
   const navigate = useNavigate();
+  const organizationService = getService('organization') as OrganizationService;
+  const [organization, setOrganization] = useState<Organization | null>(null);
+
+  useEffect(() => {
+    console.log("[DashboardLayout] useEffect triggered. orgId:", user?.organizationId, "service:", organizationService);
+    if (!user?.organizationId) {
+      console.log("[DashboardLayout] no orgId, clearing organization");
+      setOrganization(null);
+      return;
+    }
+    organizationService.getById(user.organizationId)
+      .then((org) => {
+        console.log("[DashboardLayout] fetched organization:", org);
+        setOrganization(org);
+      })
+      .catch((err) => {
+        console.error("[DashboardLayout] fetch org error:", err);
+        setOrganization(null);
+      });
+  }, [user?.organizationId, organizationService]);
 
   const handleLogout = () => {
     logout();
@@ -35,7 +58,7 @@ const DashboardLayout = () => {
               <div className="flex items-center justify-between w-full">
                 <div className="flex items-center space-x-2">
                   <div className="hidden md:block">
-                    <Logo height="30px" />
+                    <Logo height="30px" imgUrl={organization?.imgUrl} />
                   </div>
                 </div>
                 <div className="flex items-center space-x-4">

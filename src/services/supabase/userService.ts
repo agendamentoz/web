@@ -49,6 +49,7 @@ export const userService: UserService = {
         active: user.active,
         userId: user.user_id,
         nickname: user.nickname,
+        organizationId: user.organization_id ?? undefined,
         profiles: ((user.user_roles as { role: string }[] | null) || []).map(r => r.role as UserProfile),
         createdAt: user.created_at,
         updatedAt: user.updated_at,
@@ -104,6 +105,7 @@ export const userService: UserService = {
           active: user.active,
           userId: user.user_id,
           nickname: user.nickname,
+          organizationId: user.organization_id ?? undefined,
           profiles: (roles || []).map(r => r.role as UserProfile),
           createdAt: user.created_at,
           updatedAt: user.updated_at,
@@ -139,6 +141,7 @@ export const userService: UserService = {
     active: data.active,
     userId: data.user_id,
     nickname: data.nickname,
+    organizationId: data.organization_id ?? undefined,
     profiles: (roles || []).map(r => r.role as UserProfile),
     createdAt: data.created_at,
       updatedAt: data.updated_at,
@@ -172,6 +175,7 @@ export const userService: UserService = {
     active: data.active,
     userId: data.user_id,
     nickname: data.nickname,
+    organizationId: data.organization_id ?? undefined,
     profiles: (roles || []).map(r => r.role as UserProfile),
     createdAt: data.created_at,
       updatedAt: data.updated_at,
@@ -213,6 +217,7 @@ export const userService: UserService = {
     if (data.active !== undefined) updateData.active = data.active;
     if (data.userId !== undefined) updateData.user_id = data.userId;
     if (data.nickname !== undefined) updateData.nickname = data.nickname;
+    if (data.organizationId !== undefined) updateData.organization_id = data.organizationId || null;
     
     const { data: updatedUser, error: userError } = await connect()
       .from('users')
@@ -262,6 +267,7 @@ export const userService: UserService = {
     active: updatedUser.active,
     userId: updatedUser.user_id,
     nickname: updatedUser.nickname,
+    organizationId: updatedUser.organization_id ?? undefined,
     profiles: (roles || []).map(r => r.role as UserProfile),
     createdAt: updatedUser.created_at,
       updatedAt: updatedUser.updated_at,

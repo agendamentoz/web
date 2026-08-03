@@ -70,9 +70,63 @@ export type Database = {
           },
         ]
       }
+      business_units: {
+        Row: {
+          created_at: string
+          id: string
+          is_avaliable: boolean
+          name: string
+          organization_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_avaliable?: boolean
+          name: string
+          organization_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_avaliable?: boolean
+          name?: string
+          organization_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "business_units_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
+      organizations: {
+        Row: {
+          created_at: string
+          id: string
+          img_url: string | null
+          label: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          img_url?: string | null
+          label: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          img_url?: string | null
+          label?: string
+        }
+        Relationships: []
+      }
       rooms: {
         Row: {
           active: boolean
+          business_unit_id: string | null
           color: string
           created_at: string
           description: string
@@ -82,6 +136,7 @@ export type Database = {
         }
         Insert: {
           active?: boolean
+          business_unit_id?: string | null
           color?: string
           created_at?: string
           description: string
@@ -91,6 +146,7 @@ export type Database = {
         }
         Update: {
           active?: boolean
+          business_unit_id?: string | null
           color?: string
           created_at?: string
           description?: string
@@ -98,7 +154,15 @@ export type Database = {
           text_color?: string
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "rooms_business_unit_id_fkey"
+            columns: ["business_unit_id"]
+            isOneToOne: false
+            referencedRelation: "business_units"
+            referencedColumns: ["id"]
+          }
+        ]
       }
       user_roles: {
         Row: {
@@ -136,9 +200,10 @@ export type Database = {
           email: string
           id: string
           name: string
+          nickname: string | null
+          organization_id: string | null
           updated_at: string
           user_id: string | null
-          nickname: string | null
         }
         Insert: {
           active?: boolean
@@ -146,6 +211,8 @@ export type Database = {
           email: string
           id?: string
           name: string
+          nickname?: string | null
+          organization_id?: string | null
           updated_at?: string
           user_id?: string | null
         }
@@ -155,10 +222,20 @@ export type Database = {
           email?: string
           id?: string
           name?: string
+          nickname?: string | null
+          organization_id?: string | null
           updated_at?: string
           user_id?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "users_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          }
+        ]
       }
     }
     Views: {

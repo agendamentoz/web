@@ -23,7 +23,7 @@ export const authService = {
 
     const { data: userData, error: userError } = await connect()
       .from("users")
-      .select("id,email,name,nickname")
+      .select("id,email,name,nickname,organization_id")
       .eq("id", authData.user.id)
       .maybeSingle();
 
@@ -43,6 +43,7 @@ export const authService = {
         email: userData.email,
         name: userData.name,
         nickname: userData.nickname,
+        organizationId: userData.organization_id ?? undefined,
         profiles: (roles || []).map(r => r.role as UserProfile),
       },
       session: authData.session,
@@ -67,7 +68,7 @@ export const authService = {
 
     const { data: userData } = await connect()
       .from("users")
-      .select("id,email,name,nickname")
+      .select("id,email,name,nickname,organization_id")
       .eq("id", authUser.id)
       .maybeSingle();
 
@@ -86,6 +87,7 @@ export const authService = {
       email: userData.email,
       name: userData.name,
       nickname: userData.nickname,
+      organizationId: userData.organization_id ?? undefined,
       profiles: (roles || []).map(r => r.role as UserProfile),
     };
   },

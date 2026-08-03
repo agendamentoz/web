@@ -3,6 +3,7 @@ import { getService } from "@/services";
 import { RoomService } from "@/types/services";
 import { useTranslation } from "@/hooks/useTranslation";
 import { useUserRole } from "@/hooks/useUserRole";
+import { useAuth } from "@/contexts/AuthContext";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -16,6 +17,7 @@ import { useEffect, useState } from "react";
 
 export default function RoomsOverview() {
   const roomService = getService('room') as RoomService;
+  const { user } = useAuth();
 
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -23,8 +25,8 @@ export default function RoomsOverview() {
   const { isAdmin } = useUserRole();
 
   const { data: rooms = [], isLoading } = useQuery({
-    queryKey: ["rooms"],
-    queryFn: () => roomService.list(),
+    queryKey: ["rooms", user?.organizationId],
+    queryFn: () => roomService.list({ organizationId: user?.organizationId }),
   });
 
   const recentRooms = rooms.slice(0, 5);

@@ -21,6 +21,7 @@ export interface PaginateRoomsParams {
   search?: string;
   page?: number;
   pageSize?: number;
+  organizationId?: string;
 }
 
 export interface AuthService {
@@ -55,7 +56,7 @@ export interface UserService {
 }
 
 export interface RoomService {
-  list(options?: { limit?: number }): Promise<Room[]>;
+  list(options?: { limit?: number; organizationId?: string }): Promise<Room[]>;
   paginate(params?: PaginateRoomsParams): Promise<Page<Room>>;
   getById(id: string): Promise<Room | null>;
   create(data: Omit<Room, "id" | "createdAt" | "updatedAt">): Promise<Room>;

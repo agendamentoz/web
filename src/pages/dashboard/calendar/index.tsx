@@ -89,8 +89,8 @@ export default function CalendarPage () {
   });
 
   const { data: rooms = [] } = useQuery({
-    queryKey: ["rooms"],
-    queryFn: () => roomService.list(),
+    queryKey: ["rooms", user?.organizationId],
+    queryFn: () => roomService.list({ organizationId: user?.organizationId }),
   });
 
   const { data: users = [] } = useQuery({
