@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient, keepPreviousData } from "@tansta
 import { getService } from "@/services";
 import { RoomService } from "@/types/services";
 import { useTranslation } from "@/hooks/useTranslation";
+import { useAuth } from "@/contexts/AuthContext";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -28,6 +29,7 @@ const PAGE_SIZE = 20;
 
 export default function RoomsList () {
   const roomService = getService("room") as RoomService;
+  const { user } = useAuth();
 
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -53,8 +55,8 @@ export default function RoomsList () {
   };
 
   const { data, isLoading } = useQuery({
-    queryKey: ["rooms", "page", { page, search: searchTerm }],
-    queryFn: () => roomService.paginate({ search: searchTerm || undefined, page, pageSize: PAGE_SIZE }),
+    queryKey: ["rooms", "page", { page, search: searchTerm, organizationId: user?.organizationId }],
+    queryFn: () => roomService.paginate({ search: searchTerm || undefined, page, pageSize: PAGE_SIZE, organizationId: user?.organizationId }),
     placeholderData: keepPreviousData,
   });
 
