@@ -9,6 +9,7 @@ export interface User {
   nickname?: string;
   password?: string;
   userId?: string;
+  organizationId?: string;
   createdAt?: string;
   updatedAt?: string;
 }
