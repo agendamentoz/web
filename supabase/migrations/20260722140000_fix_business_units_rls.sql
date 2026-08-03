@@ -3,6 +3,7 @@
 -- even though rows exist in the table.
 
 -- Allow all authenticated users to view business_units from their organization
+DROP POLICY IF EXISTS "Users can view their org business units" ON public.business_units;
 CREATE POLICY "Users can view their org business units"
   ON public.business_units FOR SELECT
   USING (
@@ -10,6 +11,7 @@ CREATE POLICY "Users can view their org business units"
   );
 
 -- Admins can manage business_units
+DROP POLICY IF EXISTS "Admins can insert business units" ON public.business_units;
 CREATE POLICY "Admins can insert business units"
   ON public.business_units FOR INSERT
   WITH CHECK (
@@ -19,6 +21,7 @@ CREATE POLICY "Admins can insert business units"
     )
   );
 
+DROP POLICY IF EXISTS "Admins can update business units" ON public.business_units;
 CREATE POLICY "Admins can update business units"
   ON public.business_units FOR UPDATE
   USING (
@@ -28,6 +31,7 @@ CREATE POLICY "Admins can update business units"
     )
   );
 
+DROP POLICY IF EXISTS "Admins can delete business units" ON public.business_units;
 CREATE POLICY "Admins can delete business units"
   ON public.business_units FOR DELETE
   USING (

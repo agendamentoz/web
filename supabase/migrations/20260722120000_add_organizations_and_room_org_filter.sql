@@ -28,8 +28,18 @@ BEGIN
   END IF;
 END $$;
 
--- Enable RLS on organizations
+-- Create business_units table
+CREATE TABLE IF NOT EXISTS public.business_units (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  name VARCHAR NOT NULL,
+  organization_id UUID NOT NULL REFERENCES public.organizations(id) ON DELETE CASCADE,
+  is_avaliable BOOLEAN NOT NULL DEFAULT true,
+  created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()
+);
+
+-- Enable RLS on organizations and business_units
 ALTER TABLE public.organizations ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.business_units ENABLE ROW LEVEL SECURITY;
 
 -- Allow all users to view organizations (needed for logo display)
 CREATE POLICY "Users can view organizations"
